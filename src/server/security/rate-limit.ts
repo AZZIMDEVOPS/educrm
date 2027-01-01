@@ -19,6 +19,7 @@ const DEFAULT_BUCKETS = {
   apply_upload: { maxRequests: 60, windowMs: 15 * 60 * 1000 },
   social_webhook: { maxRequests: 120, windowMs: 15 * 60 * 1000 },
   website_webhook: { maxRequests: 120, windowMs: 15 * 60 * 1000 },
+  instagram_bio: { maxRequests: 40, windowMs: 15 * 60 * 1000 },
 } satisfies Record<string, BucketConfig>;
 
 export type PublicRateLimitBucket = keyof typeof DEFAULT_BUCKETS;

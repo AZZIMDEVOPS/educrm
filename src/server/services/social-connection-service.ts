@@ -60,10 +60,101 @@ export interface SaveSocialConnectionInput {
   clientSecret?: string;
 }
 
-function assertSuperAdmin(actor: SessionUser) {
-  if (!hasCapability(actor.role, "settings.users_and_system")) {
-    throw new ForbiddenError("Only a Super Admin can connect social media pages.");
+function assertCanManageSocial(actor: SessionUser) {
+  if (
+    !hasCapability(actor.role, "settings.users_and_system") &&
+    actor.role !== "head_of_admissions" &&
+    actor.role !== "marketing"
+  ) {
+    throw new ForbiddenError(
+      "Only Super Admin, Admin, or Communications/ICT Officer can connect social media pages."
+    );
   }
+}
+
+export interface DiscoveredInstagramAccount {
+  facebookPageId: string;
+  facebookPageName: string;
+  instagramAccountId: string;
+  instagramUsername: string;
+  instagramName: string | null;
+}
+
+/**
+ * Uses a Meta Graph API Page/User access token to discover linked Facebook Pages and
+ * their connected Instagram Professional accounts (e.g. @moieducentre).
+ */
+export async function discoverMetaInstagramAccounts(
+  token: string,
+  fetchImpl: FetchLike = fetch
+): Promise<DiscoveredInstagramAccount[]> {
+  const cleanToken = token.trim();
+  if (!cleanToken) throw new Error("Enter a Meta Page or User access token first.");
+
+  const url = new URL("https://graph.facebook.com/v25.0/me/accounts");
+  url.searchParams.set("fields", "id,name,instagram_business_account{id,username,name}");
+  url.searchParams.set("limit", "25");
+
+  const res = await fetchImpl(url, {
+    headers: { Authorization: `Bearer ${cleanToken}` },
+    signal: AbortSignal.timeout(15_000),
+  });
+  const body = (await res.json().catch(() => null)) as {
+    data?: Array<{
+      id?: string;
+      name?: string;
+      instagram_business_account?: { id?: string; username?: string; name?: string };
+    }>;
+    error?: { message?: string };
+  } | null;
+
+  if (!res.ok || !body) {
+    // Fallback: token might be a direct Page Access Token (query /me directly)
+    const meUrl = new URL("https://graph.facebook.com/v25.0/me");
+    meUrl.searchParams.set("fields", "id,name,instagram_business_account{id,username,name}");
+    const meRes = await fetchImpl(meUrl, {
+      headers: { Authorization: `Bearer ${cleanToken}` },
+      signal: AbortSignal.timeout(15_000),
+    });
+    const meBody = (await meRes.json().catch(() => null)) as {
+      id?: string;
+      name?: string;
+      instagram_business_account?: { id?: string; username?: string; name?: string };
+      error?: { message?: string };
+    } | null;
+
+    if (meRes.ok && meBody?.id && meBody.instagram_business_account?.id) {
+      return [
+        {
+          facebookPageId: String(meBody.id),
+          facebookPageName: String(meBody.name ?? "Facebook Page"),
+          instagramAccountId: String(meBody.instagram_business_account.id),
+          instagramUsername: String(meBody.instagram_business_account.username ?? "moieducentre"),
+          instagramName: meBody.instagram_business_account.name ?? null,
+        },
+      ];
+    }
+
+    throw new Error(
+      body?.error?.message ??
+        meBody?.error?.message ??
+        "Could not read linked Instagram accounts from Meta Graph API."
+    );
+  }
+
+  const found: DiscoveredInstagramAccount[] = [];
+  for (const page of body.data ?? []) {
+    if (page.id && page.instagram_business_account?.id) {
+      found.push({
+        facebookPageId: String(page.id),
+        facebookPageName: String(page.name ?? "Facebook Page"),
+        instagramAccountId: String(page.instagram_business_account.id),
+        instagramUsername: String(page.instagram_business_account.username ?? "moieducentre"),
+        instagramName: page.instagram_business_account.name ?? null,
+      });
+    }
+  }
+  return found;
 }
 
 function toView(platform: ConnectablePlatform, row?: SocialConnectionRow): SocialConnectionView {
@@ -102,7 +193,7 @@ export async function getSocialRules(): Promise<SocialRules> {
 }
 
 export async function saveSocialRules(rules: SocialRules, actor: SessionUser): Promise<SocialRules> {
-  assertSuperAdmin(actor);
+  assertCanManageSocial(actor);
   if (
     typeof rules.autoAdd !== "boolean" ||
     !Number.isInteger(rules.leadScore) ||
@@ -209,7 +300,7 @@ export async function connectSocialPage(
   actor: SessionUser,
   fetchImpl: FetchLike = fetch
 ): Promise<SocialConnectionView> {
-  assertSuperAdmin(actor);
+  assertCanManageSocial(actor);
   const accountId = input.accountId?.trim() ?? "";
   if (!ACCOUNT_ID[platform].pattern.test(accountId)) throw new Error(ACCOUNT_ID[platform].hint);
 
@@ -288,7 +379,7 @@ export async function disconnectSocialPage(
   platform: ConnectablePlatform,
   actor: SessionUser
 ): Promise<SocialConnectionView> {
-  assertSuperAdmin(actor);
+  assertCanManageSocial(actor);
   await db.delete(socialConnections).where(eq(socialConnections.platform, platform));
   await logAudit({
     userId: actor.id,

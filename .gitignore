@@ -8,6 +8,7 @@ out/
 *.pem
 *.enc
 *.local.php
+*.local.txt
 uploads/
 docs.zip
 enquire-page.zip
