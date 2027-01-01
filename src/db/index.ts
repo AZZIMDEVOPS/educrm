@@ -46,9 +46,11 @@ export function buildPgPoolConfig(connectionString: string): PoolConfig {
 
   return {
     connectionString: normalizedUrl,
-    max: process.env.VERCEL === "1" ? 5 : 20,
-    idleTimeoutMillis: 30_000,
-    connectionTimeoutMillis: 10_000,
+    max: isLocal ? 20 : process.env.VERCEL === "1" ? 5 : 8,
+    idleTimeoutMillis: isLocal ? 30_000 : 15_000,
+    connectionTimeoutMillis: isLocal ? 10_000 : 20_000,
+    keepAlive: true,
+    keepAliveInitialDelayMillis: 10_000,
     ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
   };
 }
@@ -57,6 +59,12 @@ const connectionString = resolveDatabaseUrl(false);
 
 export const pool =
   globalForDb.pgPool ?? new Pool(buildPgPoolConfig(connectionString));
+
+if (!globalForDb.pgPool) {
+  pool.on("error", (err) => {
+    console.error("[pg-pool] Unexpected idle client error:", err.message);
+  });
+}
 
 if (process.env.NODE_ENV !== "production") {
   globalForDb.pgPool = pool;
