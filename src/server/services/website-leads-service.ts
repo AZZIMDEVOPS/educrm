@@ -153,13 +153,14 @@ export function classifyWebsiteSubmission(
       : {};
   const merged: Record<string, unknown> = { ...raw, ...nested };
 
+  const outerSubject = str(raw.subject, 300) ?? "";
   const subject = pickStr(merged, ["subject", "_subject", "formTitle"]) ?? "";
   const formType = pickStr(merged, ["formType", "applicationType", "originForm", "formName", "activity"]) ?? "";
   const sourcePage = pickStr(merged, ["sourcePage", "sourceUrl", "landingPage", "pageUrl", "url"]);
   const enquiryType = pickStr(merged, ["enquiryType", "inquiryType", "category"]) ?? "";
   const explicitType = pickStr(merged, ["submissionType", "submission_type"]);
 
-  const hint = `${explicitType ?? ""} ${formType} ${subject} ${sourcePage ?? ""} ${enquiryType}`.toLowerCase();
+  const hint = `${explicitType ?? ""} ${formType} ${outerSubject} ${subject} ${sourcePage ?? ""} ${enquiryType}`.toLowerCase();
 
   let submissionType: WebsiteSubmissionType = "general_enquiry";
   if (
