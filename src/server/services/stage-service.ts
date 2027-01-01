@@ -2475,7 +2475,7 @@ export async function updateDocumentTypeRule(params: {
 
   if (!existing) throw new NotFoundError("Document type not found.");
 
-  const validSlugs = ["pre-school", "primary", "junior", "senior"];
+  const validSlugs = ["pre-school", "primary", "junior", "senior", "cambridge"];
   const cleanedExempt = Array.from(
     new Set(params.exemptSectionSlugs.filter((s) => validSlugs.includes(s)))
   );

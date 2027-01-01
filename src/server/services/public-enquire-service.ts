@@ -395,6 +395,7 @@ async function resolveSectionGradeIntake(params: {
       pri: "primary",
       jun: "junior",
       sen: "senior",
+      cam: "cambridge",
     };
     const normalisedSlug = slugMap[params.sectionSlug] ?? params.sectionSlug;
     const [sec] = await db

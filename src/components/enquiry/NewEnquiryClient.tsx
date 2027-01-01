@@ -105,8 +105,12 @@ function writeOfflineQueue(items: OfflineQueuedEnquiry[]) {
 
 export function NewEnquiryClient({
   receptionMode = false,
+  embedded = false,
+  onSaved,
 }: {
   receptionMode?: boolean;
+  embedded?: boolean;
+  onSaved?: () => void;
 }) {
   const [meta, setMeta] = useState<MetaResponse | null>(null);
   const [metaLoading, setMetaLoading] = useState(true);
@@ -473,6 +477,7 @@ export function NewEnquiryClient({
         stage: saved.stage === "contacted" ? "Contacted" : "New",
         referralCodeStatus: saved.referralCodeStatus ?? null,
       });
+      onSaved?.();
 
       if (addAnotherChild) {
         // Keep family/guardian/channel prefilled and attach the next child to this family
@@ -546,48 +551,50 @@ export function NewEnquiryClient({
         : "Save enquiry";
 
   return (
-    <div className="flex flex-col gap-5 max-w-[1180px]">
+    <div className={`flex flex-col gap-5 ${embedded ? "w-full" : "max-w-[1180px]"}`}>
       {/* Page header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-[26px] sm:text-[28px] leading-[34px] tracking-[-0.02em] font-semibold text-[#1D1D1F] m-0">
-            New enquiry
-          </h1>
-          <p className="text-[13px] text-[#777777] mt-1 mb-0">
-            For calls, visits and anything that did not arrive by itself. Website and QR code forms come in on their own.
-          </p>
+      {!embedded && (
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 className="text-[26px] sm:text-[28px] leading-[34px] tracking-[-0.02em] font-semibold text-[#1D1D1F] m-0">
+              New enquiry
+            </h1>
+            <p className="text-[13px] text-[#777777] mt-1 mb-0">
+              For calls, visits and anything that did not arrive by itself. Website and QR code forms come in on their own.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {!isOnline ? (
+              <StatusPill tone="due_soon" label="Offline — saving on this device" />
+            ) : (
+              receptionMode && <StatusPill tone="done" label="Online" />
+            )}
+
+            {offlineQueue.length > 0 && isOnline && (
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={syncing}
+                onClick={syncOfflineQueue}
+              >
+                <RefreshCw className={`w-4 h-4 ${syncing ? "animate-spin" : ""}`} />
+                Sync {offlineQueue.length} saved
+              </Button>
+            )}
+
+            {!receptionMode && (
+              <Link
+                href="/reception"
+                className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-[8px] border border-[#E8E8ED] bg-white text-[13px] font-medium text-[#1D1D1F] no-underline hover:bg-[#F5F5F7]"
+              >
+                <Tablet className="w-4 h-4 text-[#7720E9]" aria-hidden="true" />
+                Reception tablet
+              </Link>
+            )}
+          </div>
         </div>
-
-        <div className="flex items-center gap-2">
-          {!isOnline ? (
-            <StatusPill tone="due_soon" label="Offline — saving on this device" />
-          ) : (
-            receptionMode && <StatusPill tone="done" label="Online" />
-          )}
-
-          {offlineQueue.length > 0 && isOnline && (
-            <Button
-              type="button"
-              variant="secondary"
-              disabled={syncing}
-              onClick={syncOfflineQueue}
-            >
-              <RefreshCw className={`w-4 h-4 ${syncing ? "animate-spin" : ""}`} />
-              Sync {offlineQueue.length} saved
-            </Button>
-          )}
-
-          {!receptionMode && (
-            <Link
-              href="/reception"
-              className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-[8px] border border-[#E8E8ED] bg-white text-[13px] font-medium text-[#1D1D1F] no-underline hover:bg-[#F5F5F7]"
-            >
-              <Tablet className="w-4 h-4 text-[#7720E9]" aria-hidden="true" />
-              Reception tablet
-            </Link>
-          )}
-        </div>
-      </div>
+      )}
 
       {/* Notices */}
       {metaError && (

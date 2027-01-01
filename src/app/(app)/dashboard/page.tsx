@@ -75,7 +75,7 @@ function roleFunctionsFor(role: UserRole): { roleTitle: string; functions: strin
 function quickLinksFor(role: UserRole): DashboardQuickLink[] {
   const links: DashboardQuickLink[] = [];
   if (hasCapability(role, "enquiry.create")) {
-    links.push({ label: "New enquiry", href: "/new-enquiry", tone: "primary" });
+    links.push({ label: "New enquiry", href: "/new-enquiry?mode=new", tone: "primary" });
   }
   if (
     hasCapability(role, "family.edit") &&

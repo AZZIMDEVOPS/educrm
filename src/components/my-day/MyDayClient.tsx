@@ -73,6 +73,7 @@ const SECTION_LABELS: Record<string, string> = {
   primary: "Primary",
   junior: "Junior",
   senior: "Senior",
+  cambridge: "Cambridge Education",
 };
 
 const VISIT_LABELS: Record<string, string> = {
@@ -365,7 +366,7 @@ export function MyDayClient({
             </label>
 
             <Link
-              href="/new-enquiry"
+              href="/new-enquiry?mode=new"
               className="inline-flex min-h-[42px] items-center gap-2 rounded-[10px] bg-[#7720E9] px-4 text-[13.5px] font-medium !text-white no-underline hover:bg-[#6315CB] shadow-[0_1px_2px_rgba(119,32,233,0.22)] transition-colors"
             >
               <Plus className="w-[17px] h-[17px]" aria-hidden="true" />

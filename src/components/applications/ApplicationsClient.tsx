@@ -70,6 +70,7 @@ const STATUS_META = {
 
 const SECTION_TABS = [
   { id: "all", label: "All sections" },
+  { id: "cambridge", label: "Cambridge Education" },
   { id: "senior", label: "Senior School" },
   { id: "junior", label: "Junior School" },
   { id: "primary", label: "Primary" },

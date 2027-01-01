@@ -233,6 +233,7 @@ export function getNavItemsForRole(role: UserRole): NavItem[] {
     case "leadership":
       return [
         { key: "dashboard", label: "Executive Reports", href: "/dashboard" },
+        { key: "new-enquiry", label: "Inquiries", href: "/new-enquiry" },
         { key: "interviews", label: "Interviews", href: "/interviews" },
         { key: "enrolment", label: "School Enrolment", href: "/enrolment" },
         { key: "budget", label: "Budget", href: "/budget" },
@@ -243,6 +244,7 @@ export function getNavItemsForRole(role: UserRole): NavItem[] {
     case "head_of_admissions":
       return [
         { key: "dashboard", label: "Reports & Data", href: "/dashboard" },
+        { key: "new-enquiry", label: "Inquiries", href: "/new-enquiry" },
         { key: "interviews", label: "Interviews", href: "/interviews" },
         { key: "enrolment", label: "School Enrolment", href: "/enrolment" },
         { key: "budget", label: "Budget", href: "/budget" },
@@ -257,6 +259,7 @@ export function getNavItemsForRole(role: UserRole): NavItem[] {
     case "super_admin":
       return [
         { key: "dashboard", label: "Reports & Data", href: "/dashboard" },
+        { key: "new-enquiry", label: "Inquiries", href: "/new-enquiry" },
         { key: "interviews", label: "Interviews", href: "/interviews" },
         { key: "enrolment", label: "School Enrolment", href: "/enrolment" },
         { key: "budget", label: "Budget", href: "/budget" },
@@ -279,7 +282,7 @@ export function getNavItemsForRole(role: UserRole): NavItem[] {
         { key: "sm-leads", label: "SM Leads", href: "/sm-leads" },
         { key: "website-leads", label: "Website Leads", href: "/website-leads" },
         ...CHANNEL_LEAD_NAV_ITEMS,
-        { key: "new-enquiry", label: "New enquiry", href: "/new-enquiry" },
+        { key: "new-enquiry", label: "Inquiries", href: "/new-enquiry" },
         { key: "qr-codes", label: "QR codes", href: "/qr-codes" },
       ];
     case "admissions_officer":
@@ -293,13 +296,13 @@ export function getNavItemsForRole(role: UserRole): NavItem[] {
         { key: "pipeline", label: "Pipeline", href: "/pipeline" },
         { key: "families", label: "Families", href: "/families" },
         { key: "visits", label: "Visits", href: "/visits" },
-        { key: "new-enquiry", label: "New enquiry", href: "/new-enquiry" },
+        { key: "new-enquiry", label: "Inquiries", href: "/new-enquiry" },
         { key: "applications", label: "Applications", href: "/applications" },
         { key: "interviews", label: "Interviews", href: "/interviews" },
       ];
     case "front_office":
       return [
-        { key: "new-enquiry", label: "New enquiry", href: "/new-enquiry" },
+        { key: "new-enquiry", label: "Inquiries", href: "/new-enquiry" },
         ...CHANNEL_LEAD_NAV_ITEMS,
         { key: "families", label: "Families", href: "/families" },
       ];

@@ -15,6 +15,7 @@ const SECTION_NAMES: Record<SectionSlug, string> = {
   primary: "Primary",
   junior: "Junior",
   senior: "Senior",
+  cambridge: "Cambridge Education",
 };
 
 const FIELDS = configurableFields();
@@ -83,7 +84,7 @@ export function ApplicationFormRulesCard() {
                 <legend className="float-left w-full text-[14px] font-semibold text-[#1D1D1F] mb-2 p-0">
                   {field.label}
                 </legend>
-                <div className="clear-both grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <div className="clear-both grid grid-cols-2 lg:grid-cols-5 gap-2.5">
                   {SECTION_SLUGS.map((section) => (
                     <label key={section} className="text-[12px] text-[#777777]">
                       {SECTION_NAMES[section]}

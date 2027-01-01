@@ -60,10 +60,11 @@ function prettyPhone(e164: string): string {
   return e164.replace(/^(\+254)(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4");
 }
 
-function shortSlugKey(slug: string): "pre" | "pri" | "jun" | "sen" {
+function shortSlugKey(slug: string): "pre" | "pri" | "jun" | "sen" | "cam" {
   if (slug === "pre-school" || slug === "pre") return "pre";
   if (slug === "primary" || slug === "pri") return "pri";
   if (slug === "junior" || slug === "jun") return "jun";
+  if (slug === "cambridge" || slug === "cam") return "cam";
   return "sen";
 }
 
@@ -607,7 +608,7 @@ export function PublicEnquireClient({
     .join(", ");
 
   const cardMetaBySlug: Record<
-    "pre" | "pri" | "jun" | "sen",
+    "pre" | "pri" | "jun" | "sen" | "cam",
     {
       symbol: string;
       heading: string;
@@ -643,6 +644,13 @@ export function PublicEnquireClient({
       who: ENQUIRE_TBC.seniorGradesNote,
       desc: `Three CBC pathways: ${ENQUIRE_TBC.seniorPathwaysNote}.`,
       cta: "Ask about senior",
+    },
+    cam: {
+      symbol: "#a-pri",
+      heading: "Cambridge Education",
+      who: "Cambridge Year 1 to Year 6",
+      desc: "British International curriculum (Cambridge Primary) with Term 1, 2 & 3 intakes.",
+      cta: "Ask about Cambridge",
     },
   };
 

@@ -150,7 +150,7 @@ const ROUTE_LABELS: Record<string, { group?: string; title: string }> = {
   "/pipeline": { group: "Admissions", title: "Pipeline" },
   "/families": { group: "Admissions", title: "Families" },
   "/visits": { group: "Admissions", title: "Visits" },
-  "/new-enquiry": { group: "Admissions", title: "New enquiry" },
+  "/new-enquiry": { group: "Admissions", title: "Inquiries" },
   "/applications": { group: "Admissions", title: "Applications" },
   "/interviews": { group: "Admissions", title: "Interviews" },
   "/enrolment": { group: "Overview", title: "School Enrolment" },
@@ -595,14 +595,9 @@ export function AppShell({
 
             <Link
               href={homeHref}
-              className="lg:hidden flex items-center gap-2 shrink-0 no-underline"
+              className="lg:hidden flex items-center gap-2 shrink-0 no-underline text-[12px] font-bold tracking-[0.02em] text-[var(--mec-ink)] uppercase"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/brand/mec-logo-128.png"
-                alt="Moi Educational Centre crest"
-                className="h-7 w-auto object-contain"
-              />
+              PREMIUM CRM
             </Link>
 
             <nav
@@ -667,7 +662,7 @@ export function AppShell({
 
             {canCreateEnquiry && pathname !== "/new-enquiry" && (
               <Link
-                href="/new-enquiry"
+                href="/new-enquiry?mode=new"
                 className="hidden sm:inline-flex items-center gap-1.5 h-[38px] px-3.5 rounded-[10px] bg-[#7720E9] text-white text-[13px] font-medium no-underline hover:bg-[#6315CB] hover:text-white shadow-[0_1px_2px_rgba(119,32,233,0.22)] transition-colors whitespace-nowrap"
               >
                 <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />

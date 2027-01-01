@@ -11,8 +11,14 @@ import { normalisePhone } from "./format";
  * opened by few staff. Never add a disciplinary question.
  */
 
-export type SectionSlug = "pre-school" | "primary" | "junior" | "senior";
-export const SECTION_SLUGS: SectionSlug[] = ["pre-school", "primary", "junior", "senior"];
+export type SectionSlug = "pre-school" | "primary" | "junior" | "senior" | "cambridge";
+export const SECTION_SLUGS: SectionSlug[] = [
+  "pre-school",
+  "primary",
+  "junior",
+  "senior",
+  "cambridge",
+];
 
 export type FieldRule = "required" | "optional" | "hidden";
 export type ApplicationStepId = "child" | "parents" | "family" | "subjects" | "documents";
@@ -135,7 +141,7 @@ export const APPLICATION_FIELDS: ApplicationField[] = [
     hint: "The KNEC assessment number or NEMIS (UPI) number",
     type: "text",
     max: 60,
-    rule: { "pre-school": "hidden", primary: "optional", junior: "optional", senior: "required" },
+    rule: { "pre-school": "hidden", primary: "optional", junior: "optional", senior: "required", cambridge: "optional" },
     configurable: true,
   },
   {
@@ -165,7 +171,7 @@ export const APPLICATION_FIELDS: ApplicationField[] = [
     hint: "For example 2027",
     type: "text",
     max: 10,
-    rule: { "pre-school": "optional", primary: "optional", junior: "optional", senior: "optional" },
+    rule: { "pre-school": "optional", primary: "optional", junior: "optional", senior: "optional", cambridge: "optional" },
     configurable: true,
   },
   {
@@ -544,7 +550,7 @@ export const APPLICATION_FIELDS: ApplicationField[] = [
     label: "Current or last school",
     type: "text",
     max: 160,
-    rule: { "pre-school": "optional", primary: "required", junior: "required", senior: "required" },
+    rule: { "pre-school": "optional", primary: "required", junior: "required", senior: "required", cambridge: "required" },
     configurable: true,
   },
   {
@@ -553,7 +559,7 @@ export const APPLICATION_FIELDS: ApplicationField[] = [
     label: "Current or last grade",
     type: "text",
     max: 60,
-    rule: { "pre-school": "optional", primary: "required", junior: "required", senior: "required" },
+    rule: { "pre-school": "optional", primary: "required", junior: "required", senior: "required", cambridge: "required" },
     configurable: true,
   },
   {
@@ -571,7 +577,7 @@ export const APPLICATION_FIELDS: ApplicationField[] = [
     label: "Reason for the transfer",
     type: "textarea",
     max: 600,
-    rule: { "pre-school": "optional", primary: "optional", junior: "optional", senior: "required" },
+    rule: { "pre-school": "optional", primary: "optional", junior: "optional", senior: "required", cambridge: "optional" },
     configurable: true,
   },
   {
@@ -605,7 +611,7 @@ export const APPLICATION_FIELDS: ApplicationField[] = [
       { value: "unsure", label: "Not sure yet" },
     ],
     max: 20,
-    rule: { "pre-school": "hidden", primary: "required", junior: "hidden", senior: "hidden" },
+    rule: { "pre-school": "hidden", primary: "required", junior: "hidden", senior: "hidden", cambridge: "optional" },
     configurable: true,
   },
   {
@@ -615,7 +621,7 @@ export const APPLICATION_FIELDS: ApplicationField[] = [
     type: "select",
     options: ["STEM", "Social Sciences", "Arts and Sports Science", "Not sure yet"].map(asOption),
     max: 80,
-    rule: { "pre-school": "hidden", primary: "hidden", junior: "hidden", senior: "required" },
+    rule: { "pre-school": "hidden", primary: "hidden", junior: "hidden", senior: "required", cambridge: "hidden" },
     configurable: true,
   },
   {
@@ -626,7 +632,7 @@ export const APPLICATION_FIELDS: ApplicationField[] = [
     type: "choice",
     options: ["Core Mathematics", "Essential Mathematics"].map(asOption),
     max: 40,
-    rule: { "pre-school": "hidden", primary: "hidden", junior: "hidden", senior: "required" },
+    rule: { "pre-school": "hidden", primary: "hidden", junior: "hidden", senior: "required", cambridge: "hidden" },
     configurable: true,
   },
   {
@@ -636,7 +642,7 @@ export const APPLICATION_FIELDS: ApplicationField[] = [
     type: "select",
     options: SENIOR_SUBJECTS,
     max: 80,
-    rule: { "pre-school": "hidden", primary: "hidden", junior: "hidden", senior: "required" },
+    rule: { "pre-school": "hidden", primary: "hidden", junior: "hidden", senior: "required", cambridge: "hidden" },
     configurable: true,
   },
   {
@@ -646,7 +652,7 @@ export const APPLICATION_FIELDS: ApplicationField[] = [
     type: "select",
     options: SENIOR_SUBJECTS,
     max: 80,
-    rule: { "pre-school": "hidden", primary: "hidden", junior: "hidden", senior: "required" },
+    rule: { "pre-school": "hidden", primary: "hidden", junior: "hidden", senior: "required", cambridge: "hidden" },
     configurable: true,
   },
   {
@@ -656,7 +662,7 @@ export const APPLICATION_FIELDS: ApplicationField[] = [
     type: "select",
     options: SENIOR_SUBJECTS,
     max: 80,
-    rule: { "pre-school": "hidden", primary: "hidden", junior: "hidden", senior: "required" },
+    rule: { "pre-school": "hidden", primary: "hidden", junior: "hidden", senior: "required", cambridge: "hidden" },
     configurable: true,
   },
   {
@@ -665,7 +671,7 @@ export const APPLICATION_FIELDS: ApplicationField[] = [
     label: "Sports, clubs and activities your child would like to join",
     type: "textarea",
     max: 400,
-    rule: { "pre-school": "optional", primary: "optional", junior: "optional", senior: "required" },
+    rule: { "pre-school": "optional", primary: "optional", junior: "optional", senior: "required", cambridge: "optional" },
     configurable: true,
   },
   {
@@ -674,7 +680,7 @@ export const APPLICATION_FIELDS: ApplicationField[] = [
     label: "Hobbies",
     type: "textarea",
     max: 400,
-    rule: { "pre-school": "optional", primary: "optional", junior: "optional", senior: "required" },
+    rule: { "pre-school": "optional", primary: "optional", junior: "optional", senior: "required", cambridge: "optional" },
     configurable: true,
   },
   {
