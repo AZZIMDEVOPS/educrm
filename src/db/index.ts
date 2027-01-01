@@ -33,8 +33,19 @@ export function buildPgPoolConfig(connectionString: string): PoolConfig {
     process.env.DATABASE_SSL === "false" || connectionString.includes("sslmode=disable");
   const useSsl = !isLocal && !disableSsl;
 
+  let normalizedUrl = connectionString;
+  if (useSsl) {
+    try {
+      const parsed = new URL(connectionString);
+      parsed.searchParams.delete("sslmode");
+      normalizedUrl = parsed.toString();
+    } catch {
+      // Keep original connection string if URL parsing fails
+    }
+  }
+
   return {
-    connectionString,
+    connectionString: normalizedUrl,
     max: process.env.VERCEL === "1" ? 5 : 20,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 10_000,

@@ -1,5 +1,6 @@
 import "./load-env";
-import { pool } from "./index";
+import { Pool } from "pg";
+import { buildPgPoolConfig, resolveDatabaseUrl } from "./index";
 
 /**
  * Applies database-level invariants that cannot be bypassed by application code:
@@ -8,6 +9,7 @@ import { pool } from "./index";
  * 3. applications.first_channel, first_source_id, first_source_label are immutable (CAP-12).
  */
 async function applyTriggers() {
+  const pool = new Pool(buildPgPoolConfig(resolveDatabaseUrl(true)));
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
