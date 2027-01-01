@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/referral-codes/import": ["./node_modules/exceljs/**/*"],
     "/api/referral-codes/export": ["./node_modules/exceljs/**/*"],
+    "/api/budget/export": ["./node_modules/exceljs/**/*"],
+    "/api/enrolment/export": ["./node_modules/exceljs/**/*"],
+    "/api/interviews/export": ["./node_modules/exceljs/**/*"],
+    "/api/interview-tracker/export": ["./node_modules/exceljs/**/*"],
     "/api/data-requests/[id]/export": [
       "./node_modules/pdfkit/**/*",
       "./public/brand/mec-logo-256.png",

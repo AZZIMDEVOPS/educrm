@@ -45,7 +45,7 @@ const OFFICIAL_USERS = [
 
 function runTsx(scriptPath: string) {
   const bin = process.platform === "win32" ? "npx.cmd" : "npx";
-  execFileSync(bin, ["tsx", scriptPath], {
+  execFileSync(bin, ["--no-install", "tsx", scriptPath], {
     stdio: "inherit",
     env: process.env,
   });
