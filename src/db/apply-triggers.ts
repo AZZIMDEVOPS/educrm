@@ -16,11 +16,14 @@ async function applyTriggers() {
 
     await client.query(`
       CREATE OR REPLACE FUNCTION prevent_mutation()
-      RETURNS TRIGGER AS $$
+      RETURNS TRIGGER
+      LANGUAGE plpgsql
+      SET search_path = ''
+      AS $$
       BEGIN
         RAISE EXCEPTION 'Table % is append-only and cannot be modified or deleted', TG_TABLE_NAME;
       END;
-      $$ LANGUAGE plpgsql;
+      $$;
     `);
 
     await client.query(`
@@ -39,7 +42,10 @@ async function applyTriggers() {
 
     await client.query(`
       CREATE OR REPLACE FUNCTION prevent_first_source_overwrite()
-      RETURNS TRIGGER AS $$
+      RETURNS TRIGGER
+      LANGUAGE plpgsql
+      SET search_path = ''
+      AS $$
       BEGIN
         IF NEW.first_channel IS DISTINCT FROM OLD.first_channel
            OR NEW.first_source_id IS DISTINCT FROM OLD.first_source_id
@@ -48,7 +54,7 @@ async function applyTriggers() {
         END IF;
         RETURN NEW;
       END;
-      $$ LANGUAGE plpgsql;
+      $$;
     `);
 
     await client.query(`
