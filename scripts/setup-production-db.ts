@@ -1,5 +1,6 @@
 import "../src/db/load-env";
 import { execFileSync } from "node:child_process";
+import path from "node:path";
 import { db, pool, resolveDatabaseUrl } from "../src/db/index";
 import { users } from "../src/db/schema";
 import { hashPassword } from "../src/server/auth/password";
@@ -44,8 +45,8 @@ const OFFICIAL_USERS = [
 ];
 
 function runTsx(scriptPath: string) {
-  const bin = process.platform === "win32" ? "npx.cmd" : "npx";
-  execFileSync(bin, ["--no-install", "tsx", scriptPath], {
+  const tsxCli = path.resolve(process.cwd(), "node_modules/tsx/dist/cli.mjs");
+  execFileSync(process.execPath, [tsxCli, scriptPath], {
     stdio: "inherit",
     env: process.env,
   });
