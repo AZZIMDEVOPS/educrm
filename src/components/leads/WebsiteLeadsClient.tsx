@@ -100,10 +100,34 @@ export function WebsiteLeadsClient({
   const [deptFilter, setDeptFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [showIntegration, setShowIntegration] = useState(false);
+  const [connInfo, setConnInfo] = useState<{
+    websiteUrl: string;
+    cpanelEndpoint: string;
+    crmWebhookUrl: string;
+    webhookSecretConfigured: boolean;
+    websiteReachable: boolean;
+    websiteStatus: number | null;
+    phpEndpointReachable: boolean;
+    phpStatus: number | null;
+    checkedAt: string;
+  } | null>(null);
+  const [checkingConn, setCheckingConn] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+
+  async function checkConnection() {
+    setCheckingConn(true);
+    try {
+      const res = await fetch("/api/website-leads/connection", { cache: "no-store" });
+      if (res.ok) {
+        setConnInfo(await res.json());
+      }
+    } finally {
+      setCheckingConn(false);
+    }
+  }
 
   const active = useMemo(
     () => data.submissions.find((s) => s.id === activeId) ?? null,
@@ -211,10 +235,14 @@ export function WebsiteLeadsClient({
               type="button"
               variant="secondary"
               size="sm"
-              onClick={() => setShowIntegration((v) => !v)}
+              onClick={() => {
+                const next = !showIntegration;
+                setShowIntegration(next);
+                if (next && !connInfo) void checkConnection();
+              }}
             >
               <Code2 className="w-4 h-4" aria-hidden="true" />
-              Website Endpoints &amp; Webhook
+              Website Connection (moieducentre.ac.ke)
             </Button>
             <Button
               type="button"
@@ -297,9 +325,43 @@ export function WebsiteLeadsClient({
       {showIntegration && (
         <Card>
           <CardHeader
-            title="Connected Official MEC Website Endpoints (moieducentre.ac.ke)"
-            subtitle="Directly compatible with moieducentre.ac.ke's /api/submit-form.php envelope, multipart CV uploads, and built-in CRM portals."
+            title="Live Connection — www.moieducentre.ac.ke"
+            subtitle="Connected to www.moieducentre.ac.ke's cPanel /api/submit-form.php envelope, multipart CV uploads, and built-in CRM portals."
+            action={
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                loading={checkingConn}
+                onClick={() => void checkConnection()}
+              >
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                Check Live Status
+              </Button>
+            }
           />
+
+          {connInfo && (
+            <div className="mb-4 flex flex-wrap items-center gap-2 rounded-[12px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] px-4 py-3 text-[12px]">
+              <StatusPill
+                tone={connInfo.websiteReachable ? "done" : "overdue"}
+                label={`www.moieducentre.ac.ke (${connInfo.websiteStatus ?? "offline"})`}
+              />
+              <StatusPill
+                tone={connInfo.phpEndpointReachable ? "done" : "overdue"}
+                label={`/api/submit-form.php (${connInfo.phpStatus ?? "unreachable"})`}
+              />
+              <StatusPill
+                tone={connInfo.webhookSecretConfigured ? "done" : "due_soon"}
+                label={
+                  connInfo.webhookSecretConfigured
+                    ? "Webhook Secret Active"
+                    : "Webhook Secret Not Set"
+                }
+              />
+            </div>
+          )}
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-[12.5px]">
             <div className="rounded-[12px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] p-4">
               <div className="font-semibold text-[var(--mec-ink)] mb-2">
@@ -307,7 +369,10 @@ export function WebsiteLeadsClient({
               </div>
               <ul className="m-0 pl-4 flex flex-col gap-1.5 text-[var(--mec-muted)]">
                 <li>
-                  <code className="text-[#7720E9]">POST /api/webhooks/website</code> — Central capture for <strong>moieducentre.ac.ke</strong> Contact, Admissions, School Visits, Careers &amp; Talent Pool (JSON &amp; <code>multipart/form-data</code> CVs)
+                  <code className="text-[#7720E9] break-all">
+                    POST {connInfo?.crmWebhookUrl ?? "https://educrm-snowy.vercel.app/api/webhooks/website"}
+                  </code>{" "}
+                  — Central capture for <strong>www.moieducentre.ac.ke</strong> Contact, Primary/Cambridge/Senior Applications, School Visits, AI Assistant Callbacks, Careers &amp; Talent Pool (JSON &amp; <code>multipart/form-data</code> CVs)
                 </li>
                 <li>
                   <code className="text-[#2457C5]">POST /api/public/enquire/submit</code> — CRM Online Admissions Enquiry (auto-logged &amp; synced to Inquiries)
@@ -319,12 +384,11 @@ export function WebsiteLeadsClient({
             </div>
             <div className="rounded-[12px] border border-[var(--mec-line)] bg-[var(--mec-page)] p-4">
               <div className="font-semibold text-[var(--mec-ink)] mb-1.5">
-                moieducentre.ac.ke <code>/api/submit-form.php</code> Forwarding Bridge
+                cPanel <code>public_html/api/submit-form.php</code> Bridge
               </div>
-              <pre className="m-0 rounded-[8px] border border-[var(--mec-line)] bg-[var(--mec-surface)] p-2.5 text-[11px] text-[#2457C5] overflow-x-auto">{`// Forward every moieducentre.ac.ke form to MEC CRM:
-POST <CRM_URL>/api/webhooks/website
+              <pre className="m-0 rounded-[8px] border border-[var(--mec-line)] bg-[var(--mec-surface)] p-2.5 text-[11px] text-[#2457C5] overflow-x-auto">{`POST ${connInfo?.crmWebhookUrl ?? "https://educrm-snowy.vercel.app/api/webhooks/website"}
 Header: X-MEC-Webhook-Secret: <WEBSITE_WEBHOOK_SECRET>
-Body:   { formType, subject, replyTo, senderName, data }`}</pre>
+Body:   { recipient, formType, subject, replyTo, senderName, data }`}</pre>
             </div>
           </div>
         </Card>

@@ -186,6 +186,8 @@ export function classifyWebsiteSubmission(
     explicitType === "student_application" ||
     hint.includes("senior school application") ||
     hint.includes("primary application") ||
+    hint.includes("mec primary & junior school") ||
+    hint.includes("mec senior school") ||
     hint.includes("student application") ||
     hint.includes("admission application") ||
     hint.includes("/admissions/apply") ||
@@ -211,9 +213,14 @@ export function classifyWebsiteSubmission(
     explicitType === "other_enquiry" ||
     hint.includes("newsletter") ||
     hint.includes("alumni") ||
+    hint.includes("activity signup") ||
+    hint.includes("robotics club") ||
+    hint.includes("soccer academy") ||
     hint.includes("club") ||
     hint.includes("academy") ||
-    hint.includes("podcast")
+    hint.includes("podcast") ||
+    hint.includes("lms portal") ||
+    Boolean(merged.subscriptionSource || merged.portalType)
   ) {
     submissionType = "other_enquiry";
   } else {
@@ -235,6 +242,19 @@ export function classifyWebsiteSubmission(
     assignedDepartment = "Communications";
   }
 
+  const email = cleanEmail(
+    pickStr(merged, [
+      "email",
+      "replyTo",
+      "_replyto",
+      "candidateEmail",
+      "parentEmail",
+      "fatherEmail",
+      "motherEmail",
+      "guardianEmail",
+    ])
+  );
+
   const applicantName =
     pickStr(merged, [
       "applicantName",
@@ -248,7 +268,9 @@ export function classifyWebsiteSubmission(
       "name",
       "studentFullName",
       "studentName",
-    ]) ?? "Website Visitor";
+    ]) ??
+    (email ? email.split("@")[0] : null) ??
+    "Website Visitor";
 
   const childName = pickStr(merged, [
     "childName",
@@ -256,19 +278,6 @@ export function classifyWebsiteSubmission(
     "studentName",
     "learnerName",
   ]);
-
-  const email = cleanEmail(
-    pickStr(merged, [
-      "email",
-      "replyTo",
-      "_replyto",
-      "candidateEmail",
-      "parentEmail",
-      "fatherEmail",
-      "motherEmail",
-      "guardianEmail",
-    ])
-  );
 
   const phone = pickStr(
     merged,

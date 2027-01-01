@@ -9,6 +9,7 @@ import {
 const ALLOWED_ORIGINS = new Set([
   "https://moieducentre.ac.ke",
   "https://www.moieducentre.ac.ke",
+  "https://moi-educational-centre.vercel.app",
   "http://localhost:3000",
 ]);
 
@@ -32,9 +33,12 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(
     {
       endpoint: "/api/webhooks/website",
+      connectedWebsite: "https://www.moieducentre.ac.ke",
+      cpanelBridge: "https://www.moieducentre.ac.ke/api/submit-form.php",
+      webhookSecretConfigured: Boolean(process.env.WEBSITE_WEBHOOK_SECRET?.trim()),
       accepts: ["application/json", "multipart/form-data"],
       compatibleWith: [
-        "moieducentre.ac.ke /api/submit-form.php envelope ({ formType, subject, replyTo, senderName, data })",
+        "www.moieducentre.ac.ke /api/submit-form.php envelope ({ recipient, formType, subject, replyTo, senderName, data })",
         "FormSubmit flat JSON ({ ...data, _subject, _replyto })",
         "Direct structured JSON / multipart CV uploads",
       ],
