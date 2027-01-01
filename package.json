@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "vercel-build": "tsx scripts/setup-production-db.ts && next build",
     "start": "next start",
     "lint": "next lint",
     "db:generate": "drizzle-kit generate",
@@ -12,6 +13,7 @@
     "db:migrate": "tsx src/db/migrate.ts",
     "db:triggers": "tsx src/db/apply-triggers.ts",
     "db:seed": "tsx src/db/seed.ts",
+    "db:bootstrap-prod": "tsx scripts/setup-production-db.ts",
     "db:seed-demo": "tsx scripts/seed-dashboard-demo.ts",
     "db:create-admin": "tsx src/db/create-admin.ts",
     "db:demo-accounts": "tsx src/db/demo-accounts.ts",

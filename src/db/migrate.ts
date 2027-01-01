@@ -4,6 +4,7 @@ import fs from "fs";
 import path from "path";
 import { Pool } from "pg";
 import { readMigrationFiles } from "drizzle-orm/migrator";
+import { buildPgPoolConfig, resolveDatabaseUrl } from "./index";
 
 const MIGRATIONS_FOLDER = path.resolve(process.cwd(), "drizzle");
 
@@ -67,10 +68,9 @@ async function applyPendingMigrations(pool: Pool) {
  * `0000_baseline` as applied before running subsequent migrations.
  */
 async function runMigrations() {
-  const databaseUrl =
-    process.env.DATABASE_URL ?? "postgresql://postgres:postgres@localhost:5432/mec_one";
+  const databaseUrl = resolveDatabaseUrl(true);
 
-  const pool = new Pool({ connectionString: databaseUrl });
+  const pool = new Pool(buildPgPoolConfig(databaseUrl));
   try {
     const client = await pool.connect();
     try {

@@ -66,6 +66,7 @@ export function detectRealMimeType(buffer: Buffer): AllowedDocumentMime | null {
 export function getUploadsDir(): string {
   const configured = process.env.UPLOADS_DIR?.trim();
   if (configured) return path.resolve(configured);
+  if (process.env.VERCEL === "1") return path.resolve("/tmp", "mec-uploads");
   return path.resolve(process.cwd(), "uploads");
 }
 
