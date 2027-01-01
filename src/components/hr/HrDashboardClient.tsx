@@ -23,10 +23,10 @@ import {
   CardHeader,
   Input,
   MetricCard,
-  PageHeader,
   Select,
   StatusPill,
 } from "@/components/ui/primitives";
+import { DashboardHeroBanner } from "@/components/dashboard/DashboardHeroBanner";
 import type {
   CandidateStage,
   HrWorkspaceData,
@@ -122,44 +122,61 @@ export function HrDashboardClient({
 
   return (
     <div className="flex flex-col gap-6 max-w-[1260px] mx-auto">
-      <div className="flex flex-wrap items-center gap-2 rounded-[14px] border border-[var(--mec-line)] bg-[var(--mec-surface)] px-4 py-3 shadow-[var(--mec-shadow-xs)]">
-        <span className="text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[var(--mec-muted)] mr-1">
-          HR Recruitment Modules:
-        </span>
-        <Link
-          href="/hr/recruitment"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mec-purple-tint)] px-3 py-1 text-[12px] font-semibold text-[#7720E9] no-underline hover:bg-[#7720E9] hover:text-white transition-colors"
-        >
-          <BarChart3 className="w-3.5 h-3.5" />
-          Recruitment Overview
-        </Link>
-        <Link
-          href="/hr/staff-applications"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mec-blue-tint)] px-3 py-1 text-[12px] font-semibold text-[#2457C5] no-underline hover:bg-[#2457C5] hover:text-white transition-colors"
-        >
-          <Briefcase className="w-3.5 h-3.5" />
-          Staff Applications
-        </Link>
-        <Link
-          href="/hr/talent-pool"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--mec-line-strong)] bg-[var(--mec-surface-subtle)] px-3 py-1 text-[12px] font-semibold text-[var(--mec-ink)] no-underline hover:border-[#7720E9] transition-colors"
-        >
-          <UserSearch className="w-3.5 h-3.5" />
-          Talent Pool
-        </Link>
-        <Link
-          href="/website-leads"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--mec-line-strong)] bg-[var(--mec-surface-subtle)] px-3 py-1 text-[12px] font-semibold text-[var(--mec-ink)] no-underline hover:border-[#2457C5] transition-colors"
-        >
-          <Globe className="w-3.5 h-3.5" />
-          Website Careers Leads
-        </Link>
-      </div>
-      <PageHeader
-        eyebrow="Human Resources · People & Compliance"
-        title="HR Dashboard"
-        subtitle="Hiring pipelines, onboarding checklists, staff directory, leave tracking, performance, compliance vault and workforce analytics."
-      />
+      <DashboardHeroBanner role="hr_officer">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#7720E9] backdrop-blur-sm">
+                Human Resources
+              </span>
+              <span className="inline-flex items-center rounded-full bg-[var(--mec-blue-tint)] px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5] backdrop-blur-sm">
+                HR OFFICER
+              </span>
+            </div>
+
+            <h1 className="m-0 text-[26px] sm:text-[30px] leading-[34px] sm:leading-[38px] font-semibold tracking-[-0.02em] text-[var(--mec-ink)]">
+              HR Dashboard
+            </h1>
+            <p className="m-0 mt-1 text-[14px] leading-[22px] text-[var(--mec-muted)] max-w-[680px]">
+              Hiring pipelines, onboarding checklists, staff directory, leave tracking, performance, compliance vault and workforce analytics.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 pt-4 border-t border-[var(--mec-line)]/80 flex flex-wrap items-center gap-2">
+          <span className="text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[var(--mec-muted)] mr-1">
+            HR Recruitment:
+          </span>
+          <Link
+            href="/hr/recruitment"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#7720E9] px-3.5 py-1.5 text-[12px] font-semibold !text-white no-underline hover:bg-[#6315CB] transition-colors"
+          >
+            <BarChart3 className="w-3.5 h-3.5" />
+            Recruitment Overview
+          </Link>
+          <Link
+            href="/hr/staff-applications"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mec-blue-tint)] px-3.5 py-1.5 text-[12px] font-semibold text-[#2457C5] no-underline hover:bg-[#2457C5] hover:text-white transition-colors"
+          >
+            <Briefcase className="w-3.5 h-3.5" />
+            Staff Applications
+          </Link>
+          <Link
+            href="/hr/talent-pool"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/85 backdrop-blur-sm px-3.5 py-1.5 text-[12px] font-semibold text-[var(--mec-ink)] no-underline hover:border-[#7720E9] transition-colors"
+          >
+            <UserSearch className="w-3.5 h-3.5" />
+            Talent Pool
+          </Link>
+          <Link
+            href="/website-leads"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/85 backdrop-blur-sm px-3.5 py-1.5 text-[12px] font-semibold text-[var(--mec-ink)] no-underline hover:border-[#2457C5] transition-colors"
+          >
+            <Globe className="w-3.5 h-3.5" />
+            Website Careers Leads
+          </Link>
+        </div>
+      </DashboardHeroBanner>
 
       {/* Top KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

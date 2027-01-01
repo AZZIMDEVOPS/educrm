@@ -27,6 +27,10 @@ import {
   NotificationBanner,
 } from "@/components/ui/primitives";
 import { SchoolMediaFeed } from "@/components/dashboard/SchoolMediaFeed";
+import {
+  DashboardHeroBanner,
+  type DashboardHeroRole,
+} from "@/components/dashboard/DashboardHeroBanner";
 import { InterviewTrackerPanel } from "@/components/applications/InterviewTrackerPanel";
 import type {
   DashboardActivityItem,
@@ -46,6 +50,7 @@ export function DashboardClient({
   initialMediaFeed,
   interviewTracker,
   userName,
+  userRole = "marketing",
   roleOverview,
   quickLinks = [],
 }: {
@@ -53,6 +58,7 @@ export function DashboardClient({
   initialMediaFeed?: SchoolMediaFeedPayload;
   interviewTracker?: InterviewTrackerData;
   userName?: string;
+  userRole?: DashboardHeroRole;
   roleOverview?: { roleTitle: string; functions: string[] };
   quickLinks?: DashboardQuickLink[];
 }) {
@@ -209,19 +215,19 @@ export function DashboardClient({
 
   return (
     <div className="flex flex-col gap-6 max-w-[1260px] mx-auto">
-      {/* Apple-inspired Clean Welcome & Filter Surface */}
-      <header className="rounded-[20px] border border-[var(--mec-line)] bg-[var(--mec-surface)] p-6 sm:p-7 shadow-[var(--mec-shadow-xs)]">
+      {/* Apple-inspired Blurred Welcome & Filter Surface */}
+      <DashboardHeroBanner role={userRole}>
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#7720E9]">
+              <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#7720E9] backdrop-blur-sm">
                 {data.selectedIntakeName}
               </span>
-              <span className="inline-flex items-center rounded-full border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5]">
+              <span className="inline-flex items-center rounded-full border border-[var(--mec-line)] bg-[var(--mec-surface)]/85 backdrop-blur-sm px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5]">
                 {getCurrentCambridgeTerm().label}
               </span>
               {roleOverview && (
-                <span className="inline-flex items-center rounded-full bg-[var(--mec-blue-tint)] px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5]">
+                <span className="inline-flex items-center rounded-full bg-[var(--mec-blue-tint)] px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5] backdrop-blur-sm">
                   {roleOverview.roleTitle}
                 </span>
               )}
@@ -241,7 +247,7 @@ export function DashboardClient({
                 {roleOverview.functions.map((fn) => (
                   <span
                     key={fn}
-                    className="rounded-full border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] px-3 py-1 text-[11.5px] font-medium text-[var(--mec-muted)]"
+                    className="rounded-full border border-[var(--mec-line)] bg-[var(--mec-surface)]/85 backdrop-blur-sm px-3 py-1 text-[11.5px] font-medium text-[var(--mec-muted)]"
                   >
                     {fn}
                   </span>
@@ -256,7 +262,7 @@ export function DashboardClient({
               aria-label="Intake"
               value={intakeId}
               onChange={(e) => handleIntakeChange(e.target.value)}
-              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#7720E9]/50 transition-colors"
+              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#7720E9]/50 transition-colors"
             >
               {data.intakes.map((i) => (
                 <option key={i.id} value={i.id}>
@@ -271,7 +277,7 @@ export function DashboardClient({
               aria-label="Section"
               value={sectionId}
               onChange={(e) => handleSectionChange(e.target.value)}
-              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#7720E9]/50 transition-colors"
+              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#7720E9]/50 transition-colors"
             >
               <option value="all">All sections</option>
               {data.sections.map((s) => (
@@ -423,7 +429,7 @@ export function DashboardClient({
             </div>
           </div>
         )}
-      </header>
+      </DashboardHeroBanner>
 
       {exportError && (
         <NotificationBanner tone="error" onDismiss={() => setExportError(null)}>

@@ -19,8 +19,11 @@ import {
   LoadingSpinner,
   MetricCard,
   NotificationBanner,
-  PageHeader,
 } from "@/components/ui/primitives";
+import {
+  DashboardHeroBanner,
+  type DashboardHeroRole,
+} from "@/components/dashboard/DashboardHeroBanner";
 import type { DashboardData } from "@/server/services/dashboard-service";
 import type { InterviewTrackerData } from "@/server/services/interview-tracker-service";
 import { InterviewTrackerPanel } from "@/components/applications/InterviewTrackerPanel";
@@ -32,25 +35,53 @@ export type ReportViewerRole = "coo" | "admin" | "super_admin";
 
 const AUDIENCE_COPY: Record<
   ReportViewerRole,
-  { eyebrow: string; title: string; subtitlePrefix: string }
+  {
+    eyebrow: string;
+    roleBadge: string;
+    heroRole: DashboardHeroRole;
+    title: string;
+    subtitlePrefix: string;
+    chips: string[];
+  }
 > = {
   coo: {
     eyebrow: "Chief Operating Officer · Executive Reporting",
+    roleBadge: "COO",
+    heroRole: "leadership",
     title: "Executive Reports",
     subtitlePrefix:
       "Simplified executive overview of institutional enquiries, admissions conversion, capacity and sources.",
+    chips: [
+      "Executive Enrolment Totals",
+      "Conversion & Funnel Oversight",
+      "Board-Ready Exports",
+    ],
   },
   admin: {
     eyebrow: "Admin · Simplified Data & Reports",
+    roleBadge: "ADMIN",
+    heroRole: "head_of_admissions",
     title: "Admissions Data & Reports",
     subtitlePrefix:
       "Simplified read-only view from enquiries through admissions, capacity, sources and response performance.",
+    chips: [
+      "Admissions Reporting",
+      "Intake Capacity & Funnel",
+      "Interview & Source Tracking",
+    ],
   },
   super_admin: {
     eyebrow: "Super Admin (ICT Officer) · Institutional Reports & Oversight",
+    roleBadge: "SUPER ADMIN · ICT OFFICER",
+    heroRole: "super_admin",
     title: "System Data & Reports",
     subtitlePrefix:
       "Simplified institutional overview from enquiries to admissions alongside system governance.",
+    chips: [
+      "Institutional Oversight",
+      "User & System Governance",
+      "Full Admissions & Reports",
+    ],
   },
 };
 
@@ -157,18 +188,47 @@ export function CooReportsDashboard({
 
   return (
     <div className="flex flex-col gap-6 max-w-[1240px] mx-auto">
-      <PageHeader
-        eyebrow={`${copy.eyebrow} · CBC Term ${cbcCurrent.term}, ${cbcCurrent.year} · ${camCurrent.label}`}
-        title={copy.title}
-        subtitle={`${copy.subtitlePrefix} (${data.baselineSubtitle})`}
-        actions={
+      <DashboardHeroBanner role={copy.heroRole}>
+        <div className="flex flex-wrap items-start justify-between gap-5">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#7720E9] backdrop-blur-sm">
+                CBC Term {cbcCurrent.term}, {cbcCurrent.year}
+              </span>
+              <span className="inline-flex items-center rounded-full border border-[var(--mec-line)] bg-[var(--mec-surface)]/85 backdrop-blur-sm px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5]">
+                {camCurrent.label}
+              </span>
+              <span className="inline-flex items-center rounded-full bg-[var(--mec-blue-tint)] px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5] backdrop-blur-sm">
+                {copy.roleBadge}
+              </span>
+              {loading && <LoadingSpinner label="Refreshing" />}
+            </div>
+
+            <h1 className="m-0 text-[26px] sm:text-[30px] leading-[34px] sm:leading-[38px] font-semibold tracking-[-0.02em] text-[var(--mec-ink)]">
+              {copy.title}
+            </h1>
+            <p className="m-0 mt-1 text-[14px] leading-[22px] text-[var(--mec-muted)] max-w-[680px]">
+              {copy.subtitlePrefix} ({data.baselineSubtitle})
+            </p>
+
+            <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+              {copy.chips.map((chip) => (
+                <span
+                  key={chip}
+                  className="rounded-full border border-[var(--mec-line)] bg-[var(--mec-surface)]/85 backdrop-blur-sm px-3 py-1 text-[11.5px] font-medium text-[var(--mec-muted)]"
+                >
+                  {chip}
+                </span>
+              ))}
+            </div>
+          </div>
+
           <div className="flex flex-wrap items-center gap-2.5">
-            {loading && <LoadingSpinner label="Refreshing" />}
             <select
               aria-label="Intake"
               value={intakeId}
               onChange={(e) => handleIntakeChange(e.target.value)}
-              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] px-3.5 text-[13px] font-medium text-[var(--mec-ink)]"
+              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#7720E9]/50 transition-colors"
             >
               {data.intakes.map((i) => (
                 <option key={i.id} value={i.id}>
@@ -183,7 +243,7 @@ export function CooReportsDashboard({
               aria-label="Section"
               value={sectionId}
               onChange={(e) => handleSectionChange(e.target.value)}
-              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] px-3.5 text-[13px] font-medium text-[var(--mec-ink)]"
+              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#7720E9]/50 transition-colors"
             >
               <option value="all">All sections</option>
               {data.sections.map((s) => (
@@ -193,8 +253,8 @@ export function CooReportsDashboard({
               ))}
             </select>
           </div>
-        }
-      />
+        </div>
+      </DashboardHeroBanner>
 
       {exportError && (
         <NotificationBanner tone="error" onDismiss={() => setExportError(null)}>

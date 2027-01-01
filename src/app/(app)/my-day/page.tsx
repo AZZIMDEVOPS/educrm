@@ -11,5 +11,5 @@ export default async function MyDayPage() {
   }
 
   const initialData = await getMyDayData(user, {});
-  return <MyDayClient initialData={initialData} />;
+  return <MyDayClient initialData={initialData} userRole={user.role} />;
 }

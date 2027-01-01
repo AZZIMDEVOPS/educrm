@@ -5,7 +5,12 @@ import Link from "next/link";
 import { Phone, Plus, Search, CheckCircle2, Clock, AlertTriangle } from "lucide-react";
 import { MessageReleaseCard } from "@/components/messaging/MessageReleaseCard";
 import { ConvertToApplicationButton } from "@/components/applications/ConvertToApplicationButton";
+import {
+  DashboardHeroBanner,
+  type DashboardHeroRole,
+} from "@/components/dashboard/DashboardHeroBanner";
 import { formatTimeNairobi } from "@/lib/format";
+import { getCurrentCambridgeTerm, getCurrentNairobiTerm } from "@/lib/current-intake";
 import type {
   MyDayAnswerItem,
   MyDayData,
@@ -76,7 +81,13 @@ const VISIT_LABELS: Record<string, string> = {
   assessment: "Assessment",
 };
 
-export function MyDayClient({ initialData }: { initialData: MyDayData }) {
+export function MyDayClient({
+  initialData,
+  userRole = "admissions_officer",
+}: {
+  initialData: MyDayData;
+  userRole?: DashboardHeroRole;
+}) {
   const [data, setData] = useState<MyDayData>(initialData);
   const [ownerFilter, setOwnerFilter] = useState(initialData.selectedOwnerId);
   const [q, setQ] = useState("");
@@ -289,63 +300,80 @@ export function MyDayClient({ initialData }: { initialData: MyDayData }) {
     data.unassignedEnquiries.length === 0 &&
     !q.trim();
 
+  const cbcCurrent = getCurrentNairobiTerm();
+  const camCurrent = getCurrentCambridgeTerm();
+
   return (
-    <div className="flex flex-col gap-5 max-w-[1220px]">
-      {/* Header */}
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="m-0 text-[26px] sm:text-[28px] leading-[34px] tracking-[-0.02em] font-semibold text-[#1D1D1F]">
-            {nairobiGreeting()}, {firstName}
-          </h1>
-          <p className="m-0 mt-0.5 text-[14px] leading-[22px] text-[#777777]">
-            {formatNairobiToday()}.{sectionsText ? ` ${sectionsText}` : ""}
-          </p>
-          {/* Compact mobile summary (matches my-day-phone.html) */}
-          <p className="m-0 mt-1 text-[13px] text-[#7720E9] font-medium sm:hidden">
-            {data.counts.waitingFirstReply} waiting for a reply, {data.counts.overdueFollowUps}{" "}
-            overdue
-          </p>
-        </div>
+    <div className="flex flex-col gap-5 max-w-[1220px] mx-auto">
+      {/* Blurred Classroom Hero Header */}
+      <DashboardHeroBanner role={userRole}>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#7720E9] backdrop-blur-sm">
+                Term {cbcCurrent.term}, {cbcCurrent.year}
+              </span>
+              <span className="inline-flex items-center rounded-full border border-[var(--mec-line)] bg-[var(--mec-surface)]/85 backdrop-blur-sm px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5]">
+                {camCurrent.label}
+              </span>
+              <span className="inline-flex items-center rounded-full bg-[var(--mec-blue-tint)] px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5] backdrop-blur-sm">
+                ADMISSIONS LIAISON OFFICER
+              </span>
+            </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {data.canFilterTeam && (
-            <select
-              aria-label="Filter by owner"
-              value={ownerFilter}
-              onChange={(e) => setOwnerFilter(e.target.value)}
-              className="min-h-[44px] rounded-[10px] border border-[#D2D2DA] bg-white px-3 text-[14px] text-[#1D1D1F]"
+            <h1 className="m-0 text-[26px] sm:text-[30px] leading-[34px] sm:leading-[38px] tracking-[-0.02em] font-semibold text-[var(--mec-ink)]">
+              {nairobiGreeting()}, {firstName}
+            </h1>
+            <p className="m-0 mt-1 text-[14px] leading-[22px] text-[var(--mec-muted)]">
+              {formatNairobiToday()}.{sectionsText ? ` ${sectionsText}` : ""}
+            </p>
+            {/* Compact mobile summary (matches my-day-phone.html) */}
+            <p className="m-0 mt-1 text-[13px] text-[#7720E9] font-medium sm:hidden">
+              {data.counts.waitingFirstReply} waiting for a reply, {data.counts.overdueFollowUps}{" "}
+              overdue
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {data.canFilterTeam && (
+              <select
+                aria-label="Filter by owner"
+                value={ownerFilter}
+                onChange={(e) => setOwnerFilter(e.target.value)}
+                className="min-h-[42px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm px-3 text-[13.5px] text-[var(--mec-ink)]"
+              >
+                <option value="all">Whole team</option>
+                <option value="unassigned">Unassigned</option>
+                {data.owners.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.name}
+                  </option>
+                ))}
+              </select>
+            )}
+
+            <label className="flex items-center gap-2 min-h-[42px] px-3 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm text-[var(--mec-muted)]">
+              <Search className="w-[17px] h-[17px] shrink-0" aria-hidden="true" />
+              <input
+                type="search"
+                aria-label="Search families"
+                placeholder="Name, phone or estate"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                className="w-[175px] sm:w-[195px] border-0 bg-transparent text-[13.5px] text-[var(--mec-ink)] focus:outline-none"
+              />
+            </label>
+
+            <Link
+              href="/new-enquiry"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-[10px] bg-[#7720E9] px-4 text-[13.5px] font-medium !text-white no-underline hover:bg-[#6315CB] shadow-[0_1px_2px_rgba(119,32,233,0.22)] transition-colors"
             >
-              <option value="all">Whole team</option>
-              <option value="unassigned">Unassigned</option>
-              {data.owners.map((o) => (
-                <option key={o.id} value={o.id}>
-                  {o.name}
-                </option>
-              ))}
-            </select>
-          )}
-
-          <label className="flex items-center gap-2 min-h-[44px] px-3 rounded-[10px] border border-[#D2D2DA] bg-white text-[#777777]">
-            <Search className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
-            <input
-              type="search"
-              aria-label="Search families"
-              placeholder="Name, phone or estate"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              className="w-[175px] sm:w-[195px] border-0 bg-transparent text-[14px] text-[#1D1D1F] focus:outline-none"
-            />
-          </label>
-
-          <Link
-            href="/new-enquiry"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium !text-white no-underline hover:bg-[#6315CB]"
-          >
-            <Plus className="w-[18px] h-[18px]" aria-hidden="true" />
-            New enquiry
-          </Link>
+              <Plus className="w-[17px] h-[17px]" aria-hidden="true" />
+              New enquiry
+            </Link>
+          </div>
         </div>
-      </header>
+      </DashboardHeroBanner>
 
       {/* Top 5 counts — fit all 5 in one row on desktop (Item 16) */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">

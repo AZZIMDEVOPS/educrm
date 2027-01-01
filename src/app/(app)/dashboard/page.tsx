@@ -163,6 +163,7 @@ export default async function DashboardPage({
       initialMediaFeed={initialMediaFeed}
       interviewTracker={interviewTracker}
       userName={user.name}
+      userRole={user.role}
       roleOverview={roleFunctionsFor(user.role)}
       quickLinks={quickLinksFor(user.role)}
     />
