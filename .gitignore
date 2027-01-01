@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.enc
+uploads/
+docs.zip
+enquire-page.zip
+enquire-page/
+mec logos/
+screenshots/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db

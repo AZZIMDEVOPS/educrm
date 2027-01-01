@@ -1,0 +1,10 @@
+[Unit]
+Description=MEC ONE offer expiry & 2-working-day reminder job
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker compose -f /opt/mec-one/deploy/docker-compose.staging-nginx.yml --env-file /etc/mec-one/.env --profile tools run --rm -T --user 1001:1001 -e HOME=/tmp tools npm run jobs:offers
+StandardOutput=append:/var/log/mec-one-offers.log
+StandardError=append:/var/log/mec-one-offers.log

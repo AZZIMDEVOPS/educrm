@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+:root {
+  /* Official MEC Brand Identity */
+  --mec-purple: #7720e9;
+  --mec-purple-hover: #6315cb;
+  --mec-purple-active: #5410b2;
+  --mec-deep-purple: #4a1296;
+  --mec-purple-tint: #f3ecfd;
+  --mec-purple-border: #dec8fa;
+
+  --mec-blue: #2457c5;
+  --mec-blue-hover: #1b469f;
+  --mec-blue-tint: #edf2fc;
+  --mec-blue-border: #c7d7f5;
+
+  /* Apple-inspired Neutral Surfaces & Ink */
+  --mec-surface: #ffffff;
+  --mec-surface-subtle: #fafafc;
+  --mec-page: #f5f5f7;
+  --mec-ink: #1d1d1f;
+  --mec-muted: #777777;
+  --mec-line: #e8e8ed;
+  --mec-line-strong: #d2d2da;
+
+  /* Semantic Status Tokens (Strictly MEC-compliant — no yellow, gold, orange or brown) */
+  --mec-on-track-fg: #52525b;
+  --mec-on-track-bg: #efeff4;
+  --mec-due-soon-fg: #2457c5;
+  --mec-due-soon-bg: #edf2fc;
+  --mec-overdue-fg: #c4251d;
+  --mec-overdue-bg: #fdecea;
+  --mec-overdue-border: #f3c4c0;
+  --mec-done-fg: #17613f;
+  --mec-done-bg: #e6f4ec;
+  --mec-done-border: #b7dec7;
+  --mec-info-fg: #7720e9;
+  --mec-info-bg: #f3ecfd;
+
+  /* Elevation & Motion */
+  --mec-shadow-xs: 0 1px 2px rgba(29, 29, 31, 0.04);
+  --mec-shadow-sm: 0 2px 8px rgba(29, 29, 31, 0.05), 0 1px 2px rgba(29, 29, 31, 0.03);
+  --mec-shadow-md: 0 10px 28px rgba(29, 29, 31, 0.08), 0 2px 6px rgba(29, 29, 31, 0.04);
+  --mec-shadow-lg: 0 24px 56px rgba(29, 29, 31, 0.14), 0 4px 12px rgba(29, 29, 31, 0.06);
+  --mec-focus-ring: 0 0 0 3px rgba(119, 32, 233, 0.22);
+  --mec-radius-sm: 8px;
+  --mec-radius-md: 12px;
+  --mec-radius-lg: 16px;
+  --mec-radius-xl: 20px;
+}
+
+html[data-theme="dark"] {
+  --mec-purple: #8e42f5;
+  --mec-purple-hover: #7720e9;
+  --mec-purple-active: #6315cb;
+  --mec-deep-purple: #251142;
+  --mec-purple-tint: rgba(119, 32, 233, 0.18);
+  --mec-purple-border: rgba(142, 66, 245, 0.36);
+
+  --mec-blue: #4d82f3;
+  --mec-blue-hover: #366de4;
+  --mec-blue-tint: rgba(36, 87, 197, 0.18);
+  --mec-blue-border: rgba(77, 130, 243, 0.36);
+
+  --mec-surface: #18181f;
+  --mec-surface-subtle: #202029;
+  --mec-page: #0f0f13;
+  --mec-ink: #f5f5f7;
+  --mec-muted: #9a9aa6;
+  --mec-line: #2a2a35;
+  --mec-line-strong: #3b3b49;
+
+  --mec-on-track-fg: #c2c2ce;
+  --mec-on-track-bg: #262632;
+  --mec-due-soon-fg: #7ea8ff;
+  --mec-due-soon-bg: rgba(36, 87, 197, 0.22);
+  --mec-overdue-fg: #ff7a72;
+  --mec-overdue-bg: rgba(196, 37, 29, 0.2);
+  --mec-overdue-border: rgba(255, 122, 114, 0.35);
+  --mec-done-fg: #5cd69a;
+  --mec-done-bg: rgba(23, 97, 63, 0.26);
+  --mec-done-border: rgba(92, 214, 154, 0.32);
+  --mec-info-fg: #b685fa;
+  --mec-info-bg: rgba(119, 32, 233, 0.22);
+
+  --mec-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --mec-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --mec-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --mec-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --mec-focus-ring: 0 0 0 3px rgba(142, 66, 245, 0.35);
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-mec-purple: var(--mec-purple);
+  --color-mec-deep-purple: var(--mec-deep-purple);
+  --color-mec-blue: var(--mec-blue);
+  --color-mec-purple-tint: var(--mec-purple-tint);
+  --color-mec-ink: var(--mec-ink);
+  --color-mec-muted: var(--mec-muted);
+  --color-mec-line: var(--mec-line);
+  --color-mec-page: var(--mec-page);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  font-family: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--mec-page);
+  color: var(--mec-ink);
+  font-family: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  a {
+    color: var(--mec-purple);
+    transition: color 150ms ease;
+  }
+
+  a:hover {
+    color: var(--mec-blue);
+  }
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--mec-focus-ring);
+}
+
+/* Smooth subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(119, 119, 119, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(119, 119, 119, 0.45);
+}
+
+@keyframes mec-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes mec-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mec-skeleton {
+  background-color: var(--mec-line);
+  border-radius: 8px;
+  animation: mec-pulse 1.6s ease-in-out infinite;
+}
+
+.mec-modal-enter {
+  animation: mec-fade-up 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Consistent dark-mode surface & border adaptation across module utilities */
+html[data-theme="dark"] .bg-white {
+  background-color: var(--mec-surface) !important;
+}
+html[data-theme="dark"] .bg-\[\#F5F5F7\],
+html[data-theme="dark"] .bg-\[\#FAFAFC\],
+html[data-theme="dark"] .bg-\[\#F6F5FA\],
+html[data-theme="dark"] .bg-\[\#FAF9FD\] {
+  background-color: var(--mec-surface-subtle) !important;
+}
+html[data-theme="dark"] .bg-\[\#F3ECFD\],
+html[data-theme="dark"] .bg-\[\#F0EAFB\] {
+  background-color: var(--mec-purple-tint) !important;
+}
+html[data-theme="dark"] .bg-\[\#EDF2FC\],
+html[data-theme="dark"] .bg-\[\#E8EEFB\],
+html[data-theme="dark"] .bg-\[\#EEF3FC\] {
+  background-color: var(--mec-blue-tint) !important;
+}
+html[data-theme="dark"] .bg-\[\#FDECEA\] {
+  background-color: var(--mec-overdue-bg) !important;
+}
+html[data-theme="dark"] .bg-\[\#E6F4EC\],
+html[data-theme="dark"] .bg-\[\#E3F4EB\] {
+  background-color: var(--mec-done-bg) !important;
+}
+html[data-theme="dark"] .bg-\[\#EFEFF4\],
+html[data-theme="dark"] .bg-\[\#EFEDF5\] {
+  background-color: var(--mec-on-track-bg) !important;
+}
+html[data-theme="dark"] .text-\[\#1D1D1F\],
+html[data-theme="dark"] .text-\[\#1B1533\] {
+  color: var(--mec-ink) !important;
+}
+html[data-theme="dark"] .text-\[\#777777\],
+html[data-theme="dark"] .text-\[\#5E5873\] {
+  color: var(--mec-muted) !important;
+}
+html[data-theme="dark"] .text-\[\#7720E9\],
+html[data-theme="dark"] .text-\[\#5422A8\] {
+  color: #b685fa !important;
+}
+html[data-theme="dark"] .text-\[\#2457C5\] {
+  color: #7ea8ff !important;
+}
+html[data-theme="dark"] .text-\[\#C4251D\] {
+  color: var(--mec-overdue-fg) !important;
+}
+html[data-theme="dark"] .text-\[\#17613F\] {
+  color: var(--mec-done-fg) !important;
+}
+html[data-theme="dark"] .border-\[\#E8E8ED\],
+html[data-theme="dark"] .border-\[\#EFEFF4\],
+html[data-theme="dark"] .border-\[\#E3DFEE\],
+html[data-theme="dark"] .border-\[\#D2D2DA\],
+html[data-theme="dark"] .border-\[\#CFC9DF\],
+html[data-theme="dark"] .border-\[\#B9B1CF\],
+html[data-theme="dark"] .border-\[\#DEC8FA\],
+html[data-theme="dark"] .border-\[\#C7D7F5\],
+html[data-theme="dark"] .border-\[\#F3C4C0\],
+html[data-theme="dark"] .border-\[\#B7DEC7\] {
+  border-color: var(--mec-line) !important;
+}
+html[data-theme="dark"] .divide-\[\#E8E8ED\] > :not([hidden]) ~ :not([hidden]),
+html[data-theme="dark"] .divide-\[\#E3DFEE\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--mec-line) !important;
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: var(--mec-surface-subtle);
+  color: var(--mec-ink);
+  border-color: var(--mec-line-strong);
+}
+html[data-theme="dark"] option {
+  background-color: var(--mec-surface);
+  color: var(--mec-ink);
+}

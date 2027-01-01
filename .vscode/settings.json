@@ -1,0 +1,12 @@
+{
+  "css.lint.unknownAtRules": "ignore",
+  "files.associations": {
+    "*.sql": "plaintext",
+    "**/drizzle/*.sql": "plaintext"
+  },
+  "sql.dialect": "PostgreSQL",
+  "mssql.enableIntelliSense": false,
+  "mssql.intelliSense.enableIntelliSense": false,
+  "mssql.intelliSense.enableErrorChecking": false,
+  "mssql.intelliSense.enableSuggestions": false
+}

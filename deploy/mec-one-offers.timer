@@ -1,0 +1,9 @@
+[Unit]
+Description=Run MEC ONE offer expiry & reminder job every 15 minutes
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+
+[Install]
+WantedBy=timers.target
