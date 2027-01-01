@@ -70,7 +70,7 @@ export function DashboardHeroBanner({
           alt=""
           loading="eager"
           decoding="async"
-          className="h-full w-full object-cover scale-110 blur-[6px] opacity-85 select-none"
+          className="h-full w-full object-cover scale-105 blur-[2px] opacity-90 select-none"
           style={{ objectPosition: bg.objectPosition }}
         />
         <div

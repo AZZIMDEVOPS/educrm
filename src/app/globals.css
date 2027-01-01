@@ -51,10 +51,10 @@
   /* Blurred Dashboard Hero Frosted Scrim (Light Mode — MEC Purple/Blue frost) */
   --mec-hero-scrim: linear-gradient(
     102deg,
-    rgba(255, 255, 255, 0.94) 0%,
-    rgba(255, 255, 255, 0.87) 44%,
-    rgba(243, 236, 253, 0.62) 76%,
-    rgba(237, 242, 252, 0.44) 100%
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.8) 42%,
+    rgba(243, 236, 253, 0.45) 74%,
+    rgba(237, 242, 252, 0.25) 100%
   );
 }
 
@@ -101,10 +101,10 @@ html[data-theme="dark"] {
   /* Blurred Dashboard Hero Frosted Scrim (Dark Mode) */
   --mec-hero-scrim: linear-gradient(
     102deg,
-    rgba(24, 24, 31, 0.94) 0%,
-    rgba(24, 24, 31, 0.86) 46%,
-    rgba(37, 17, 66, 0.72) 78%,
-    rgba(24, 24, 31, 0.56) 100%
+    rgba(24, 24, 31, 0.92) 0%,
+    rgba(24, 24, 31, 0.8) 44%,
+    rgba(37, 17, 66, 0.56) 76%,
+    rgba(24, 24, 31, 0.38) 100%
   );
 }
 
