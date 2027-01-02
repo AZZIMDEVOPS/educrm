@@ -292,7 +292,7 @@ export function HrTalentPoolClient({
               Add Talent Pool Profile
             </Button>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mec-purple-tint)] px-3 py-1 text-[12px] font-medium text-[#7720E9]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mec-purple-tint)] px-3 py-1 text-[12px] font-medium text-[#2457C5]">
               <Lock className="w-3.5 h-3.5" />
               Admin Oversight View
             </span>
@@ -429,7 +429,7 @@ export function HrTalentPoolClient({
                     className="hover:bg-[var(--mec-surface-subtle)] transition-colors"
                   >
                     <td className="py-3 pr-3 whitespace-nowrap">
-                      <div className="font-semibold text-[#7720E9]">{c.candidateCode}</div>
+                      <div className="font-semibold text-[#2457C5]">{c.candidateCode}</div>
                       <div className="text-[11px] text-[var(--mec-muted)]">
                         {formatDateTimeNairobi(c.createdAt)}
                       </div>
@@ -444,7 +444,7 @@ export function HrTalentPoolClient({
                       {c.highestQualification || "—"}
                     </td>
                     <td className="py-3 px-3">
-                      <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-medium text-[#7720E9]">
+                      <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5]">
                         {c.specialisation || "General"}
                       </span>
                     </td>
@@ -563,7 +563,7 @@ export function HrTalentPoolClient({
           <div className="w-full max-w-[760px] rounded-[20px] border border-[var(--mec-line)] bg-[var(--mec-surface)] p-6 shadow-2xl max-h-[92vh] overflow-y-auto flex flex-col gap-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="text-[12px] font-semibold text-[#7720E9]">
+                <span className="text-[12px] font-semibold text-[#2457C5]">
                   {active.candidateCode} · Talent Pool
                 </span>
                 <h2 className="m-0 text-[20px] font-semibold text-[var(--mec-ink)]">
@@ -663,9 +663,9 @@ export function HrTalentPoolClient({
             </div>
 
             {/* Link Existing Candidate to a Specific Job Application (Zero Duplicate Profile) */}
-            <div className="rounded-[14px] border border-[#D8C2FA] bg-[var(--mec-purple-tint)]/40 p-4 flex flex-col gap-3">
+            <div className="rounded-[14px] border border-[#C7D7F5] bg-[var(--mec-purple-tint)]/40 p-4 flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[#7720E9]">
+                <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[#2457C5]">
                   <Link2 className="w-4 h-4" />
                   Linked Job Applications ({active.linkedApplications.length})
                 </div>
@@ -736,7 +736,7 @@ export function HrTalentPoolClient({
                     >
                       <div>
                         <strong className="text-[var(--mec-ink)]">{doc.originalFilename}</strong>
-                        <span className="ml-2 text-[11px] text-[#7720E9]">
+                        <span className="ml-2 text-[11px] text-[#2457C5]">
                           {HR_DOC_TYPE_LABELS[doc.docType]}
                         </span>
                       </div>

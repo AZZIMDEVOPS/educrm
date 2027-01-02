@@ -11,7 +11,7 @@ Admissions CRM for a school: enquiries, family records, pipeline, follow-ups, vi
    - `FILE_ENCRYPTION_KEY` and `ALTCHA_HMAC_KEY`, each a new value from `openssl rand -hex 32`
    - `UPLOADS_DIR=./uploads`
 4. `npm run db:setup`
-5. `npm run dev`, then open http://localhost:3000
+5. `npm run dev`, then open <http://localhost:3000>
 
 Local setup creates made-up staff accounts. Their emails and shared password are in `src/db/seed.ts`. Super Admin and Head of Admissions must set up two-factor sign-in the first time. `npm run db:seed-demo` adds made-up families.
 

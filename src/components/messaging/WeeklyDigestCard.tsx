@@ -133,7 +133,7 @@ export function WeeklyDigestCard() {
           type="button"
           disabled={busy}
           onClick={() => (preview ? setPreview(null) : void showPreview())}
-          className="min-h-[44px] rounded-[8px] border border-[#7720E9] bg-white px-4 text-[14px] font-medium text-[#7720E9] hover:bg-[#F5F5F7] disabled:opacity-60 cursor-pointer"
+          className="min-h-[44px] rounded-[8px] border border-[#2457C5] bg-white px-4 text-[14px] font-medium text-[#2457C5] hover:bg-[#F5F5F7] disabled:opacity-60 cursor-pointer"
         >
           {busy ? "Preparing..." : preview ? "Hide preview" : "Preview with today's figures"}
         </button>

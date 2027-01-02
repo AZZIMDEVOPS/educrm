@@ -370,7 +370,7 @@ export function MoveStageModal({
               aria-pressed={mode === "advance"}
               className={`min-h-[40px] rounded-[8px] px-3 text-[13px] font-medium border ${
                 mode === "advance"
-                  ? "bg-[#7720E9] text-white border-[#7720E9]"
+                  ? "bg-[#2457C5] text-white border-[#2457C5]"
                   : "bg-white text-[#1D1D1F] border-[#D2D2DA] hover:bg-[#F5F5F7]"
               }`}
             >
@@ -388,7 +388,7 @@ export function MoveStageModal({
               aria-pressed={mode === "extend_offer"}
               className={`min-h-[40px] rounded-[8px] px-3 text-[13px] font-medium border ${
                 mode === "extend_offer"
-                  ? "bg-[#7720E9] text-white border-[#7720E9]"
+                  ? "bg-[#2457C5] text-white border-[#2457C5]"
                   : "bg-white text-[#1D1D1F] border-[#D2D2DA] hover:bg-[#F5F5F7]"
               }`}
             >
@@ -405,7 +405,7 @@ export function MoveStageModal({
               aria-pressed={mode === "reopen"}
               className={`min-h-[40px] rounded-[8px] px-3 text-[13px] font-medium border ${
                 mode === "reopen"
-                  ? "bg-[#7720E9] text-white border-[#7720E9]"
+                  ? "bg-[#2457C5] text-white border-[#2457C5]"
                   : "bg-white text-[#1D1D1F] border-[#D2D2DA] hover:bg-[#F5F5F7]"
               }`}
             >
@@ -422,7 +422,7 @@ export function MoveStageModal({
               aria-pressed={mode === "backward"}
               className={`min-h-[40px] rounded-[8px] px-3 text-[13px] font-medium border ${
                 mode === "backward"
-                  ? "bg-[#7720E9] text-white border-[#7720E9]"
+                  ? "bg-[#2457C5] text-white border-[#2457C5]"
                   : "bg-white text-[#1D1D1F] border-[#D2D2DA] hover:bg-[#F5F5F7]"
               }`}
             >
@@ -439,7 +439,7 @@ export function MoveStageModal({
               aria-pressed={mode === "waitlisted"}
               className={`min-h-[40px] rounded-[8px] px-3 text-[13px] font-medium border ${
                 mode === "waitlisted"
-                  ? "bg-[#7720E9] text-white border-[#7720E9]"
+                  ? "bg-[#2457C5] text-white border-[#2457C5]"
                   : "bg-white text-[#1D1D1F] border-[#D2D2DA] hover:bg-[#F5F5F7]"
               }`}
             >
@@ -628,7 +628,7 @@ export function MoveStageModal({
                   type="checkbox"
                   checked={acceptanceFeePaid}
                   onChange={(e) => setAcceptanceFeePaid(e.target.checked)}
-                  className="w-[20px] h-[20px] accent-[#7720E9]"
+                  className="w-[20px] h-[20px] accent-[#2457C5]"
                 />
                 <span>Acceptance fee paid (recorded outside PREMIUM EDUCATIONAL INSTITUTION CRM)</span>
               </label>
@@ -913,7 +913,7 @@ export function MoveStageModal({
               className={`min-h-[44px] rounded-[8px] px-4 text-[14px] font-medium text-white disabled:opacity-60 ${
                 mode === "lost"
                   ? "bg-[#C4251D] hover:bg-[#C4251D]"
-                  : "bg-[#7720E9] hover:bg-[#6315CB]"
+                  : "bg-[#2457C5] hover:bg-[#1B469F]"
               }`}
             >
               {submitting

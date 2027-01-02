@@ -91,7 +91,7 @@ export function LoginForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
                       type="button"
                       disabled={loading}
                       onClick={() => signIn("/api/auth/demo", { email: account.email })}
-                      className="w-full min-h-[52px] px-3.5 py-2.5 flex items-center justify-between gap-3 rounded-[12px] border border-[var(--mec-line)] bg-[var(--mec-surface)] text-left cursor-pointer hover:border-[#7720E9]/45 hover:bg-[var(--mec-purple-tint)] disabled:opacity-60 transition-colors"
+                      className="w-full min-h-[52px] px-3.5 py-2.5 flex items-center justify-between gap-3 rounded-[12px] border border-[var(--mec-line)] bg-[var(--mec-surface)] text-left cursor-pointer hover:border-[#2457C5]/45 hover:bg-[var(--mec-purple-tint)] disabled:opacity-60 transition-colors"
                     >
                       <span>
                         <span className="block text-[13.5px] font-semibold text-[var(--mec-ink)]">
@@ -102,7 +102,7 @@ export function LoginForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
                         </span>
                       </span>
                       <ChevronRight
-                        className="w-4 h-4 shrink-0 text-[#7720E9]"
+                        className="w-4 h-4 shrink-0 text-[#2457C5]"
                         aria-hidden="true"
                       />
                     </button>
@@ -162,7 +162,7 @@ export function LoginForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
           </form>
 
           <div className="mt-6 pt-4 border-t border-[var(--mec-line)] flex items-start gap-2 text-[12px] leading-[18px] text-[var(--mec-muted)]">
-            <Lock className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#7720E9]" aria-hidden="true" />
+            <Lock className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#2457C5]" aria-hidden="true" />
             <span>
               Sessions time out after 30 minutes idle. All access is logged under the Kenya Data
               Protection Act 2019.

@@ -664,7 +664,7 @@ export function PublicEnquireClient({
             <path d="M62 92h16v64H62z" fill="#1b469f" />
             <path d="M82 92h64v64H82z" fill="#C4251D" />
             <path d="M130 92h16v64h-16z" fill="#C4251D" />
-            <path d="M48 24h64v64H48z" fill="#7720E9" />
+            <path d="M48 24h64v64H48z" fill="#2457C5" />
             <path d="M96 24h16v64H96z" fill="#2457C5" />
             <g fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="38" cy="124" r="13" />
@@ -674,7 +674,7 @@ export function PublicEnquireClient({
           </symbol>
           <symbol id="a-pri" viewBox="0 0 160 160">
             <g transform="rotate(-9 60 90)">
-              <path d="M44 30h18v90H44z" fill="#7720E9" />
+              <path d="M44 30h18v90H44z" fill="#2457C5" />
               <path d="M56 30h6v90h-6z" fill="#2457C5" />
               <path d="m44 30 9-20 9 20z" fill="#EDF2FC" />
               <path d="m50 17 3-7 3 7z" fill="#1D1D1F" />
@@ -704,16 +704,16 @@ export function PublicEnquireClient({
             />
             <path
               d="M37 101q20-10 38 0t38 0l19 39q6 16-12 16H30q-18 0-12-16z"
-              fill="#9B5DF5"
+              fill="#3B71E8"
             />
             <path
               d="m113 101 19 39q6 16-12 16h-18q14-4 8-20l-14-32q9 0 17-3z"
-              fill="#7720E9"
+              fill="#2457C5"
             />
             <path d="M50 8h50v12H50z" fill="#2457c5" />
             <circle cx="62" cy="126" r="7" fill="#fff" />
             <circle cx="86" cy="138" r="5" fill="#fff" />
-            <circle cx="80" cy="84" r="5" fill="#9B5DF5" />
+            <circle cx="80" cy="84" r="5" fill="#3B71E8" />
             <path
               d="M68 28v34L48 98"
               fill="none"
@@ -726,7 +726,7 @@ export function PublicEnquireClient({
           <symbol id="a-sen" viewBox="0 0 160 160">
             <path d="M20 132h116v24H20z" fill="#C4251D" />
             <path d="M28 137h108v14H28z" fill="#fff" />
-            <path d="M32 106h104v24H32z" fill="#7720E9" />
+            <path d="M32 106h104v24H32z" fill="#2457C5" />
             <path d="M32 111h96v14H32z" fill="#fff" />
             <path d="M48 58h64v34q-32 18-64 0z" fill="#1b469f" />
             <path d="M80 22 152 52 80 82 8 52z" fill="#2457c5" />
@@ -734,11 +734,11 @@ export function PublicEnquireClient({
             <path
               d="M80 52 134 62v30"
               fill="none"
-              stroke="#7720E9"
+              stroke="#2457C5"
               strokeWidth="5"
               strokeLinejoin="round"
             />
-            <path d="M127 90h14l3 18h-20z" fill="#7720E9" />
+            <path d="M127 90h14l3 18h-20z" fill="#2457C5" />
           </symbol>
         </defs>
       </svg>
@@ -778,12 +778,12 @@ export function PublicEnquireClient({
               </div>
             </div>
             <svg viewBox="0 0 640 470" aria-hidden="true">
-              <circle cx="452" cy="196" r="172" fill="#7720E9" />
-              <circle cx="452" cy="196" r="118" fill="#7720E9" />
-              <path d="M0 392h160v78H0z" fill="#9B5DF5" />
-              <path d="M160 334h160v136H160z" fill="#7720E9" />
-              <path d="M320 276h160v194H320z" fill="#7720E9" />
-              <path d="M480 218h160v252H480z" fill="#6315CB" />
+              <circle cx="452" cy="196" r="172" fill="#366DE4" />
+              <circle cx="452" cy="196" r="118" fill="#4D82F3" />
+              <path d="M0 392h160v78H0z" fill="#5E89E3" />
+              <path d="M160 334h160v136H160z" fill="#3B71E8" />
+              <path d="M320 276h160v194H320z" fill="#1B469F" />
+              <path d="M480 218h160v252H480z" fill="#102D6B" />
               <path
                 d="M0 392h160v10H0zM160 334h160v10H160zM320 276h160v10H320zM480 218h160v10H480z"
                 fill="#fff"

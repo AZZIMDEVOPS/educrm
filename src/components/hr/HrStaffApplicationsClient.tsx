@@ -257,7 +257,7 @@ export function HrStaffApplicationsClient({
               Add Staff Application
             </Button>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mec-purple-tint)] px-3 py-1 text-[12px] font-medium text-[#7720E9]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mec-purple-tint)] px-3 py-1 text-[12px] font-medium text-[#2457C5]">
               <Lock className="w-3.5 h-3.5" />
               Admin Oversight View
             </span>
@@ -403,7 +403,7 @@ export function HrStaffApplicationsClient({
                     className="hover:bg-[var(--mec-surface-subtle)] transition-colors"
                   >
                     <td className="py-3 pr-3 whitespace-nowrap">
-                      <div className="font-semibold text-[#7720E9]">{app.applicationCode}</div>
+                      <div className="font-semibold text-[#2457C5]">{app.applicationCode}</div>
                       <div className="text-[11px] text-[var(--mec-muted)]">
                         {formatDateTimeNairobi(app.appliedAt)}
                       </div>
@@ -544,7 +544,7 @@ export function HrStaffApplicationsClient({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <span className="text-[12px] font-semibold text-[#7720E9]">
+                  <span className="text-[12px] font-semibold text-[#2457C5]">
                     {active.applicationCode}
                   </span>
                   <span className="text-[11.5px] text-[var(--mec-muted)]">
@@ -679,7 +679,7 @@ export function HrStaffApplicationsClient({
                     >
                       <div>
                         <strong className="text-[var(--mec-ink)]">{doc.originalFilename}</strong>
-                        <span className="ml-2 text-[11px] text-[#7720E9] font-medium">
+                        <span className="ml-2 text-[11px] text-[#2457C5] font-medium">
                           {HR_DOC_TYPE_LABELS[doc.docType]}
                         </span>
                         <span className="ml-2 text-[11px] text-[var(--mec-muted)]">

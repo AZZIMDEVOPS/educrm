@@ -160,7 +160,7 @@ function RulesCard({
             type="checkbox"
             checked={autoAdd}
             onChange={(e) => setAutoAdd(e.target.checked)}
-            className="h-5 w-5 accent-[#7720E9]"
+            className="h-5 w-5 accent-[#2457C5]"
           />
           Add clear leads to the pipeline automatically
         </label>

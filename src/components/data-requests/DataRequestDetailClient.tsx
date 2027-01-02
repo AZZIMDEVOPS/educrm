@@ -14,7 +14,7 @@ const headingClass = "text-[17px] leading-[24px] font-semibold text-[#1D1D1F] m-
 const textareaClass =
   "w-full px-3.5 py-3 rounded-[10px] border border-[#D2D2DA] bg-white text-[15px] text-[#1D1D1F]";
 const linkButtonClass =
-  "min-h-[32px] bg-transparent border-0 p-0 text-[13px] font-medium text-[#7720E9] cursor-pointer";
+  "min-h-[32px] bg-transparent border-0 p-0 text-[13px] font-medium text-[#2457C5] cursor-pointer";
 
 export function DataRequestDetailClient({ request: r }: { request: DataRequestDetail }) {
   const router = useRouter();
@@ -320,7 +320,7 @@ export function DataRequestDetailClient({ request: r }: { request: DataRequestDe
                     name="dr-result"
                     checked={result === key}
                     onChange={() => setResult(key)}
-                    className="w-[18px] h-[18px] accent-[#7720E9]"
+                    className="w-[18px] h-[18px] accent-[#2457C5]"
                   />
                   {label}
                 </label>

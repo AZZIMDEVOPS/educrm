@@ -324,8 +324,8 @@ export function BulkEmailClient() {
   const chipClass = (active: boolean) =>
     `min-h-[36px] px-3 py-1.5 rounded-[8px] text-[13px] font-medium border cursor-pointer transition-colors ${
       active
-        ? "bg-[#7720E9] text-white border-[#7720E9]"
-        : "bg-white text-[#1D1D1F] border-[#D2D2DA] hover:bg-[#F3ECFD]"
+        ? "bg-[#2457C5] text-white border-[#2457C5]"
+        : "bg-white text-[#1D1D1F] border-[#D2D2DA] hover:bg-[#EDF2FC]"
     }`;
 
   return (
@@ -629,7 +629,7 @@ export function BulkEmailClient() {
 
           {/* Exclusions breakdown */}
           {preview.excludedTotal > 0 && (
-            <div className="mb-4 p-3.5 rounded-[10px] bg-[#F3ECFD] border border-[#E8E8ED]">
+            <div className="mb-4 p-3.5 rounded-[10px] bg-[#EDF2FC] border border-[#E8E8ED]">
               <div className="text-[13px] font-semibold mb-1.5">Why families were left out</div>
               <ul className="m-0 pl-5 text-[13px] text-[#1D1D1F] flex flex-col gap-1">
                 {Object.entries(preview.excludedByReason)
@@ -751,7 +751,7 @@ export function BulkEmailClient() {
                       <div className="text-[11px]">Waiting</div>
                       <div className="text-[18px] font-semibold">{b.counts.waiting}</div>
                     </div>
-                    <div className="p-2.5 rounded-[8px] bg-[#F3ECFD] text-[#777777]">
+                    <div className="p-2.5 rounded-[8px] bg-[#EDF2FC] text-[#777777]">
                       <div className="text-[11px]">Skipped</div>
                       <div className="text-[18px] font-semibold">{b.counts.skipped}</div>
                     </div>

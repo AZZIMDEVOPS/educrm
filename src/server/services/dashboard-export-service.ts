@@ -49,7 +49,7 @@ export async function generateDashboardExcel(data: DashboardData): Promise<Buffe
     headerRow.fill = {
       type: "pattern",
       pattern: "solid",
-      fgColor: { argb: "FF5422A8" },
+      fgColor: { argb: "FF163A85" },
     };
     sheet.columns.forEach((col) => {
       if (!col.width) col.width = 24;
@@ -297,7 +297,7 @@ export async function generateDashboardPdf(data: DashboardData): Promise<Buffer>
     }
 
     doc
-      .fillColor("#7720E9")
+      .fillColor("#2457C5")
       .font("Helvetica-Bold")
       .fontSize(13)
       .text("PREMIUM EDUCATIONAL INSTITUTION CRM — Admissions Dashboard", 96, headerStartY);
@@ -351,8 +351,8 @@ export async function generateDashboardPdf(data: DashboardData): Promise<Buffer>
       const startX = 44;
       const drawHeaderRow = () => {
         const y = doc.y;
-        doc.rect(startX, y, 507, 18).fill("#F3ECFD");
-        doc.fillColor("#4A1296").font("Helvetica-Bold").fontSize(8.5);
+        doc.rect(startX, y, 507, 18).fill("#EDF2FC");
+        doc.fillColor("#102D6B").font("Helvetica-Bold").fontSize(8.5);
         let x = startX + 4;
         headers.forEach((h, i) => {
           doc.text(h, x, y + 4, {
@@ -386,7 +386,7 @@ export async function generateDashboardPdf(data: DashboardData): Promise<Buffer>
         });
         doc.y = y + 16;
         doc
-          .strokeColor("#F3ECFD")
+          .strokeColor("#EDF2FC")
           .lineWidth(0.5)
           .moveTo(startX, doc.y)
           .lineTo(startX + 507, doc.y)

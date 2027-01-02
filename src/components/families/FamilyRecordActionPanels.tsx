@@ -444,7 +444,7 @@ export function FamilyRecordActionPanels({
             <button
               type="button"
               onClick={() => setAreas((prev) => [...prev, { name: "", score: "" }])}
-              className="self-start text-[13px] font-medium text-[#7720E9] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+              className="self-start text-[13px] font-medium text-[#2457C5] hover:underline bg-transparent border-0 p-0 cursor-pointer"
             >
               + Add area
             </button>
@@ -526,7 +526,7 @@ export function FamilyRecordActionPanels({
 
   // panel.kind === "find-merge"
   return (
-    <Card className="!p-5 md:!p-6 border-[#7720E9]">
+    <Card className="!p-5 md:!p-6 border-[#2457C5]">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <h2 className="text-[17px] leading-[24px] font-semibold text-[#1D1D1F] m-0">
           Compare with another family

@@ -412,7 +412,7 @@ export function PipelineClient({
             onClick={() => setView("board")}
             className={`min-h-[38px] rounded-[6px] px-3 text-[13px] font-medium ${
               view === "board"
-                ? "bg-[#7720E9] text-white"
+                ? "bg-[#2457C5] text-white"
                 : "bg-transparent text-[#1D1D1F] hover:bg-[#F5F5F7]"
             }`}
           >
@@ -424,7 +424,7 @@ export function PipelineClient({
             onClick={() => setView("list")}
             className={`min-h-[38px] rounded-[6px] px-3 text-[13px] font-medium ${
               view === "list"
-                ? "bg-[#7720E9] text-white"
+                ? "bg-[#2457C5] text-white"
                 : "bg-transparent text-[#1D1D1F] hover:bg-[#F5F5F7]"
             }`}
           >
@@ -437,7 +437,7 @@ export function PipelineClient({
               onClick={() => setView("social")}
               className={`min-h-[38px] rounded-[6px] px-3 text-[13px] font-medium ${
                 view === "social"
-                  ? "bg-[#7720E9] text-white"
+                  ? "bg-[#2457C5] text-white"
                   : "bg-transparent text-[#1D1D1F] hover:bg-[#F5F5F7]"
               }`}
             >
@@ -448,7 +448,7 @@ export function PipelineClient({
 
         <Link
           href="/new-enquiry"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium !text-white no-underline hover:bg-[#6315CB]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium !text-white no-underline hover:bg-[#1B469F]"
         >
           <svg
             aria-hidden="true"
@@ -502,7 +502,7 @@ export function PipelineClient({
             }}
             className={`min-h-[38px] rounded-[6px] px-3.5 text-[13px] font-medium ${
               section === "all"
-                ? "bg-[#7720E9] text-white"
+                ? "bg-[#2457C5] text-white"
                 : "bg-transparent text-[#1D1D1F] hover:bg-[#F5F5F7]"
             }`}
           >
@@ -519,7 +519,7 @@ export function PipelineClient({
               }}
               className={`min-h-[38px] rounded-[6px] px-3.5 text-[13px] font-medium ${
                 section === s.slug
-                  ? "bg-[#7720E9] text-white"
+                  ? "bg-[#2457C5] text-white"
                   : "bg-transparent text-[#1D1D1F] hover:bg-[#F5F5F7]"
               }`}
             >
@@ -615,7 +615,7 @@ export function PipelineClient({
               <button
                 type="button"
                 onClick={() => setIntake("not_chosen")}
-                className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-[#2457C5] underline hover:text-[#7720E9]"
+                className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-[#2457C5] underline hover:text-[#2457C5]"
               >
                 {data.noIntakeCount}{" "}
                 {data.noIntakeCount === 1 ? "enquiry has" : "enquiries have"} no intake chosen
@@ -689,7 +689,7 @@ export function PipelineClient({
               onClick={() => handleSelectStage(st.key)}
               aria-pressed={isSelected}
               className={`min-h-[64px] px-3 py-2.5 text-left transition-colors ${
-                isSelected ? "bg-[#F3ECFD]" : "bg-white hover:bg-[#FAFAFC]"
+                isSelected ? "bg-[#EDF2FC]" : "bg-white hover:bg-[#FAFAFC]"
               }`}
             >
               <span className="block text-[19px] leading-[24px] font-semibold text-[#1D1D1F]">
@@ -736,10 +736,10 @@ export function PipelineClient({
                     void handleDropOnStage(st.key);
                   }}
                   className={`${mobileVisibility} w-full sm:w-[232px] sm:flex-none flex-col gap-2.5 rounded-[10px] p-1 transition-colors ${
-                    isDropTarget ? "bg-[#F3ECFD]" : ""
+                    isDropTarget ? "bg-[#EDF2FC]" : ""
                   }`}
                 >
-                  <div className="flex items-baseline justify-between border-b-2 border-[#7720E9] px-0.5 pb-1.5">
+                  <div className="flex items-baseline justify-between border-b-2 border-[#2457C5] px-0.5 pb-1.5">
                     <h2 className="m-0 text-[14px] leading-[22px] font-semibold text-[#1D1D1F]">
                       {st.label}
                     </h2>
@@ -773,7 +773,7 @@ export function PipelineClient({
                           </Link>
                           <span
                             title={card.ownerName ?? "Unassigned"}
-                            className="inline-flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-[#F3ECFD] text-[10px] font-semibold text-[#7720E9]"
+                            className="inline-flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-[#EDF2FC] text-[10px] font-semibold text-[#2457C5]"
                           >
                             {card.ownerInitials}
                           </span>
@@ -794,7 +794,7 @@ export function PipelineClient({
                             <button
                               type="button"
                               onClick={() => setModalTarget({ card })}
-                              className="min-h-[30px] rounded-[6px] border border-[#D2D2DA] bg-white px-2.5 text-[12px] font-medium text-[#7720E9] hover:bg-[#F3ECFD]"
+                              className="min-h-[30px] rounded-[6px] border border-[#D2D2DA] bg-white px-2.5 text-[12px] font-medium text-[#2457C5] hover:bg-[#EDF2FC]"
                             >
                               {card.stage === "offer_issued" && card.offerLapsedAt
                                 ? "Extend / Lost"
@@ -812,7 +812,7 @@ export function PipelineClient({
                       onClick={() =>
                         setExpandedColumns((prev) => ({ ...prev, [st.key]: true }))
                       }
-                      className="min-h-[44px] rounded-[10px] border border-dashed border-[#D2D2DA] bg-transparent text-[13px] font-medium text-[#7720E9] hover:bg-[#F3ECFD]/50"
+                      className="min-h-[44px] rounded-[10px] border border-dashed border-[#D2D2DA] bg-transparent text-[13px] font-medium text-[#2457C5] hover:bg-[#EDF2FC]/50"
                     >
                       Show {hiddenCount} more
                     </button>
@@ -851,7 +851,7 @@ export function PipelineClient({
                         <td className="px-4 py-3">
                           <Link
                             href={`/families/${card.familyId}`}
-                            className="font-semibold text-[#1D1D1F] hover:text-[#7720E9]"
+                            className="font-semibold text-[#1D1D1F] hover:text-[#2457C5]"
                           >
                             {card.childName}
                           </Link>
@@ -882,7 +882,7 @@ export function PipelineClient({
                             <button
                               type="button"
                               onClick={() => setModalTarget({ card })}
-                              className="min-h-[36px] rounded-[10px] border border-[#D2D2DA] bg-white px-3 text-[13px] font-medium text-[#7720E9] hover:bg-[#F3ECFD]"
+                              className="min-h-[36px] rounded-[10px] border border-[#D2D2DA] bg-white px-3 text-[13px] font-medium text-[#2457C5] hover:bg-[#EDF2FC]"
                             >
                               Move stage
                             </button>
@@ -912,7 +912,7 @@ export function PipelineClient({
                           {card.primaryGuardianName ?? card.familyDisplayName} · {card.reference}
                         </div>
                       </div>
-                      <span className="rounded-[6px] bg-[#F3ECFD] px-2.5 py-0.5 text-[12px] font-medium text-[#7720E9]">
+                      <span className="rounded-[6px] bg-[#EDF2FC] px-2.5 py-0.5 text-[12px] font-medium text-[#2457C5]">
                         {formatStageLabel(card.stage)}
                       </span>
                     </div>
@@ -925,7 +925,7 @@ export function PipelineClient({
                       <button
                         type="button"
                         onClick={() => setModalTarget({ card })}
-                        className="mt-1 self-start min-h-[40px] rounded-[10px] border border-[#D2D2DA] bg-white px-3.5 text-[13px] font-medium text-[#7720E9]"
+                        className="mt-1 self-start min-h-[40px] rounded-[10px] border border-[#D2D2DA] bg-white px-3.5 text-[13px] font-medium text-[#2457C5]"
                       >
                         Move stage
                       </button>
@@ -945,14 +945,14 @@ export function PipelineClient({
           onClick={() =>
             setOpenExitPanel((prev) => (prev === "waitlisted" ? null : "waitlisted"))
           }
-          className="cursor-pointer border-0 bg-transparent p-0 text-[13px] font-medium text-[#7720E9] underline hover:text-[#2457C5]"
+          className="cursor-pointer border-0 bg-transparent p-0 text-[13px] font-medium text-[#2457C5] underline hover:text-[#2457C5]"
         >
           {data.waitlisted.length} waitlisted
         </button>
         <button
           type="button"
           onClick={() => setOpenExitPanel((prev) => (prev === "lost" ? null : "lost"))}
-          className="cursor-pointer border-0 bg-transparent p-0 text-[13px] font-medium text-[#7720E9] underline hover:text-[#2457C5]"
+          className="cursor-pointer border-0 bg-transparent p-0 text-[13px] font-medium text-[#2457C5] underline hover:text-[#2457C5]"
         >
           {data.lost.length} lost, with reasons
         </button>
@@ -992,7 +992,7 @@ export function PipelineClient({
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="rounded-[6px] bg-[#F3ECFD] px-2 py-0.5 text-[12px] font-semibold text-[#7720E9]">
+                      <span className="rounded-[6px] bg-[#EDF2FC] px-2 py-0.5 text-[12px] font-semibold text-[#2457C5]">
                         #{card.waitlistPosition ?? 1}
                       </span>
                       <Link
@@ -1014,7 +1014,7 @@ export function PipelineClient({
                       <button
                         type="button"
                         onClick={() => setModalTarget({ card, initialMode: "reopen" })}
-                        className="min-h-[38px] rounded-[8px] bg-[#7720E9] px-3.5 text-[13px] font-medium text-white hover:bg-[#6315CB]"
+                        className="min-h-[38px] rounded-[8px] bg-[#2457C5] px-3.5 text-[13px] font-medium text-white hover:bg-[#1B469F]"
                       >
                         Reopen
                       </button>
@@ -1086,7 +1086,7 @@ export function PipelineClient({
                     <button
                       type="button"
                       onClick={() => setModalTarget({ card, initialMode: "reopen" })}
-                      className="min-h-[38px] rounded-[10px] border border-[#D2D2DA] bg-white px-3.5 text-[13px] font-medium text-[#7720E9] hover:bg-[#F3ECFD]"
+                      className="min-h-[38px] rounded-[10px] border border-[#D2D2DA] bg-white px-3.5 text-[13px] font-medium text-[#2457C5] hover:bg-[#EDF2FC]"
                     >
                       Reopen
                     </button>

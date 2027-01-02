@@ -403,7 +403,7 @@ export function BudgetClient({
                 </div>
                 <div className="h-2 w-full rounded-full bg-[var(--mec-purple-tint)] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#7720E9]"
+                    className="h-full rounded-full bg-[#2457C5]"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -455,7 +455,7 @@ export function BudgetClient({
                     <tr key={item.id} className="hover:bg-[var(--mec-surface-subtle)]">
                       <td className="py-3 pr-3">
                         <div className="font-semibold text-[var(--mec-ink)]">{item.department}</div>
-                        <div className="text-[11.5px] text-[#7720E9] font-medium">
+                        <div className="text-[11.5px] text-[#2457C5] font-medium">
                           {item.termLabel}
                         </div>
                       </td>

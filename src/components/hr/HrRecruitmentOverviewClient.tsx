@@ -48,7 +48,7 @@ export function HrRecruitmentOverviewClient({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/hr/staff-applications"
-              className="inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-[10px] bg-[#7720E9] text-white text-[13px] font-medium no-underline hover:bg-[#6216C7] hover:text-white"
+              className="inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-[10px] bg-[#2457C5] text-white text-[13px] font-medium no-underline hover:bg-[#1B469F] hover:text-white"
             >
               <Briefcase className="w-4 h-4" />
               Staff Applications
@@ -114,7 +114,7 @@ export function HrRecruitmentOverviewClient({
                   </div>
                   <div className="h-2 w-full rounded-full bg-[var(--mec-purple-tint)] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#7720E9] transition-all"
+                      className="h-full rounded-full bg-[#2457C5] transition-all"
                       style={{ width: `${row.count > 0 ? Math.max(6, pct) : 0}%` }}
                     />
                   </div>
@@ -162,7 +162,7 @@ export function HrRecruitmentOverviewClient({
             action={
               <Link
                 href="/hr/staff-applications"
-                className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#7720E9] no-underline"
+                className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#2457C5] no-underline"
               >
                 View all <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -250,7 +250,7 @@ export function HrRecruitmentOverviewClient({
                 className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-[12.5px]"
               >
                 <div className="flex items-center gap-2">
-                  <History className="w-3.5 h-3.5 text-[#7720E9]" />
+                  <History className="w-3.5 h-3.5 text-[#2457C5]" />
                   <span className="font-medium text-[var(--mec-ink)]">{h.notes}</span>
                 </div>
                 <span className="text-[11.5px] text-[var(--mec-muted)]">

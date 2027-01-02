@@ -253,7 +253,7 @@ export async function buildBudgetWorkbook(data: BudgetWorkspaceData): Promise<Bu
   const title = ws.getCell("A1");
   title.value = `MOI EDUCATIONAL CENTRE — BUDGET REPORT (${data.fiscalYear})`;
   title.font = { name: "Poppins", size: 13, bold: true, color: { argb: "FFFFFFFF" } };
-  title.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+  title.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
   title.alignment = { vertical: "middle", horizontal: "center" };
   ws.getRow(1).height = 28;
 
@@ -273,7 +273,7 @@ export async function buildBudgetWorkbook(data: BudgetWorkspaceData): Promise<Bu
     const c = hRow.getCell(i + 1);
     c.value = h;
     c.font = { name: "Poppins", size: 10, bold: true, color: { argb: "FFFFFFFF" } };
-    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
     c.alignment = { vertical: "middle", horizontal: i >= 4 && i <= 6 ? "right" : "left" };
   });
 
@@ -311,7 +311,7 @@ export async function buildBudgetWorkbook(data: BudgetWorkspaceData): Promise<Bu
   for (let i = 1; i <= 8; i++) {
     const c = gRow.getCell(i);
     c.font = { name: "Poppins", size: 10, bold: true, color: { argb: "FFFFFFFF" } };
-    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
   }
 
   const widths = [26, 26, 20, 34, 18, 18, 18, 16];

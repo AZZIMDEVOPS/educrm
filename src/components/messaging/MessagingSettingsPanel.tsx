@@ -232,7 +232,7 @@ export function MessagingSettingsPanel() {
               <p className="m-0 mt-1 text-[13px] text-[#777777]">
                 Environment: <strong className="text-[#1D1D1F]">{deliveryStatus.appEnv}</strong> ·
                 Mode:{" "}
-                <strong className="text-[#7720E9]">
+                <strong className="text-[#2457C5]">
                   {deliveryStatus.effectiveMode === "outbox" ? "Test outbox (safe)" : "Live"}
                 </strong>{" "}
                 — {deliveryStatus.reason}
@@ -326,7 +326,7 @@ export function MessagingSettingsPanel() {
               type="checkbox"
               checked={quietHours.pauseOnHolidays}
               onChange={(e) => setQuietHours((p) => ({ ...p, pauseOnHolidays: e.target.checked }))}
-              className="w-5 h-5 accent-[#7720E9]"
+              className="w-5 h-5 accent-[#2457C5]"
             />
             Pause sending on Kenyan public holidays
           </label>
@@ -335,7 +335,7 @@ export function MessagingSettingsPanel() {
               type="checkbox"
               checked={quietHours.pauseOnSundays}
               onChange={(e) => setQuietHours((p) => ({ ...p, pauseOnSundays: e.target.checked }))}
-              className="w-5 h-5 accent-[#7720E9]"
+              className="w-5 h-5 accent-[#2457C5]"
             />
             Pause sending on Sundays
           </label>
@@ -346,7 +346,7 @@ export function MessagingSettingsPanel() {
             type="button"
             disabled={busy}
             onClick={() => void saveQuietHours()}
-            className="min-h-[44px] rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium text-white hover:bg-[#4A1296] disabled:opacity-60 cursor-pointer"
+            className="min-h-[44px] rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium text-white hover:bg-[#102D6B] disabled:opacity-60 cursor-pointer"
           >
             Save quiet hours
           </button>
@@ -365,7 +365,7 @@ export function MessagingSettingsPanel() {
         </div>
 
         {editingTpl && (
-          <div className="rounded-[10px] border border-[#DEC8FA] bg-[#FAFAFC] p-4 flex flex-col gap-3">
+          <div className="rounded-[10px] border border-[#C7D7F5] bg-[#FAFAFC] p-4 flex flex-col gap-3">
             <div className="text-[14px] font-semibold text-[#1D1D1F]">
               New version for {editingTpl.name} ({editingTpl.language === "sw" ? "Kiswahili" : "English"})
             </div>
@@ -392,7 +392,7 @@ export function MessagingSettingsPanel() {
                 type="button"
                 disabled={busy}
                 onClick={() => void saveTemplateNewVersion()}
-                className="min-h-[44px] rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium text-white cursor-pointer"
+                className="min-h-[44px] rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium text-white cursor-pointer"
               >
                 Save as v{editingTpl.version + 1}
               </button>
@@ -508,7 +508,7 @@ export function MessagingSettingsPanel() {
                       href={`/api/documents/${e.attachmentDocumentId}/file`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-[#7720E9] underline"
+                      className="inline-flex items-center gap-1 font-medium text-[#2457C5] underline"
                     >
                       <Paperclip className="w-3.5 h-3.5" aria-hidden="true" />
                       {e.attachmentFilename ?? "Attachment"}
@@ -584,7 +584,7 @@ export function MessagingSettingsPanel() {
                     setBusy(false);
                   }
                 }}
-                className="min-h-[38px] rounded-[8px] border border-[#7720E9] bg-white px-3 text-[13px] font-medium text-[#7720E9] cursor-pointer"
+                className="min-h-[38px] rounded-[8px] border border-[#2457C5] bg-white px-3 text-[13px] font-medium text-[#2457C5] cursor-pointer"
               >
                 Run sync now
               </button>
@@ -754,7 +754,7 @@ export function MessagingSettingsPanel() {
                     }}
                     className={`min-h-[32px] rounded-[6px] px-2.5 text-[12px] font-medium cursor-pointer ${
                       simPreset === p.k
-                        ? "bg-[#7720E9] text-white"
+                        ? "bg-[#2457C5] text-white"
                         : "border border-[#D2D2DA] bg-white text-[#1D1D1F]"
                     }`}
                   >
@@ -843,7 +843,7 @@ export function MessagingSettingsPanel() {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="min-h-[42px] rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium text-white hover:bg-[#4A1296] disabled:opacity-60 cursor-pointer"
+                  className="min-h-[42px] rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium text-white hover:bg-[#102D6B] disabled:opacity-60 cursor-pointer"
                 >
                   {busy ? "Simulating..." : "Send to fake inbox & sync"}
                 </button>
@@ -860,7 +860,7 @@ export function MessagingSettingsPanel() {
                     {simFeedback.href && (
                       <Link
                         href={simFeedback.href}
-                        className="font-semibold underline text-[#7720E9]"
+                        className="font-semibold underline text-[#2457C5]"
                       >
                         {simFeedback.linkLabel ?? "Open"}
                       </Link>

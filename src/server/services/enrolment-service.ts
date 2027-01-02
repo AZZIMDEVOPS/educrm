@@ -528,7 +528,7 @@ export async function buildEnrolmentWorkbook(data: OverallEnrolmentData): Promis
   const t = ws.getCell("A1");
   t.value = `MOI EDUCATIONAL CENTRE — OVERALL SCHOOL ENROLMENT (${data.selectedYear === "all" ? "ALL YEARS" : data.selectedYear})`;
   t.font = { name: "Poppins", size: 13, bold: true, color: { argb: "FFFFFFFF" } };
-  t.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+  t.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
   t.alignment = { vertical: "middle", horizontal: "center" };
   ws.getRow(1).height = 28;
 
@@ -548,7 +548,7 @@ export async function buildEnrolmentWorkbook(data: OverallEnrolmentData): Promis
     const c = hRow.getCell(i + 1);
     c.value = h;
     c.font = { name: "Poppins", size: 10, bold: true, color: { argb: "FFFFFFFF" } };
-    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
     c.alignment = { vertical: "middle", horizontal: i < 2 ? "left" : "center" };
   });
 
@@ -578,7 +578,7 @@ export async function buildEnrolmentWorkbook(data: OverallEnrolmentData): Promis
   for (let i = 1; i <= 8; i++) {
     const c = grand.getCell(i);
     c.font = { name: "Poppins", size: 10, bold: true, color: { argb: "FFFFFFFF" } };
-    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
   }
 
   ws.columns.forEach((col, i) => {

@@ -85,7 +85,7 @@ export function InstagramBioFormClient({
             href="https://www.instagram.com/moieducentre/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#F3ECFD] border border-[#DEC8FA] px-3.5 py-1 text-[12px] font-semibold text-[#7720E9] no-underline hover:bg-[#7720E9] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF2FC] border border-[#C7D7F5] px-3.5 py-1 text-[12px] font-semibold text-[#2457C5] no-underline hover:bg-[#2457C5] hover:text-white transition-colors"
           >
             <Instagram className="w-3.5 h-3.5" aria-hidden="true" />
             @moieducentre · Official Admissions
@@ -113,7 +113,7 @@ export function InstagramBioFormClient({
               </h2>
               <p className="m-0 text-[14px] text-[#777777] max-w-[380px]">
                 Thank you, <strong className="text-[#1D1D1F]">{fullName}</strong>. Your enquiry
-                from <strong className="text-[#7720E9]">@moieducentre</strong> has been logged
+                from <strong className="text-[#2457C5]">@moieducentre</strong> has been logged
                 under reference <strong className="text-[#1D1D1F]">{submittedRef}</strong>.
               </p>
               <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5">
@@ -128,7 +128,7 @@ export function InstagramBioFormClient({
                     setSelectedGradeId("");
                     setEnquiryMessage("");
                   }}
-                  className="min-h-[42px] px-4 rounded-[10px] border border-[#D2D2DA] bg-white text-[13.5px] font-medium text-[#1D1D1F] hover:border-[#7720E9] cursor-pointer"
+                  className="min-h-[42px] px-4 rounded-[10px] border border-[#D2D2DA] bg-white text-[13.5px] font-medium text-[#1D1D1F] hover:border-[#2457C5] cursor-pointer"
                 >
                   Send another enquiry
                 </button>
@@ -136,7 +136,7 @@ export function InstagramBioFormClient({
                   href="https://www.moieducentre.ac.ke"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-[10px] bg-[#7720E9] text-[13.5px] font-medium !text-white no-underline hover:bg-[#6315CB]"
+                  className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-[10px] bg-[#2457C5] text-[13.5px] font-medium !text-white no-underline hover:bg-[#1B469F]"
                 >
                   Visit moieducentre.ac.ke
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -176,7 +176,7 @@ export function InstagramBioFormClient({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Lydia Barasa"
-                  className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                  className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                 />
               </div>
 
@@ -191,7 +191,7 @@ export function InstagramBioFormClient({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="e.g. 0712 345 678"
-                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -203,7 +203,7 @@ export function InstagramBioFormClient({
                     value={instagramHandle}
                     onChange={(e) => setInstagramHandle(e.target.value)}
                     placeholder="@yourhandle"
-                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                   />
                 </div>
               </div>
@@ -217,7 +217,7 @@ export function InstagramBioFormClient({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="parent@example.com"
-                  className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                  className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                 />
               </div>
 
@@ -232,7 +232,7 @@ export function InstagramBioFormClient({
                       setSelectedSectionId(e.target.value);
                       setSelectedGradeId("");
                     }}
-                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                   >
                     {sections.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -248,7 +248,7 @@ export function InstagramBioFormClient({
                   <select
                     value={selectedGradeId}
                     onChange={(e) => setSelectedGradeId(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                   >
                     <option value="">Any level in {activeSection?.name ?? "section"}</option>
                     {(activeSection?.grades ?? []).map((g) => (
@@ -269,14 +269,14 @@ export function InstagramBioFormClient({
                   value={enquiryMessage}
                   onChange={(e) => setEnquiryMessage(e.target.value)}
                   placeholder="Tell us about your child's level, Term 1 2027 / Cambridge Term 2 2026-2027 intake, fees or campus tour request..."
-                  className="w-full px-3.5 py-2.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full min-h-[48px] mt-1 inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#7720E9] text-white text-[14.5px] font-semibold border-0 cursor-pointer hover:bg-[#6315CB] disabled:opacity-60 shadow-[0_2px_10px_rgba(119,32,233,0.28)] transition-all"
+                className="w-full min-h-[48px] mt-1 inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#2457C5] text-white text-[14.5px] font-semibold border-0 cursor-pointer hover:bg-[#1B469F] disabled:opacity-60 shadow-[0_2px_10px_rgba(36,87,197,0.28)] transition-all"
               >
                 <Send className="w-4 h-4" aria-hidden="true" />
                 {submitting ? "Sending enquiry..." : "Send Admissions Enquiry"}
@@ -299,7 +299,7 @@ export function InstagramBioFormClient({
             href="https://www.moieducentre.ac.ke"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#7720E9] font-medium no-underline hover:underline"
+            className="text-[#2457C5] font-medium no-underline hover:underline"
           >
             www.moieducentre.ac.ke
           </a>

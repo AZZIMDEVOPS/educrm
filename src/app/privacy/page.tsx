@@ -18,7 +18,7 @@ export default async function PrivacyNoticePage() {
     <main className="min-h-screen bg-[#F5F5F7] px-5 py-12 text-[#1D1D1F]">
       <div className="mx-auto max-w-2xl rounded-xl border border-[#E8E8ED] bg-white p-6 md:p-8">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <span className="text-sm font-bold tracking-[0.02em] text-[#7720E9]">
+          <span className="text-sm font-bold tracking-[0.02em] text-[#2457C5]">
             MOI EDUCATIONAL CENTRE
           </span>
           <span className="text-xs text-[#777777]">Mai Mahiu Road, Nairobi West</span>
@@ -82,7 +82,7 @@ export default async function PrivacyNoticePage() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/enquire"
-            className="inline-flex min-h-[44px] items-center rounded-lg border border-[#D2D2DA] bg-white px-4 py-2 text-sm font-medium text-[#7720E9] hover:bg-[#F3ECFD]"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-[#D2D2DA] bg-white px-4 py-2 text-sm font-medium text-[#2457C5] hover:bg-[#EDF2FC]"
           >
             Admissions Enquiry Form
           </Link>

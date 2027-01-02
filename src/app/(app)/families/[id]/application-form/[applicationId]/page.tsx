@@ -34,7 +34,7 @@ export default async function StaffApplicationFormPage({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-4">
-        <Link href="/applications" className="text-[13.5px] font-medium text-[#7720E9] hover:underline no-underline">
+        <Link href="/applications" className="text-[13.5px] font-medium text-[#2457C5] hover:underline no-underline">
           ← Back to Applications
         </Link>
         <span className="text-[var(--mec-line-strong)]" aria-hidden="true">|</span>

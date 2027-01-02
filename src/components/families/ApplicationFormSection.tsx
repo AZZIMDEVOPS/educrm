@@ -21,7 +21,7 @@ const STATUS = {
 } as const;
 
 const ACTION =
-  "inline-flex items-center gap-1.5 min-h-[32px] text-[12px] font-medium text-[#7720E9] hover:text-[#2457C5] bg-transparent border-0 p-0 cursor-pointer disabled:opacity-60";
+  "inline-flex items-center gap-1.5 min-h-[32px] text-[12px] font-medium text-[#2457C5] hover:text-[#2457C5] bg-transparent border-0 p-0 cursor-pointer disabled:opacity-60";
 
 /** One child's application form on the family record: its progress, link and answers. */
 export function ApplicationFormSection({

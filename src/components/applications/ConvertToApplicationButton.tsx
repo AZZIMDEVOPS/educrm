@@ -43,10 +43,10 @@ export function ConvertToApplicationButton({
 
   const toneClass =
     variant === "primary"
-      ? "bg-[#7720E9] text-white border-[#7720E9] hover:bg-[#6315CB]"
+      ? "bg-[#2457C5] text-white border-[#2457C5] hover:bg-[#1B469F]"
       : variant === "blue"
         ? "bg-[#2457C5] text-white border-[#2457C5] hover:bg-[#1B469F]"
-        : "bg-[var(--mec-purple-tint)] text-[#7720E9] border-[var(--mec-purple-border)] hover:bg-[#7720E9] hover:text-white";
+        : "bg-[var(--mec-purple-tint)] text-[#2457C5] border-[var(--mec-purple-border)] hover:bg-[#2457C5] hover:text-white";
 
   const sizeClass =
     size === "md"

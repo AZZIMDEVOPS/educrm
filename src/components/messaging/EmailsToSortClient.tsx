@@ -267,7 +267,7 @@ export function EmailsToSortClient({
             onClick={() => setTab(t.key)}
             className={`min-h-[42px] rounded-[8px] px-4 text-[14px] font-medium cursor-pointer ${
               tab === t.key
-                ? "bg-[#7720E9] text-white"
+                ? "bg-[#2457C5] text-white"
                 : "border border-[#D2D2DA] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]"
             }`}
           >
@@ -287,7 +287,7 @@ export function EmailsToSortClient({
         >
           <span>{banner.text}</span>
           {banner.href && (
-            <Link href={banner.href} className="font-semibold underline text-[#7720E9]">
+            <Link href={banner.href} className="font-semibold underline text-[#2457C5]">
               {banner.linkLabel ?? "Open"}
             </Link>
           )}
@@ -330,7 +330,7 @@ export function EmailsToSortClient({
                             ? "bg-[#FDECEA] text-[#C4251D]"
                             : item.isApproaching
                               ? "bg-[#EDF2FC] text-[#2457C5]"
-                              : "bg-[#F3ECFD] text-[#7720E9]"
+                              : "bg-[#EDF2FC] text-[#2457C5]"
                         }`}
                       >
                         {item.isOverdue
@@ -405,7 +405,7 @@ export function EmailsToSortClient({
                               href={`/api/inbound-attachments/${att.id}/file`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[12px] font-medium text-[#7720E9] underline"
+                              className="text-[12px] font-medium text-[#2457C5] underline"
                             >
                               Preview
                             </a>
@@ -436,7 +436,7 @@ export function EmailsToSortClient({
                           <div>
                             <Link
                               href={`/families/${c.id}`}
-                              className="text-[14px] font-semibold text-[#7720E9] underline"
+                              className="text-[14px] font-semibold text-[#2457C5] underline"
                             >
                               {c.displayName}
                             </Link>
@@ -457,7 +457,7 @@ export function EmailsToSortClient({
                                 `Email attached to ${c.displayName}.`
                               )
                             }
-                            className="min-h-[38px] rounded-[8px] bg-[#7720E9] px-3 text-[13px] font-medium text-white hover:bg-[#4A1296] disabled:opacity-60 cursor-pointer self-start"
+                            className="min-h-[38px] rounded-[8px] bg-[#2457C5] px-3 text-[13px] font-medium text-white hover:bg-[#102D6B] disabled:opacity-60 cursor-pointer self-start"
                           >
                             Attach to this family
                           </button>
@@ -529,7 +529,7 @@ export function EmailsToSortClient({
                                   `Email attached to ${hit.displayName}.`
                                 )
                               }
-                              className="min-h-[34px] rounded-[6px] bg-[#7720E9] px-3 text-[12px] font-medium text-white hover:bg-[#4A1296] disabled:opacity-60 cursor-pointer"
+                              className="min-h-[34px] rounded-[6px] bg-[#2457C5] px-3 text-[12px] font-medium text-white hover:bg-[#102D6B] disabled:opacity-60 cursor-pointer"
                             >
                               Attach
                             </button>
@@ -660,7 +660,7 @@ export function EmailsToSortClient({
                                   `Email attached to ${m.displayName ?? "the existing family"}.`
                                 )
                               }
-                              className="min-h-[34px] rounded-[6px] bg-[#7720E9] px-3 text-[12px] font-medium text-white cursor-pointer"
+                              className="min-h-[34px] rounded-[6px] bg-[#2457C5] px-3 text-[12px] font-medium text-white cursor-pointer"
                             >
                               Attach to this family
                             </button>
@@ -711,7 +711,7 @@ export function EmailsToSortClient({
                             "New enquiry created from filtered email."
                           )
                         }
-                        className="min-h-[40px] rounded-[8px] bg-[#7720E9] px-4 text-[13px] font-medium text-white hover:bg-[#4A1296] disabled:opacity-60 cursor-pointer"
+                        className="min-h-[40px] rounded-[8px] bg-[#2457C5] px-4 text-[13px] font-medium text-white hover:bg-[#102D6B] disabled:opacity-60 cursor-pointer"
                       >
                         {isBusy ? "Saving..." : "Create enquiry"}
                       </button>
@@ -750,7 +750,7 @@ export function EmailsToSortClient({
                             );
                           }
                         }}
-                        className="min-h-[38px] rounded-[8px] border border-[#7720E9] bg-white px-3.5 text-[13px] font-medium text-[#7720E9] hover:bg-[#F3ECFD] disabled:opacity-60 cursor-pointer"
+                        className="min-h-[38px] rounded-[8px] border border-[#2457C5] bg-white px-3.5 text-[13px] font-medium text-[#2457C5] hover:bg-[#EDF2FC] disabled:opacity-60 cursor-pointer"
                       >
                         Make this an enquiry
                       </button>

@@ -99,7 +99,7 @@ export function QrCodesClient({
                   href={`/api/qr-placements/${p.id}/image?format=${format}&download=1`}
                   download
                   aria-label={`Download ${format.toUpperCase()} for ${p.name}`}
-                  className="inline-flex items-center gap-1.5 min-h-[32px] text-[13px] font-medium text-[#7720E9] hover:text-[#2457C5] no-underline"
+                  className="inline-flex items-center gap-1.5 min-h-[32px] text-[13px] font-medium text-[#2457C5] hover:text-[#2457C5] no-underline"
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" />
                   {format.toUpperCase()}

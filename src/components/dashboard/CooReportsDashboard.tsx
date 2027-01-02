@@ -192,7 +192,7 @@ export function CooReportsDashboard({
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#7720E9] backdrop-blur-sm">
+              <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#2457C5] backdrop-blur-sm">
                 CBC Term {cbcCurrent.term}, {cbcCurrent.year}
               </span>
               <span className="inline-flex items-center rounded-full border border-[var(--mec-line)] bg-[var(--mec-surface)]/85 backdrop-blur-sm px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5]">
@@ -228,7 +228,7 @@ export function CooReportsDashboard({
               aria-label="Intake"
               value={intakeId}
               onChange={(e) => handleIntakeChange(e.target.value)}
-              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#7720E9]/50 transition-colors"
+              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#2457C5]/50 transition-colors"
             >
               {data.intakes.map((i) => (
                 <option key={i.id} value={i.id}>
@@ -243,7 +243,7 @@ export function CooReportsDashboard({
               aria-label="Section"
               value={sectionId}
               onChange={(e) => handleSectionChange(e.target.value)}
-              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#7720E9]/50 transition-colors"
+              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#2457C5]/50 transition-colors"
             >
               <option value="all">All sections</option>
               {data.sections.map((s) => (
@@ -266,7 +266,7 @@ export function CooReportsDashboard({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="rounded-[16px] border border-[var(--mec-line)] bg-[var(--mec-surface)] p-5 shadow-[var(--mec-shadow-xs)] flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-start gap-3.5 min-w-0 flex-1">
-            <span className="inline-flex w-10 h-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mec-purple-tint)] text-[#7720E9]">
+            <span className="inline-flex w-10 h-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mec-purple-tint)] text-[#2457C5]">
               <FileText className="w-5 h-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
@@ -378,7 +378,7 @@ export function CooReportsDashboard({
             onClick={() => setTab(t.id)}
             className={`min-h-[36px] rounded-[10px] px-4 text-[13px] font-medium border-0 cursor-pointer transition-all ${
               tab === t.id
-                ? "bg-[#7720E9] text-white shadow-[0_2px_8px_rgba(119,32,233,0.24)]"
+                ? "bg-[#2457C5] text-white shadow-[0_2px_8px_rgba(36,87,197,0.24)]"
                 : "bg-transparent text-[var(--mec-muted)] hover:bg-[var(--mec-page)] hover:text-[var(--mec-ink)]"
             }`}
           >
@@ -395,7 +395,7 @@ export function CooReportsDashboard({
               title="Weekly enquiry trend"
               subtitle={`Weeks starting Monday. Current week shows ${daysSoFarWord} so far.`}
               action={
-                <span className="inline-flex w-8 h-8 items-center justify-center rounded-[10px] bg-[var(--mec-purple-tint)] text-[#7720E9]">
+                <span className="inline-flex w-8 h-8 items-center justify-center rounded-[10px] bg-[var(--mec-purple-tint)] text-[#2457C5]">
                   <BarChart3 className="w-4 h-4" aria-hidden="true" />
                 </span>
               }
@@ -423,7 +423,7 @@ export function CooReportsDashboard({
                       className="w-5 sm:w-6 rounded-t-[6px]"
                       style={{
                         height: `${barHeight}px`,
-                        background: w.isCurrentWeek ? "#2457C5" : "#7720E9",
+                        background: w.isCurrentWeek ? "#2457C5" : "#2457C5",
                       }}
                     />
                   </div>
@@ -460,7 +460,7 @@ export function CooReportsDashboard({
                       <span className="flex-1 flex items-center gap-2.5 min-w-0">
                         {widthPct > 0 && (
                           <span
-                            className="h-3.5 rounded-full bg-[#7720E9]"
+                            className="h-3.5 rounded-full bg-[#2457C5]"
                             style={{ width: `${widthPct}%` }}
                             aria-hidden="true"
                           />
@@ -494,7 +494,7 @@ export function CooReportsDashboard({
                 <button
                   type="button"
                   onClick={() => handleSectionChange("all")}
-                  className="text-[13px] font-medium text-[#7720E9] hover:underline bg-transparent border-0 cursor-pointer p-0"
+                  className="text-[13px] font-medium text-[#2457C5] hover:underline bg-transparent border-0 cursor-pointer p-0"
                 >
                   Show all sections
                 </button>
@@ -544,7 +544,7 @@ export function CooReportsDashboard({
                             <button
                               type="button"
                               onClick={() => handleSectionChange(p.id)}
-                              className="font-medium text-[#7720E9] hover:underline bg-transparent border-0 p-0 cursor-pointer text-left"
+                              className="font-medium text-[#2457C5] hover:underline bg-transparent border-0 p-0 cursor-pointer text-left"
                             >
                               {p.name}
                             </button>
@@ -555,7 +555,7 @@ export function CooReportsDashboard({
                         <td className="hidden sm:table-cell py-3 px-3">
                           <span className="flex gap-[2px] h-[8px] w-full bg-[var(--mec-purple-tint)] rounded-full overflow-hidden">
                             {takenPct > 0 && (
-                              <span style={{ width: `${takenPct}%` }} className="bg-[#7720E9]" />
+                              <span style={{ width: `${takenPct}%` }} className="bg-[#2457C5]" />
                             )}
                             {heldPct > 0 && (
                               <span style={{ width: `${heldPct}%` }} className="bg-[#2457C5]" />

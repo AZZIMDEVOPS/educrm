@@ -238,7 +238,7 @@ export function ClocksAndTemplatesCards({
                       )
                     )
                   }
-                  className="w-4 h-4 accent-[#7720E9]"
+                  className="w-4 h-4 accent-[#2457C5]"
                 />
                 <span>{DAY_NAMES[d.dayOfWeek]}</span>
               </label>
@@ -412,7 +412,7 @@ export function ClocksAndTemplatesCards({
                 <button
                   type="button"
                   onClick={() => void toggleTemplate(tpl)}
-                  className="text-[12px] font-medium text-[#7720E9] underline bg-transparent border-0 cursor-pointer"
+                  className="text-[12px] font-medium text-[#2457C5] underline bg-transparent border-0 cursor-pointer"
                 >
                   {tpl.isActive ? "Pause" : "Enable"}
                 </button>

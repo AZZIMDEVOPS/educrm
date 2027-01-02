@@ -376,7 +376,7 @@ function addSummarySheet(
   const t = ws.getCell(1, 1);
   t.value = title;
   t.font = { name: "Poppins", size: 12, bold: true, color: { argb: "FFFFFFFF" } };
-  t.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+  t.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
   t.alignment = { vertical: "middle", horizontal: "center" };
   ws.getRow(1).height = 26;
 
@@ -387,7 +387,7 @@ function addSummarySheet(
     const c = hRow.getCell(i + 1);
     c.value = h;
     c.font = { name: "Poppins", size: 9.5, bold: true, color: { argb: "FFFFFFFF" } };
-    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
     c.alignment = { vertical: "middle", horizontal: i === 0 ? "left" : "center" };
   });
 
@@ -415,7 +415,7 @@ function addSummarySheet(
   for (let i = 1; i <= totalCols; i++) {
     const c = grand.getCell(i);
     c.font = { name: "Poppins", size: 10, bold: true, color: { argb: "FFFFFFFF" } };
-    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
     c.alignment = { horizontal: i === 1 ? "left" : "center" };
   }
 
@@ -434,7 +434,7 @@ export async function buildInterviewsWorkbook(data: InterviewsSheetData): Promis
   const titleCell = log.getCell("A1");
   titleCell.value = "ADMISSIONS INTERVIEWS — DAILY LEARNER REGISTER";
   titleCell.font = { name: "Poppins", size: 13, bold: true, color: { argb: "FFFFFFFF" } };
-  titleCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+  titleCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
   titleCell.alignment = { vertical: "middle", horizontal: "center" };
   log.getRow(1).height = 28;
 
@@ -455,7 +455,7 @@ export async function buildInterviewsWorkbook(data: InterviewsSheetData): Promis
     const c = lh.getCell(i + 1);
     c.value = h;
     c.font = { name: "Poppins", size: 10, bold: true, color: { argb: "FFFFFFFF" } };
-    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
   });
 
   let idx = 4;

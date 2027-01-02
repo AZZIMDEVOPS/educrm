@@ -200,7 +200,7 @@ export function MessageReleaseCard({
             {showFamilyLink ? (
               <Link
                 href={`/families/${msg.familyId}`}
-                className="text-[14px] leading-[22px] font-semibold text-[#1D1D1F] hover:text-[#7720E9] no-underline"
+                className="text-[14px] leading-[22px] font-semibold text-[#1D1D1F] hover:text-[#2457C5] no-underline"
               >
                 {msg.guardianName}
               </Link>
@@ -264,7 +264,7 @@ export function MessageReleaseCard({
             </span>
           )}
           {msg.status === "queued" && (
-            <span className="rounded-[6px] bg-[#F3ECFD] px-2.5 py-1 text-[12px] font-medium text-[#7720E9]">
+            <span className="rounded-[6px] bg-[#EDF2FC] px-2.5 py-1 text-[12px] font-medium text-[#2457C5]">
               Waiting to release
             </span>
           )}
@@ -310,7 +310,7 @@ export function MessageReleaseCard({
               type="button"
               disabled={busy}
               onClick={() => void handleSaveEdit()}
-              className="min-h-[44px] rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium text-white hover:bg-[#4A1296] disabled:opacity-60 cursor-pointer"
+              className="min-h-[44px] rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium text-white hover:bg-[#102D6B] disabled:opacity-60 cursor-pointer"
             >
               {busy ? "Saving..." : "Save changes"}
             </button>
@@ -334,12 +334,12 @@ export function MessageReleaseCard({
           <div className="whitespace-pre-wrap break-words">{msg.body}</div>
           {msg.attachmentDocumentId && (
             <div className="mt-2 pt-2 border-t border-[#E8E8ED] flex items-center gap-1.5 text-[12px]">
-              <Paperclip className="w-3.5 h-3.5 text-[#7720E9]" aria-hidden="true" />
+              <Paperclip className="w-3.5 h-3.5 text-[#2457C5]" aria-hidden="true" />
               <a
                 href={`/api/documents/${msg.attachmentDocumentId}/file`}
                 target="_blank"
                 rel="noreferrer"
-                className="font-medium text-[#7720E9] underline"
+                className="font-medium text-[#2457C5] underline"
               >
                 {msg.attachmentFilename ?? "Offer letter PDF"}
               </a>
@@ -368,7 +368,7 @@ export function MessageReleaseCard({
               type="button"
               disabled={busy || overrideReason.trim().length < 5}
               onClick={() => void handleRelease(true)}
-              className="min-h-[44px] rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium text-white disabled:opacity-50 cursor-pointer"
+              className="min-h-[44px] rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium text-white disabled:opacity-50 cursor-pointer"
             >
               Send now (override)
             </button>
@@ -403,7 +403,7 @@ export function MessageReleaseCard({
               type="button"
               disabled={busy}
               onClick={() => void handleRelease(false)}
-              className="min-h-[44px] rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium text-white hover:bg-[#4A1296] disabled:opacity-60 cursor-pointer"
+              className="min-h-[44px] rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium text-white hover:bg-[#102D6B] disabled:opacity-60 cursor-pointer"
             >
               {busy ? "Releasing..." : isFailed ? "Retry send" : "Release"}
             </button>
@@ -436,7 +436,7 @@ export function MessageReleaseCard({
                   type="button"
                   disabled={busy}
                   onClick={() => void handleCancel("skip")}
-                  className="min-h-[34px] rounded-[6px] border border-[#7720E9] bg-white px-3 text-[12px] font-medium text-[#7720E9] disabled:opacity-60 cursor-pointer"
+                  className="min-h-[34px] rounded-[6px] border border-[#2457C5] bg-white px-3 text-[12px] font-medium text-[#2457C5] disabled:opacity-60 cursor-pointer"
                 >
                   {busy ? "Working..." : "Skip this step"}
                 </button>

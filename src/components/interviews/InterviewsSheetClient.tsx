@@ -89,7 +89,7 @@ function RollupTable({
         <div className="overflow-x-auto rounded-[12px] border border-[var(--mec-line)]">
           <table className="w-full border-collapse text-[12.5px]">
             <thead>
-              <tr className="bg-[#7720E9] text-white">
+              <tr className="bg-[#2457C5] text-white">
                 <th className="text-left font-semibold px-3.5 py-3 border-r border-white/15 whitespace-nowrap">
                   {periodHeader}
                 </th>
@@ -140,7 +140,7 @@ function RollupTable({
               ))}
             </tbody>
             <tfoot>
-              <tr className="bg-[#7720E9] text-white font-bold">
+              <tr className="bg-[#2457C5] text-white font-bold">
                 <td className="px-3.5 py-3 border-r border-white/15">GRAND TOTAL</td>
                 {INTERVIEW_SECTIONS.map((sec) => (
                   <td
@@ -306,7 +306,7 @@ export function InterviewsSheetClient({
         actions={
           <div className="flex flex-wrap items-center gap-2">
             {!canEdit && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mec-purple-tint)] px-3 py-1.5 text-[12px] font-medium text-[#7720E9]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mec-purple-tint)] px-3 py-1.5 text-[12px] font-medium text-[#2457C5]">
                 <Lock className="w-3.5 h-3.5" />
                 Live Report View
               </span>
@@ -500,7 +500,7 @@ export function InterviewsSheetClient({
               onClick={() => setTab(item.id)}
               className={`min-h-[36px] rounded-[10px] px-3.5 text-[12.5px] font-medium border-0 cursor-pointer transition-all ${
                 active
-                  ? "bg-[#7720E9] text-white shadow-[0_2px_8px_rgba(119,32,233,0.24)]"
+                  ? "bg-[#2457C5] text-white shadow-[0_2px_8px_rgba(36,87,197,0.24)]"
                   : "bg-transparent text-[var(--mec-muted)] hover:bg-[var(--mec-page)] hover:text-[var(--mec-ink)]"
               }`}
             >
@@ -585,7 +585,7 @@ export function InterviewsSheetClient({
             <div className="overflow-x-auto rounded-[12px] border border-[var(--mec-line)]">
               <table className="w-full border-collapse text-[12.5px]">
                 <thead>
-                  <tr className="bg-[#7720E9] text-white">
+                  <tr className="bg-[#2457C5] text-white">
                     <th className="text-left font-semibold px-3 py-2.5 border-r border-white/15">DATE</th>
                     <th className="text-left font-semibold px-3 py-2.5 border-r border-white/15">LEARNER NAME</th>
                     <th className="text-left font-semibold px-3 py-2.5 border-r border-white/15">PARENT &amp; PHONE</th>
@@ -602,7 +602,7 @@ export function InterviewsSheetClient({
                       key={row.id}
                       className={i % 2 === 1 ? "bg-[var(--mec-surface-subtle)]" : "bg-[var(--mec-surface)]"}
                     >
-                      <td className="px-3 py-2.5 whitespace-nowrap font-semibold text-[#7720E9] border-r border-[var(--mec-line)]">
+                      <td className="px-3 py-2.5 whitespace-nowrap font-semibold text-[#2457C5] border-r border-[var(--mec-line)]">
                         {row.interviewDate}
                       </td>
                       <td className="px-3 py-2.5 font-semibold text-[var(--mec-ink)] border-r border-[var(--mec-line)]">

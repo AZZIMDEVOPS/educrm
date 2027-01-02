@@ -393,15 +393,15 @@ export function AppShell({
                           compact ? "justify-center px-0" : "gap-3 px-3"
                         } min-h-[40px] rounded-[10px] text-[13.5px] font-medium no-underline transition-all duration-150 ${
                           isActive
-                            ? "bg-[#7720E9] text-white hover:text-white shadow-[0_2px_10px_rgba(119,32,233,0.28)]"
-                            : "text-[var(--mec-ink)] hover:bg-[var(--mec-purple-tint)] hover:text-[#7720E9]"
+                            ? "bg-[#2457C5] text-white hover:text-white shadow-[0_2px_10px_rgba(36,87,197,0.28)]"
+                            : "text-[var(--mec-ink)] hover:bg-[var(--mec-purple-tint)] hover:text-[#2457C5]"
                         }`}
                       >
                         <Icon
                           className={`w-[18px] h-[18px] shrink-0 transition-colors ${
                             isActive
                               ? "text-white"
-                              : "text-[var(--mec-muted)] group-hover:text-[#7720E9]"
+                              : "text-[var(--mec-muted)] group-hover:text-[#2457C5]"
                           }`}
                           aria-hidden="true"
                         />
@@ -437,7 +437,7 @@ export function AppShell({
             className="flex items-center gap-2 min-w-0 no-underline text-[var(--mec-ink)] hover:text-[var(--mec-ink)]"
           >
             {sidebarCollapsed ? (
-              <span className="text-[13px] font-bold tracking-[0.04em] text-[#7720E9]">
+              <span className="text-[13px] font-bold tracking-[0.04em] text-[#2457C5]">
                 CRM
               </span>
             ) : (
@@ -488,7 +488,7 @@ export function AppShell({
               sidebarCollapsed ? "justify-center px-0" : "gap-3 px-3"
             } min-h-[38px] rounded-[10px] text-[13px] font-medium no-underline transition-colors ${
               pathname === "/guide"
-                ? "bg-[var(--mec-purple-tint)] text-[#7720E9]"
+                ? "bg-[var(--mec-purple-tint)] text-[#2457C5]"
                 : "text-[var(--mec-muted)] hover:bg-[var(--mec-page)] hover:text-[var(--mec-ink)]"
             }`}
           >
@@ -503,7 +503,7 @@ export function AppShell({
               sidebarCollapsed ? "justify-center px-0" : "gap-3 px-3"
             } min-h-[38px] rounded-[10px] text-[13px] font-medium no-underline transition-colors ${
               pathname === "/account"
-                ? "bg-[var(--mec-purple-tint)] text-[#7720E9]"
+                ? "bg-[var(--mec-purple-tint)] text-[#2457C5]"
                 : "text-[var(--mec-muted)] hover:bg-[var(--mec-page)] hover:text-[var(--mec-ink)]"
             }`}
           >
@@ -617,7 +617,7 @@ export function AppShell({
                     {crumb.href && !isLast ? (
                       <Link
                         href={crumb.href}
-                        className="text-[var(--mec-muted)] hover:text-[#7720E9] no-underline truncate"
+                        className="text-[var(--mec-muted)] hover:text-[#2457C5] no-underline truncate"
                       >
                         {crumb.label}
                       </Link>
@@ -655,7 +655,7 @@ export function AppShell({
                   onChange={(e) => setGlobalQuery(e.target.value)}
                   placeholder="Search families, phone, ref..."
                   aria-label="Search families"
-                  className="w-full h-[38px] pl-9 pr-3 rounded-[10px] border border-[var(--mec-line)] bg-[var(--mec-page)] text-[13px] text-[var(--mec-ink)] placeholder:text-[var(--mec-muted)] hover:border-[var(--mec-line-strong)] focus:bg-[var(--mec-surface)] focus:border-[#7720E9] transition-all"
+                  className="w-full h-[38px] pl-9 pr-3 rounded-[10px] border border-[var(--mec-line)] bg-[var(--mec-page)] text-[13px] text-[var(--mec-ink)] placeholder:text-[var(--mec-muted)] hover:border-[var(--mec-line-strong)] focus:bg-[var(--mec-surface)] focus:border-[#2457C5] transition-all"
                 />
               </form>
             )}
@@ -663,7 +663,7 @@ export function AppShell({
             {canCreateEnquiry && pathname !== "/new-enquiry" && (
               <Link
                 href="/new-enquiry?mode=new"
-                className="hidden sm:inline-flex items-center gap-1.5 h-[38px] px-3.5 rounded-[10px] bg-[#7720E9] text-white text-[13px] font-medium no-underline hover:bg-[#6315CB] hover:text-white shadow-[0_1px_2px_rgba(119,32,233,0.22)] transition-colors whitespace-nowrap"
+                className="hidden sm:inline-flex items-center gap-1.5 h-[38px] px-3.5 rounded-[10px] bg-[#2457C5] text-white text-[13px] font-medium no-underline hover:bg-[#1B469F] hover:text-white shadow-[0_1px_2px_rgba(36,87,197,0.22)] transition-colors whitespace-nowrap"
               >
                 <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>New enquiry</span>
@@ -685,7 +685,7 @@ export function AppShell({
                 >
                   <Bell className="w-4 h-4" aria-hidden="true" />
                   {alertsCount > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#7720E9] text-white text-[10px] font-semibold flex items-center justify-center leading-none">
+                    <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#2457C5] text-white text-[10px] font-semibold flex items-center justify-center leading-none">
                       {alertsCount > 99 ? "99+" : alertsCount}
                     </span>
                   )}
@@ -714,7 +714,7 @@ export function AppShell({
                                 {a.familyId ? (
                                   <Link
                                     href={`/families/${a.familyId}`}
-                                    className="text-[var(--mec-ink)] hover:text-[#7720E9] no-underline"
+                                    className="text-[var(--mec-ink)] hover:text-[#2457C5] no-underline"
                                   >
                                     {a.message}
                                   </Link>
@@ -732,7 +732,7 @@ export function AppShell({
                               onClick={() => void handleAckAlert(a.id)}
                               title="Mark as read"
                               aria-label="Mark notification as read"
-                              className="inline-flex items-center justify-center w-7 h-7 rounded-[8px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] text-[var(--mec-muted)] hover:text-[#7720E9] hover:border-[#7720E9]/40 cursor-pointer shrink-0 disabled:opacity-50"
+                              className="inline-flex items-center justify-center w-7 h-7 rounded-[8px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] text-[var(--mec-muted)] hover:text-[#2457C5] hover:border-[#2457C5]/40 cursor-pointer shrink-0 disabled:opacity-50"
                             >
                               <Check className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
@@ -743,7 +743,7 @@ export function AppShell({
                     <div className="px-4 py-2.5 border-t border-[var(--mec-line)] bg-[var(--mec-surface-subtle)]">
                       <Link
                         href="/my-day"
-                        className="text-[12px] font-medium text-[#7720E9] hover:underline no-underline"
+                        className="text-[12px] font-medium text-[#2457C5] hover:underline no-underline"
                       >
                         View all in My day
                       </Link>
@@ -780,7 +780,7 @@ export function AppShell({
                 aria-expanded={profileOpen}
                 className="inline-flex items-center gap-2 h-[38px] pl-1.5 pr-2.5 rounded-full border border-[var(--mec-line)] bg-[var(--mec-surface)] hover:bg-[var(--mec-page)] cursor-pointer transition-colors"
               >
-                <span className="w-7 h-7 rounded-full bg-[var(--mec-purple-tint)] text-[#7720E9] text-[11px] font-semibold flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-full bg-[var(--mec-purple-tint)] text-[#2457C5] text-[11px] font-semibold flex items-center justify-center shrink-0">
                   {getInitials(userName)}
                 </span>
                 <span className="hidden md:flex flex-col text-left leading-tight max-w-[140px]">
@@ -809,7 +809,7 @@ export function AppShell({
                     <div className="text-[11.5px] text-[var(--mec-muted)] truncate">
                       {userEmail}
                     </div>
-                    <span className="inline-block mt-1.5 rounded-full bg-[var(--mec-purple-tint)] px-2 py-0.5 text-[10.5px] font-semibold text-[#7720E9]">
+                    <span className="inline-block mt-1.5 rounded-full bg-[var(--mec-purple-tint)] px-2 py-0.5 text-[10.5px] font-semibold text-[#2457C5]">
                       {roleLabel}
                     </span>
                   </div>
@@ -884,7 +884,7 @@ export function AppShell({
               aria-current={isActive ? "page" : undefined}
               className={`flex-1 flex flex-col items-center justify-center gap-1 min-h-[58px] text-[11px] font-medium no-underline transition-colors ${
                 isActive
-                  ? "text-[#7720E9] hover:text-[#7720E9]"
+                  ? "text-[#2457C5] hover:text-[#2457C5]"
                   : "text-[var(--mec-muted)] hover:text-[var(--mec-ink)]"
               }`}
             >

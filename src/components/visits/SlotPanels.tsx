@@ -480,12 +480,12 @@ export function BookFamilyPanel({
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <ErrorNote text={error} />
         {chosen ? (
-          <div className="flex flex-wrap items-center gap-3 rounded-[8px] bg-[#F3ECFD] px-3.5 py-2.5 text-[14px]">
+          <div className="flex flex-wrap items-center gap-3 rounded-[8px] bg-[#EDF2FC] px-3.5 py-2.5 text-[14px]">
             <strong className="font-semibold">{chosen.label}</strong>
             <button
               type="button"
               onClick={() => setChosen(null)}
-              className="min-h-[32px] bg-transparent border-0 p-0 text-[13px] font-medium text-[#7720E9] cursor-pointer hover:underline"
+              className="min-h-[32px] bg-transparent border-0 p-0 text-[13px] font-medium text-[#2457C5] cursor-pointer hover:underline"
             >
               Change
             </button>

@@ -191,7 +191,7 @@ export function EnrolmentClient({
                 }}
                 className={`min-h-[34px] rounded-full px-3.5 text-[12px] font-medium border-0 cursor-pointer transition-colors ${
                   active
-                    ? "bg-[#7720E9] text-white"
+                    ? "bg-[#2457C5] text-white"
                     : "bg-[var(--mec-page)] text-[var(--mec-muted)] hover:text-[var(--mec-ink)]"
                 }`}
               >
@@ -258,7 +258,7 @@ export function EnrolmentClient({
           onClick={() => setTab("sections")}
           className={`min-h-[36px] rounded-[10px] px-4 text-[13px] font-medium border-0 cursor-pointer transition-all ${
             tab === "sections"
-              ? "bg-[#7720E9] text-white shadow-[0_2px_8px_rgba(119,32,233,0.24)]"
+              ? "bg-[#2457C5] text-white shadow-[0_2px_8px_rgba(36,87,197,0.24)]"
               : "bg-transparent text-[var(--mec-muted)] hover:bg-[var(--mec-page)] hover:text-[var(--mec-ink)]"
           }`}
         >
@@ -271,7 +271,7 @@ export function EnrolmentClient({
           onClick={() => setTab("intakes")}
           className={`min-h-[36px] rounded-[10px] px-4 text-[13px] font-medium border-0 cursor-pointer transition-all ${
             tab === "intakes"
-              ? "bg-[#7720E9] text-white shadow-[0_2px_8px_rgba(119,32,233,0.24)]"
+              ? "bg-[#2457C5] text-white shadow-[0_2px_8px_rgba(36,87,197,0.24)]"
               : "bg-transparent text-[var(--mec-muted)] hover:bg-[var(--mec-page)] hover:text-[var(--mec-ink)]"
           }`}
         >
@@ -285,7 +285,7 @@ export function EnrolmentClient({
             onClick={() => setTab("learners")}
             className={`min-h-[36px] rounded-[10px] px-4 text-[13px] font-medium border-0 cursor-pointer transition-all ${
               tab === "learners"
-                ? "bg-[#7720E9] text-white shadow-[0_2px_8px_rgba(119,32,233,0.24)]"
+                ? "bg-[#2457C5] text-white shadow-[0_2px_8px_rgba(36,87,197,0.24)]"
                 : "bg-transparent text-[var(--mec-muted)] hover:bg-[var(--mec-page)] hover:text-[var(--mec-ink)]"
             }`}
           >
@@ -304,7 +304,7 @@ export function EnrolmentClient({
           <div className="w-full overflow-x-auto rounded-[12px] border border-[var(--mec-line)]">
             <table className="w-full border-collapse text-[13px] leading-[20px]">
               <thead>
-                <tr className="bg-[#7720E9] text-white">
+                <tr className="bg-[#2457C5] text-white">
                   <th scope="col" className="text-left font-semibold px-3.5 py-3 border-r border-white/15">
                     Section
                   </th>
@@ -378,7 +378,7 @@ export function EnrolmentClient({
                       {idx === 0 && (
                         <td
                           rowSpan={sec.grades.length}
-                          className="text-center px-3.5 py-2.5 font-bold text-[14px] tabular-nums bg-[var(--mec-purple-tint)] text-[#7720E9] border-r border-[var(--mec-line)] align-middle"
+                          className="text-center px-3.5 py-2.5 font-bold text-[14px] tabular-nums bg-[var(--mec-purple-tint)] text-[#2457C5] border-r border-[var(--mec-line)] align-middle"
                         >
                           {sec.total}
                         </td>
@@ -391,7 +391,7 @@ export function EnrolmentClient({
                 )}
               </tbody>
               <tfoot>
-                <tr className="bg-[#7720E9] text-white font-bold">
+                <tr className="bg-[#2457C5] text-white font-bold">
                   <td colSpan={2} className="px-3.5 py-3 border-r border-white/15">
                     OVERALL SCHOOL TOTAL
                   </td>
@@ -453,7 +453,7 @@ export function EnrolmentClient({
                       <td className="text-right py-3 px-2 tabular-nums text-[#2457C5] font-medium">
                         {row.midTermCount}
                       </td>
-                      <td className="text-right py-3 pl-2 tabular-nums font-semibold text-[#7720E9]">
+                      <td className="text-right py-3 pl-2 tabular-nums font-semibold text-[#2457C5]">
                         {row.total}
                       </td>
                     </tr>
@@ -490,7 +490,7 @@ export function EnrolmentClient({
                       </div>
                       <div className="h-2.5 w-full rounded-full bg-[var(--mec-purple-tint)] overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#7720E9]"
+                          className="h-full rounded-full bg-[#2457C5]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -552,7 +552,7 @@ export function EnrolmentClient({
                       <td className="py-3 pr-3">
                         <Link
                           href={`/families/${l.familyId}`}
-                          className="font-semibold text-[#7720E9] no-underline hover:underline"
+                          className="font-semibold text-[#2457C5] no-underline hover:underline"
                         >
                           {l.childName}
                         </Link>

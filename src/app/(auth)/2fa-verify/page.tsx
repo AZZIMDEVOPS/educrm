@@ -49,7 +49,7 @@ export default function TwoFactorVerifyPage() {
         </div>
         <Card>
           <div className="flex items-center gap-2.5 mb-2">
-            <ShieldCheck className="w-5 h-5 text-[#7720E9]" aria-hidden="true" />
+            <ShieldCheck className="w-5 h-5 text-[#2457C5]" aria-hidden="true" />
             <h1 className="text-[20px] leading-[28px] font-semibold text-[#1D1D1F] m-0">
               Enter your 6-digit code
             </h1>

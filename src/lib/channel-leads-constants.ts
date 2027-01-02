@@ -146,10 +146,9 @@ export const CHANNEL_CONFIGS: Record<ChannelSlug, ChannelMetaConfig> = {
     sourceDetailLabel: "Admissions Contact Number Called",
     sourceDetailPlaceholder: "Select or enter school phone line",
     defaultSourceSuggestions: [
-      "+254 702 090 213 (Main Admissions)",
-      "+254 797 339 900 (Admissions Mobile)",
+      "0702 090 213 (Main Admissions Line)",
+      "0797 339 900 (Senior School Line)",
       "020-6004155 (Main Switchboard)",
-      "020-6008895 (Senior School Line)",
     ],
     handledByLabel: "Staff Who Took the Call",
     dateTimeLabel: "Call Date & Time",

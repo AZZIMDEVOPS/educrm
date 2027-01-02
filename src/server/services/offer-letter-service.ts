@@ -206,7 +206,7 @@ export async function generateAndStoreOfferLetter(params: {
     }
 
     doc
-      .fillColor("#7720E9")
+      .fillColor("#2457C5")
       .font("Helvetica-Bold")
       .fontSize(17)
       .text("MOI EDUCATIONAL CENTRE", 114, 52);
@@ -217,7 +217,7 @@ export async function generateAndStoreOfferLetter(params: {
       .text(lang === "sw" ? "Ofisi ya Udahili · Nairobi, Kenya" : "Admissions Office · Nairobi, Kenya", 114, 74);
 
     doc
-      .strokeColor("#7720E9")
+      .strokeColor("#2457C5")
       .lineWidth(1.5)
       .moveTo(54, 108)
       .lineTo(541, 108)

@@ -108,14 +108,14 @@ export function renderWeeklyDigest(
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
 <body style="margin:0;padding:16px;background:#F5F5F7;font-family:Poppins,Arial,sans-serif;">
   <div style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E8E8ED;border-radius:12px;overflow:hidden;">
-    <div style="background:#7720E9;padding:16px 24px;color:#FFFFFF;">
+    <div style="background:#2457C5;padding:16px 24px;color:#FFFFFF;">
       <div style="font-size:16px;line-height:24px;font-weight:600;">Admissions digest</div>
       <div style="font-size:13px;line-height:20px;">${escapeHtml(period)}</div>
     </div>
     <div style="padding:20px 24px 24px;">
-      <div style="font-size:34px;line-height:42px;font-weight:600;color:#7720E9;">${f.enquiriesLastWeek}</div>
+      <div style="font-size:34px;line-height:42px;font-weight:600;color:#2457C5;">${f.enquiriesLastWeek}</div>
       <div style="font-size:14px;line-height:22px;color:#1D1D1F;">${escapeHtml(lastWeekNote)}</div>${sectionHtml}
-      <p style="margin:24px 0 0;"><a href="${escapeHtml(dashboardUrl)}" style="display:inline-block;background:#7720E9;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:500;padding:11px 18px;border-radius:8px;">Open the Dashboard</a></p>
+      <p style="margin:24px 0 0;"><a href="${escapeHtml(dashboardUrl)}" style="display:inline-block;background:#2457C5;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:500;padding:11px 18px;border-radius:8px;">Open the Dashboard</a></p>
     </div>
     <div style="padding:14px 24px;background:#FAFAFC;border-top:1px solid #E8E8ED;font-size:12px;line-height:18px;color:#777777;">
       ${[...notes, footer].map((n) => `<p style="margin:0 0 6px;">${escapeHtml(n)}</p>`).join("")}

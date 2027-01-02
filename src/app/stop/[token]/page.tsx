@@ -69,7 +69,7 @@ export default function StopEmailsPage() {
               type="button"
               disabled={busy}
               onClick={handleConfirm}
-              className="min-h-[44px] w-full rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium text-white hover:bg-[#4A1296] disabled:opacity-60 cursor-pointer"
+              className="min-h-[44px] w-full rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium text-white hover:bg-[#102D6B] disabled:opacity-60 cursor-pointer"
             >
               {busy ? "Stopping emails..." : "Yes, stop all emails"}
             </button>

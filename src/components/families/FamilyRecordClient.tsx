@@ -815,7 +815,7 @@ export function FamilyRecordClient({
       <div>
         <Link
           href="/families"
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#7720E9] hover:text-[#2457C5] no-underline"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#2457C5] hover:text-[#2457C5] no-underline"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           Back to families
@@ -917,7 +917,7 @@ export function FamilyRecordClient({
 
       {/* Role restriction / feedback notices */}
       {permissions.isFrontOfficeRestricted && (
-        <div className="px-4 py-3 rounded-[10px] bg-[#F3ECFD] text-[#7720E9] text-[13px]">
+        <div className="px-4 py-3 rounded-[10px] bg-[#EDF2FC] text-[#2457C5] text-[13px]">
           Reception view: showing only the details captured at reception and the assigned owner.
         </div>
       )}
@@ -1062,7 +1062,7 @@ export function FamilyRecordClient({
               <li key={m.familyId}>
                 <Link
                   href={`/families/${m.familyId}`}
-                  className="font-semibold text-[#7720E9]"
+                  className="font-semibold text-[#2457C5]"
                 >
                   {m.displayName ?? "Existing family"}
                 </Link>{" "}
@@ -1830,7 +1830,7 @@ export function FamilyRecordClient({
                     key={idx}
                     className={`h-[6px] rounded-full ${
                       child.stageNumber !== null && idx < child.stageNumber
-                        ? "bg-[#7720E9]"
+                        ? "bg-[#2457C5]"
                         : "bg-[#E8E8ED]"
                     }`}
                   />
@@ -1911,7 +1911,7 @@ export function FamilyRecordClient({
                           },
                         })
                       }
-                      className="min-h-[34px] rounded-[10px] border border-[#D2D2DA] bg-white px-3 text-[12px] font-medium text-[#7720E9] hover:bg-[#F3ECFD] cursor-pointer"
+                      className="min-h-[34px] rounded-[10px] border border-[#D2D2DA] bg-white px-3 text-[12px] font-medium text-[#2457C5] hover:bg-[#EDF2FC] cursor-pointer"
                     >
                       {child.stage === "waitlisted" || child.stage === "lost"
                         ? "Reopen"
@@ -2044,7 +2044,7 @@ export function FamilyRecordClient({
                             childName: child.childName,
                           })
                         }
-                        className="min-h-[34px] rounded-[10px] border border-[#D2D2DA] bg-white px-3 text-[12px] font-medium text-[#7720E9] hover:bg-[#F3ECFD] cursor-pointer"
+                        className="min-h-[34px] rounded-[10px] border border-[#D2D2DA] bg-white px-3 text-[12px] font-medium text-[#2457C5] hover:bg-[#EDF2FC] cursor-pointer"
                       >
                         Start follow-up sequence
                       </button>
@@ -2074,7 +2074,7 @@ export function FamilyRecordClient({
                             setTopPanel(null);
                             setMergeTargetId(child.possibleDuplicateFamilyId!);
                           }}
-                          className="font-semibold underline text-[#7720E9] bg-transparent border-0 p-0 cursor-pointer text-[12px]"
+                          className="font-semibold underline text-[#2457C5] bg-transparent border-0 p-0 cursor-pointer text-[12px]"
                         >
                           {permissions.canMerge
                             ? "Compare & merge"
@@ -2354,7 +2354,7 @@ export function FamilyRecordClient({
                       onClick={() => handleFilterChange(t.key)}
                       className={`min-h-[40px] px-3.5 rounded-[8px] text-[13px] font-medium border cursor-pointer transition-colors ${
                         active
-                          ? "border-[#7720E9] bg-[#F3ECFD] text-[#7720E9]"
+                          ? "border-[#2457C5] bg-[#EDF2FC] text-[#2457C5]"
                           : "border-[#D2D2DA] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]"
                       }`}
                     >
@@ -2383,7 +2383,7 @@ export function FamilyRecordClient({
                     key={item.id}
                     className="flex gap-3.5 py-3.5 border-t border-[#E8E8ED]"
                   >
-                    <span className="inline-flex items-center justify-center w-[34px] h-[34px] rounded-full bg-[#F3ECFD] text-[#7720E9] shrink-0">
+                    <span className="inline-flex items-center justify-center w-[34px] h-[34px] rounded-full bg-[#EDF2FC] text-[#2457C5] shrink-0">
                       <ActivityIcon type={item.type} />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -2482,7 +2482,7 @@ export function FamilyRecordClient({
                                         href={`/api/inbound-attachments/${att.id}/file`}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="font-medium text-[#7720E9] underline"
+                                        className="font-medium text-[#2457C5] underline"
                                       >
                                         Preview
                                       </a>
@@ -2505,7 +2505,7 @@ export function FamilyRecordClient({
                                               setFileAppId(firstApp?.applicationId ?? "");
                                               setFileDocTypeId(firstApp?.documents[0]?.documentTypeId ?? "");
                                             }}
-                                            className="rounded-[6px] bg-[#7720E9] px-2.5 py-1 text-[12px] font-medium text-white cursor-pointer"
+                                            className="rounded-[6px] bg-[#2457C5] px-2.5 py-1 text-[12px] font-medium text-white cursor-pointer"
                                           >
                                             File as document
                                           </button>
@@ -2624,7 +2624,7 @@ export function FamilyRecordClient({
                                             type="checkbox"
                                             checked={fileConfirmReplace}
                                             onChange={(e) => setFileConfirmReplace(e.target.checked)}
-                                            className="w-4 h-4 accent-[#7720E9]"
+                                            className="w-4 h-4 accent-[#2457C5]"
                                           />
                                           Confirm replacing the current file
                                         </label>
@@ -2635,7 +2635,7 @@ export function FamilyRecordClient({
                                         type="checkbox"
                                         checked={fileNoHealth}
                                         onChange={(e) => setFileNoHealth(e.target.checked)}
-                                        className="w-4 h-4 accent-[#7720E9]"
+                                        className="w-4 h-4 accent-[#2457C5]"
                                       />
                                       No health or disciplinary information
                                     </label>
@@ -2681,7 +2681,7 @@ export function FamilyRecordClient({
                                             setFileBusy(false);
                                           }
                                         }}
-                                        className="min-h-[34px] rounded-[6px] bg-[#7720E9] px-3 text-[12px] font-medium text-white disabled:opacity-50 cursor-pointer"
+                                        className="min-h-[34px] rounded-[6px] bg-[#2457C5] px-3 text-[12px] font-medium text-white disabled:opacity-50 cursor-pointer"
                                       >
                                         {fileBusy ? "Filing..." : "Confirm & file"}
                                       </button>
@@ -2748,7 +2748,7 @@ export function FamilyRecordClient({
                                       setRedactBusy(false);
                                     }
                                   }}
-                                  className="min-h-[34px] rounded-[6px] bg-[#7720E9] px-3 text-[12px] font-medium text-white cursor-pointer"
+                                  className="min-h-[34px] rounded-[6px] bg-[#2457C5] px-3 text-[12px] font-medium text-white cursor-pointer"
                                 >
                                   {redactBusy ? "Saving..." : "Save redacted text"}
                                 </button>
@@ -2822,7 +2822,7 @@ export function FamilyRecordClient({
                                       setOpenModal("write-message");
                                       window.scrollTo({ top: 0, behavior: "smooth" });
                                     }}
-                                    className="min-h-[32px] rounded-[6px] bg-[#7720E9] px-3 text-[12px] font-medium text-white hover:bg-[#4A1296] cursor-pointer"
+                                    className="min-h-[32px] rounded-[6px] bg-[#2457C5] px-3 text-[12px] font-medium text-white hover:bg-[#102D6B] cursor-pointer"
                                   >
                                     Reply
                                   </button>
@@ -2834,7 +2834,7 @@ export function FamilyRecordClient({
                                   setRedactingInboundId(matchedInbound.id);
                                   setRedactBody(matchedInbound.bodyText ?? "");
                                 }}
-                                className="text-[12px] font-medium text-[#7720E9] underline bg-transparent border-0 p-0 cursor-pointer"
+                                className="text-[12px] font-medium text-[#2457C5] underline bg-transparent border-0 p-0 cursor-pointer"
                               >
                                 Remove sensitive text
                               </button>
@@ -2882,7 +2882,7 @@ export function FamilyRecordClient({
                 <button
                   type="button"
                   onClick={openAddGuardian}
-                  className="inline-flex items-center gap-1 text-[13px] font-medium text-[#7720E9] hover:text-[#2457C5] bg-transparent border-0 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[13px] font-medium text-[#2457C5] hover:text-[#2457C5] bg-transparent border-0 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" aria-hidden="true" />
                   Add
@@ -2916,7 +2916,7 @@ export function FamilyRecordClient({
                         type="button"
                         onClick={() => openEditGuardian(g)}
                         aria-label={`Edit ${g.name}`}
-                        className="p-1 text-[#777777] hover:text-[#7720E9] bg-transparent border-0 cursor-pointer"
+                        className="p-1 text-[#777777] hover:text-[#2457C5] bg-transparent border-0 cursor-pointer"
                       >
                         <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -2964,7 +2964,7 @@ export function FamilyRecordClient({
                       onClick={() => handleCreateReferralCode(g.id)}
                       aria-label={`Create referral code for ${g.name}`}
                       title="For current MEC parents"
-                      className="mt-1 min-h-[32px] text-[13px] font-medium text-[#7720E9] hover:text-[#2457C5] bg-transparent border-0 p-0 cursor-pointer disabled:opacity-50"
+                      className="mt-1 min-h-[32px] text-[13px] font-medium text-[#2457C5] hover:text-[#2457C5] bg-transparent border-0 p-0 cursor-pointer disabled:opacity-50"
                     >
                       Create referral code
                     </button>
@@ -3076,7 +3076,7 @@ export function FamilyRecordClient({
                   <button
                     type="button"
                     onClick={() => setOpenModal("wording")}
-                    className="text-[#7720E9] hover:text-[#2457C5] underline bg-transparent border-0 p-0 cursor-pointer text-[12px]"
+                    className="text-[#2457C5] hover:text-[#2457C5] underline bg-transparent border-0 p-0 cursor-pointer text-[12px]"
                   >
                     See the wording
                   </button>

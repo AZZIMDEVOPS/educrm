@@ -139,7 +139,7 @@ export function LinkedInCaptureFormClient({
                     setSelectedGradeId("");
                     setEnquiryMessage("");
                   }}
-                  className="min-h-[42px] px-4 rounded-[10px] border border-[#D2D2DA] bg-white text-[13.5px] font-medium text-[#1D1D1F] hover:border-[#7720E9] cursor-pointer"
+                  className="min-h-[42px] px-4 rounded-[10px] border border-[#D2D2DA] bg-white text-[13.5px] font-medium text-[#1D1D1F] hover:border-[#2457C5] cursor-pointer"
                 >
                   Send another enquiry
                 </button>
@@ -147,7 +147,7 @@ export function LinkedInCaptureFormClient({
                   href="https://www.moieducentre.ac.ke"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-[10px] bg-[#7720E9] text-[13.5px] font-medium !text-white no-underline hover:bg-[#6315CB]"
+                  className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-[10px] bg-[#2457C5] text-[13.5px] font-medium !text-white no-underline hover:bg-[#1B469F]"
                 >
                   Visit moieducentre.ac.ke
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -186,7 +186,7 @@ export function LinkedInCaptureFormClient({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Dr. Peter Mwangi"
-                  className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                  className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                 />
               </div>
 
@@ -201,7 +201,7 @@ export function LinkedInCaptureFormClient({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="e.g. 0712 345 678"
-                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -213,7 +213,7 @@ export function LinkedInCaptureFormClient({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.co.ke"
-                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                   />
                 </div>
               </div>
@@ -226,7 +226,7 @@ export function LinkedInCaptureFormClient({
                   <select
                     value={enquiryTopic}
                     onChange={(e) => setEnquiryTopic(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                   >
                     {TOPICS.map((t) => (
                       <option key={t} value={t}>
@@ -244,7 +244,7 @@ export function LinkedInCaptureFormClient({
                     value={organizationOrRole}
                     onChange={(e) => setOrganizationOrRole(e.target.value)}
                     placeholder="e.g. Parent · Finance Manager"
-                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                   />
                 </div>
               </div>
@@ -260,7 +260,7 @@ export function LinkedInCaptureFormClient({
                       setSelectedSectionId(e.target.value);
                       setSelectedGradeId("");
                     }}
-                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                   >
                     {sections.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -276,7 +276,7 @@ export function LinkedInCaptureFormClient({
                   <select
                     value={selectedGradeId}
                     onChange={(e) => setSelectedGradeId(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                   >
                     <option value="">Any level in {activeSection?.name ?? "section"}</option>
                     {(activeSection?.grades ?? []).map((g) => (
@@ -297,7 +297,7 @@ export function LinkedInCaptureFormClient({
                   value={linkedinProfile}
                   onChange={(e) => setLinkedinProfile(e.target.value)}
                   placeholder="https://www.linkedin.com/in/your-profile"
-                  className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                  className="w-full min-h-[44px] px-3.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                 />
               </div>
 
@@ -310,14 +310,14 @@ export function LinkedInCaptureFormClient({
                   value={enquiryMessage}
                   onChange={(e) => setEnquiryMessage(e.target.value)}
                   placeholder="Share preferred intake (Term 1 2027 CBC / Cambridge Term 2 2026-2027), child's age/grade, or questions..."
-                  className="w-full px-3.5 py-2.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#7720E9] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-[10px] border border-[#D2D2DA] bg-white text-[14px] text-[#1D1D1F] focus:border-[#2457C5] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full min-h-[48px] mt-1 inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#7720E9] text-white text-[14.5px] font-semibold border-0 cursor-pointer hover:bg-[#6315CB] disabled:opacity-60 shadow-[0_2px_10px_rgba(119,32,233,0.28)] transition-all"
+                className="w-full min-h-[48px] mt-1 inline-flex items-center justify-center gap-2 rounded-[12px] bg-[#2457C5] text-white text-[14.5px] font-semibold border-0 cursor-pointer hover:bg-[#1B469F] disabled:opacity-60 shadow-[0_2px_10px_rgba(36,87,197,0.28)] transition-all"
               >
                 <Send className="w-4 h-4" aria-hidden="true" />
                 {submitting ? "Sending enquiry..." : "Submit LinkedIn Enquiry"}
@@ -339,7 +339,7 @@ export function LinkedInCaptureFormClient({
             href="https://www.moieducentre.ac.ke"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#7720E9] font-medium no-underline hover:underline"
+            className="text-[#2457C5] font-medium no-underline hover:underline"
           >
             www.moieducentre.ac.ke
           </a>

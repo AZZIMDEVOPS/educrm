@@ -54,7 +54,7 @@ export function DataRequestsClient({
       </div>
 
       {!canManage && (
-        <p className="m-0 px-4 py-3 rounded-[10px] bg-[#F3ECFD] text-[#7720E9] text-[13px]">
+        <p className="m-0 px-4 py-3 rounded-[10px] bg-[#EDF2FC] text-[#2457C5] text-[13px]">
           You can follow these requests. A Super Admin records and handles them.
         </p>
       )}
@@ -81,7 +81,7 @@ export function DataRequestsClient({
               aria-current={view === key ? "page" : undefined}
               className={`inline-flex items-center min-h-[40px] px-3.5 rounded-[8px] border text-[13px] font-medium no-underline ${
                 view === key
-                  ? "bg-[#7720E9] border-[#7720E9] text-white hover:text-white"
+                  ? "bg-[#2457C5] border-[#2457C5] text-white hover:text-white"
                   : "bg-white border-[#D2D2DA] text-[#1D1D1F] hover:text-[#1D1D1F] hover:bg-[#F5F5F7]"
               }`}
             >
@@ -204,7 +204,7 @@ function NewRequestForm({
             Family <span className="text-[#777777] font-normal">leave empty if you cannot find them</span>
           </label>
           {family ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 min-h-[48px] px-3.5 py-2 rounded-[8px] bg-[#F3ECFD] text-[14px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 min-h-[48px] px-3.5 py-2 rounded-[8px] bg-[#EDF2FC] text-[14px]">
               <span>
                 <strong className="font-semibold">{family.displayName}</strong>
                 {family.children.length > 0 && ` (${family.children.join(", ")})`}
@@ -215,7 +215,7 @@ function NewRequestForm({
                   setFamily(null);
                   setGuardianId("");
                 }}
-                className="min-h-[32px] bg-transparent border-0 p-0 text-[13px] font-medium text-[#7720E9] cursor-pointer"
+                className="min-h-[32px] bg-transparent border-0 p-0 text-[13px] font-medium text-[#2457C5] cursor-pointer"
               >
                 Change
               </button>

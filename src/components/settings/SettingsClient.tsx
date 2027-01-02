@@ -425,7 +425,7 @@ export function SettingsClient({
               onClick={() => setTab(t.key)}
               className={`min-h-[38px] px-4 rounded-[10px] text-[13.5px] font-medium border-0 cursor-pointer transition-all ${
                 tab === t.key
-                  ? "bg-[#7720E9] text-white shadow-[0_2px_8px_rgba(119,32,233,0.24)]"
+                  ? "bg-[#2457C5] text-white shadow-[0_2px_8px_rgba(36,87,197,0.24)]"
                   : "bg-transparent text-[#777777] hover:bg-[#F5F5F7] hover:text-[#1D1D1F]"
               }`}
             >
@@ -999,7 +999,7 @@ export function SettingsClient({
 
               <div className="p-4 rounded-[10px] bg-[#F5F5F7] border border-[#E8E8ED]">
                 <div className="flex items-start gap-2.5">
-                  <ShieldCheck className="w-5 h-5 text-[#7720E9] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-5 h-5 text-[#2457C5] shrink-0 mt-0.5" />
                   <div className="flex-1">
                     <div className="text-[14px] font-semibold">
                       Automatic retention cleanup (Kenya DPA 2019)
@@ -1014,7 +1014,7 @@ export function SettingsClient({
                           checked={retentionEnabled}
                           disabled={!canManageUsers}
                           onChange={(e) => setRetentionEnabled(e.target.checked)}
-                          className="w-4 h-4 accent-[#7720E9]"
+                          className="w-4 h-4 accent-[#2457C5]"
                         />
                         Enable automatic deletion of unsuccessful enquiries
                       </label>

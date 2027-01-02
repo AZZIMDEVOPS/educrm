@@ -188,7 +188,7 @@ export function ChildDocumentsSection({
 
               <div className="flex flex-wrap items-center gap-2 mt-0.5">
                 {canUpload && (
-                  <label className="inline-flex items-center gap-1 text-[12px] font-medium text-[#7720E9] hover:text-[#2457C5] cursor-pointer">
+                  <label className="inline-flex items-center gap-1 text-[12px] font-medium text-[#2457C5] hover:text-[#2457C5] cursor-pointer">
                     <Upload className="w-3.5 h-3.5" />
                     <span>
                       {isBusy ? "Uploading..." : doc.hasFile ? "Replace" : "Upload"}
@@ -213,14 +213,14 @@ export function ChildDocumentsSection({
                       href={`/api/documents/${doc.id}/file`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[12px] font-medium text-[#7720E9] hover:text-[#2457C5]"
+                      className="inline-flex items-center gap-1 text-[12px] font-medium text-[#2457C5] hover:text-[#2457C5]"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       View
                     </a>
                     <a
                       href={`/api/documents/${doc.id}/file?download=1`}
-                      className="inline-flex items-center gap-1 text-[12px] font-medium text-[#7720E9] hover:text-[#2457C5]"
+                      className="inline-flex items-center gap-1 text-[12px] font-medium text-[#2457C5] hover:text-[#2457C5]"
                     >
                       <Download className="w-3.5 h-3.5" />
                       Download
@@ -291,7 +291,7 @@ export function ChildDocumentsSection({
                     onClick={() =>
                       setExpandedHistory((prev) => ({ ...prev, [doc.id]: !prev[doc.id] }))
                     }
-                    className="text-[11px] text-[#777777] hover:text-[#7720E9] underline bg-transparent border-0 p-0 cursor-pointer"
+                    className="text-[11px] text-[#777777] hover:text-[#2457C5] underline bg-transparent border-0 p-0 cursor-pointer"
                   >
                     {expandedHistory[doc.id]
                       ? "Hide previous versions"
@@ -309,13 +309,13 @@ export function ChildDocumentsSection({
                             href={`/api/documents/${pv.id}/file`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#7720E9] underline"
+                            className="text-[#2457C5] underline"
                           >
                             View
                           </a>
                           <a
                             href={`/api/documents/${pv.id}/file?download=1`}
-                            className="text-[#7720E9] underline"
+                            className="text-[#2457C5] underline"
                           >
                             Download
                           </a>

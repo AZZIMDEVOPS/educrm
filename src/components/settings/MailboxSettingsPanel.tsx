@@ -340,7 +340,7 @@ export function MailboxSettingsPanel({
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-3.5 rounded-[10px] bg-[#F3ECFD] border border-[#E8E8ED] text-[13px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-3.5 rounded-[10px] bg-[#EDF2FC] border border-[#E8E8ED] text-[13px]">
           <div>
             <div className="text-[#777777] text-[12px]">Environment (APP_ENV)</div>
             <div className="font-semibold text-[#1D1D1F] mt-0.5">{conn?.envSafety.appEnv ?? "local"}</div>
@@ -414,8 +414,8 @@ export function MailboxSettingsPanel({
                 onClick={() => handleSelectProvider(key)}
                 className={`min-h-[44px] px-3 py-2 rounded-[8px] text-[13px] font-medium border cursor-pointer transition-colors text-left ${
                   active
-                    ? "bg-[#7720E9] text-white border-[#7720E9]"
-                    : "bg-white text-[#1D1D1F] border-[#D2D2DA] hover:bg-[#F3ECFD]"
+                    ? "bg-[#2457C5] text-white border-[#2457C5]"
+                    : "bg-white text-[#1D1D1F] border-[#D2D2DA] hover:bg-[#EDF2FC]"
                 }`}
               >
                 {PROVIDER_LABELS[key]}
@@ -607,7 +607,7 @@ export function MailboxSettingsPanel({
               </div>
 
               {conn?.provider === "google_workspace" && (
-                <div className="p-3 rounded-[8px] bg-[#F3ECFD] border border-[#E8E8ED] flex flex-wrap items-center justify-between gap-3">
+                <div className="p-3 rounded-[8px] bg-[#EDF2FC] border border-[#E8E8ED] flex flex-wrap items-center justify-between gap-3">
                   <div className="text-[13px]">
                     {conn.hasGoogleRefreshToken ? (
                       <span className="text-[#17613F] font-medium">

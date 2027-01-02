@@ -203,7 +203,7 @@ function ModuleCard({
               open={expanded || undefined}
               className="group border-b border-[#E8E8ED]"
             >
-              <summary className="flex items-center gap-2 min-h-[44px] cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[14px] font-medium text-[#7720E9]">
+              <summary className="flex items-center gap-2 min-h-[44px] cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[14px] font-medium text-[#2457C5]">
                 <ChevronRight
                   className="w-4 h-4 shrink-0 group-open:rotate-90"
                   aria-hidden="true"

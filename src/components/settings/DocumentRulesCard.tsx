@@ -158,7 +158,7 @@ export function DocumentRulesCard() {
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleExempt(doc.id, sec.slug)}
-                        className="w-4 h-4 accent-[#7720E9]"
+                        className="w-4 h-4 accent-[#2457C5]"
                       />
                       <span>{sec.name}</span>
                     </label>

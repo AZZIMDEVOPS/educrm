@@ -130,7 +130,7 @@ export function SocialFeedPanel({
   const chip = (active: boolean) =>
     `min-h-[40px] rounded-[8px] px-3.5 text-[13px] font-medium cursor-pointer border ${
       active
-        ? "border-[#7720E9] bg-[#F3ECFD] text-[#7720E9]"
+        ? "border-[#2457C5] bg-[#EDF2FC] text-[#2457C5]"
         : "border-[#D2D2DA] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]"
     }`;
 
@@ -232,7 +232,7 @@ export function SocialFeedPanel({
             }}
             className={`min-h-[42px] rounded-[8px] px-4 text-[14px] font-medium cursor-pointer ${
               tab === t.key
-                ? "bg-[#7720E9] text-white"
+                ? "bg-[#2457C5] text-white"
                 : "border border-[#D2D2DA] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]"
             }`}
           >
@@ -282,7 +282,7 @@ export function SocialFeedPanel({
                   {item.enteredByHand ? " · Added by hand" : ""}
                 </div>
               </div>
-              <span className="rounded-[6px] bg-[#F3ECFD] px-2.5 py-1 text-[12px] font-medium text-[#7720E9]">
+              <span className="rounded-[6px] bg-[#EDF2FC] px-2.5 py-1 text-[12px] font-medium text-[#2457C5]">
                 Lead score {item.score}
               </span>
             </div>

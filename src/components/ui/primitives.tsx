@@ -14,9 +14,8 @@ import {
 
 /**
  * MEC Apple-Inspired Design System Primitives
- * Strictly complies with MEC Brand Identity:
- * - MEC Purple: #7720E9 (dominant accent)
- * - MEC Blue: #2457C5 (secondary brand accent)
+ * Strictly complies with MEC Blue Brand Identity:
+ * - MEC Blue: #2457C5 (dominant accent) & Deep Blue: #163A85
  * - White: #FFFFFF | Soft Grey: #F5F5F7 | Ink: #1D1D1F | Secondary: #777777 | Borders: #E8E8ED
  * - Exclusive Typography: Poppins
  */
@@ -90,15 +89,15 @@ export function Button({
 }) {
   const styles: Record<ButtonVariant, string> = {
     primary:
-      "bg-[#7720E9] text-white border border-[#7720E9] hover:bg-[#6315CB] hover:border-[#6315CB] active:bg-[#5410B2] shadow-[0_1px_2px_rgba(119,32,233,0.22)]",
+      "bg-[#2457C5] text-white border border-[#2457C5] hover:bg-[#1B469F] hover:border-[#1B469F] active:bg-[#163A85] shadow-[0_1px_2px_rgba(36,87,197,0.22)]",
     blue:
-      "bg-[#2457C5] text-white border border-[#2457C5] hover:bg-[#1B469F] hover:border-[#1B469F] active:bg-[#163A85] shadow-[0_1px_2px_rgba(36,87,197,0.2)]",
+      "bg-[#163A85] text-white border border-[#163A85] hover:bg-[#102D6B] hover:border-[#102D6B] active:bg-[#0D2457] shadow-[0_1px_2px_rgba(22,58,133,0.22)]",
     secondary:
       "bg-[var(--mec-surface)] text-[var(--mec-ink)] border border-[var(--mec-line-strong)] hover:border-[#2457C5] hover:text-[#2457C5] hover:bg-[var(--mec-blue-tint)] active:bg-[var(--mec-blue-tint)]",
     tertiary:
       "bg-[var(--mec-surface-subtle)] text-[var(--mec-ink)] border border-[var(--mec-line)] hover:bg-[var(--mec-line)]/50",
     ghost:
-      "bg-transparent text-[#7720E9] border border-transparent hover:bg-[var(--mec-purple-tint)] hover:text-[#6315CB]",
+      "bg-transparent text-[#2457C5] border border-transparent hover:bg-[var(--mec-blue-tint)] hover:text-[#1B469F]",
     danger:
       "bg-[var(--mec-overdue-bg)] text-[var(--mec-overdue-fg)] border border-[var(--mec-overdue-border)] hover:bg-[#FADBD8]",
   };
@@ -154,7 +153,7 @@ export function Input({
   return (
     <input
       {...props}
-      className={`w-full min-h-[44px] px-3.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[14px] text-[var(--mec-ink)] placeholder:text-[var(--mec-muted)]/75 transition-colors hover:border-[#7720E9]/45 focus:border-[#7720E9] ${className}`}
+      className={`w-full min-h-[44px] px-3.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[14px] text-[var(--mec-ink)] placeholder:text-[var(--mec-muted)]/75 transition-colors hover:border-[#2457C5]/45 focus:border-[#2457C5] ${className}`}
     />
   );
 }
@@ -166,7 +165,7 @@ export function Textarea({
   return (
     <textarea
       {...props}
-      className={`w-full min-h-[96px] px-3.5 py-2.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[14px] text-[var(--mec-ink)] placeholder:text-[var(--mec-muted)]/75 transition-colors hover:border-[#7720E9]/45 focus:border-[#7720E9] ${className}`}
+      className={`w-full min-h-[96px] px-3.5 py-2.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[14px] text-[var(--mec-ink)] placeholder:text-[var(--mec-muted)]/75 transition-colors hover:border-[#2457C5]/45 focus:border-[#2457C5] ${className}`}
     />
   );
 }
@@ -179,7 +178,7 @@ export function Select({
   return (
     <select
       {...props}
-      className={`w-full min-h-[44px] px-3.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[14px] text-[var(--mec-ink)] transition-colors hover:border-[#7720E9]/45 focus:border-[#7720E9] ${className}`}
+      className={`w-full min-h-[44px] px-3.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[14px] text-[var(--mec-ink)] transition-colors hover:border-[#2457C5]/45 focus:border-[#2457C5] ${className}`}
     >
       {children}
     </select>
@@ -302,7 +301,7 @@ export function Breadcrumbs({
             {item.href && !isLast ? (
               <Link
                 href={item.href}
-                className="text-[var(--mec-muted)] hover:text-[#7720E9] no-underline transition-colors"
+                className="text-[var(--mec-muted)] hover:text-[#2457C5] no-underline transition-colors"
               >
                 {item.label}
               </Link>
@@ -339,7 +338,7 @@ export function PageHeader({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           {eyebrow && (
-            <div className="text-[11px] leading-[16px] font-semibold uppercase tracking-[0.06em] text-[#7720E9] mb-1">
+            <div className="text-[11px] leading-[16px] font-semibold uppercase tracking-[0.06em] text-[#2457C5] mb-1">
               {eyebrow}
             </div>
           )}
@@ -448,8 +447,8 @@ export function MetricCard({
   className?: string;
 }) {
   const accentStyles = {
-    purple: "bg-[var(--mec-purple-tint)] text-[#7720E9]",
-    blue: "bg-[var(--mec-blue-tint)] text-[#2457C5]",
+    purple: "bg-[var(--mec-blue-tint)] text-[#2457C5]",
+    blue: "bg-[var(--mec-blue-tint)] text-[#163A85]",
     green: "bg-[var(--mec-done-bg)] text-[var(--mec-done-fg)]",
     red: "bg-[var(--mec-overdue-bg)] text-[var(--mec-overdue-fg)]",
     neutral: "bg-[var(--mec-on-track-bg)] text-[var(--mec-on-track-fg)]",
@@ -486,7 +485,7 @@ export function MetricCard({
     return (
       <Link
         href={href}
-        className={`block rounded-[16px] border border-[var(--mec-line)] bg-[var(--mec-surface)] shadow-[var(--mec-shadow-xs)] no-underline hover:border-[#7720E9]/45 hover:shadow-[var(--mec-shadow-sm)] hover:-translate-y-[1px] transition-all duration-150 ${className}`}
+        className={`block rounded-[16px] border border-[var(--mec-line)] bg-[var(--mec-surface)] shadow-[var(--mec-shadow-xs)] no-underline hover:border-[#2457C5]/45 hover:shadow-[var(--mec-shadow-sm)] hover:-translate-y-[1px] transition-all duration-150 ${className}`}
       >
         {inner}
       </Link>
@@ -520,7 +519,7 @@ export function EmptyState({
       className={`rounded-[16px] border border-[var(--mec-line)] bg-[var(--mec-surface)] px-6 py-10 text-center flex flex-col items-center ${className}`}
     >
       {icon && (
-        <div className="w-12 h-12 rounded-[14px] bg-[var(--mec-purple-tint)] text-[#7720E9] flex items-center justify-center mb-3">
+        <div className="w-12 h-12 rounded-[14px] bg-[var(--mec-blue-tint)] text-[#2457C5] flex items-center justify-center mb-3">
           {icon}
         </div>
       )}
@@ -556,7 +555,7 @@ export function DataTableShell({
 export function LoadingSpinner({ label = "Loading..." }: { label?: string }) {
   return (
     <div className="inline-flex items-center gap-2 text-[13px] text-[var(--mec-muted)]" role="status">
-      <Loader2 className="w-4 h-4 animate-spin text-[#7720E9]" aria-hidden="true" />
+      <Loader2 className="w-4 h-4 animate-spin text-[#2457C5]" aria-hidden="true" />
       <span>{label}</span>
     </div>
   );

@@ -97,14 +97,14 @@ export function ChildVisitsAssessmentsSection({
             <button
               type="button"
               onClick={() => onOpenBookVisit(applicationId, childName)}
-              className="text-[12px] font-medium text-[#7720E9] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+              className="text-[12px] font-medium text-[#2457C5] hover:underline bg-transparent border-0 p-0 cursor-pointer"
             >
               + Book visit
             </button>
             <button
               type="button"
               onClick={() => onOpenRecordAssessment(applicationId, childName)}
-              className="text-[12px] font-medium text-[#7720E9] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+              className="text-[12px] font-medium text-[#2457C5] hover:underline bg-transparent border-0 p-0 cursor-pointer"
             >
               + Record assessment
             </button>
@@ -176,7 +176,7 @@ export function ChildVisitsAssessmentsSection({
                       type="button"
                       disabled={busyId === v.id}
                       onClick={() => onOpenRescheduleVisit(v, childName)}
-                      className="text-[12px] font-medium text-[#7720E9] hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                      className="text-[12px] font-medium text-[#2457C5] hover:underline bg-transparent border-0 p-0 cursor-pointer"
                     >
                       Reschedule
                     </button>

@@ -257,7 +257,7 @@ export function SequencesSettingsPanel() {
           <button
             type="button"
             onClick={openNewForm}
-            className="min-h-[40px] rounded-[8px] bg-[#7720E9] px-3.5 text-[13px] font-medium text-white hover:bg-[#4A1296] cursor-pointer shrink-0"
+            className="min-h-[40px] rounded-[8px] bg-[#2457C5] px-3.5 text-[13px] font-medium text-white hover:bg-[#102D6B] cursor-pointer shrink-0"
           >
             New sequence
           </button>
@@ -409,7 +409,7 @@ export function SequencesSettingsPanel() {
                       },
                     ])
                   }
-                  className="min-h-[34px] rounded-[6px] border border-[#D2D2DA] bg-white px-2.5 text-[12px] font-medium text-[#7720E9] cursor-pointer"
+                  className="min-h-[34px] rounded-[6px] border border-[#D2D2DA] bg-white px-2.5 text-[12px] font-medium text-[#2457C5] cursor-pointer"
                 >
                   Add step
                 </button>
@@ -431,7 +431,7 @@ export function SequencesSettingsPanel() {
                   className="rounded-[8px] border border-[#E8E8ED] bg-white p-3 flex flex-col gap-2"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[12px] font-semibold text-[#7720E9]">
+                    <span className="text-[12px] font-semibold text-[#2457C5]">
                       Step {idx + 1}
                     </span>
                     {steps.length > 1 && (
@@ -500,7 +500,7 @@ export function SequencesSettingsPanel() {
             <button
               type="submit"
               disabled={saving || categoryTemplateOptions.length === 0}
-              className="min-h-[44px] rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium text-white disabled:opacity-60 cursor-pointer"
+              className="min-h-[44px] rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium text-white disabled:opacity-60 cursor-pointer"
             >
               {saving ? "Saving..." : editingId ? "Save sequence" : "Create sequence"}
             </button>
@@ -586,7 +586,7 @@ export function SequencesSettingsPanel() {
                     const tplLabel = opt ? formatTemplateOptionLabel(opt) : s.templateSlug;
                     return (
                       <div key={s.stepOrder} className="flex flex-wrap items-center gap-x-2">
-                        <span className="font-medium text-[#7720E9]">Step {s.stepOrder}:</span>
+                        <span className="font-medium text-[#2457C5]">Step {s.stepOrder}:</span>
                         <span>{tplLabel}</span>
                         <span className="text-[#777777]">
                           (day {cumulativeDays} · +{s.delayWorkingDays} working{" "}
@@ -610,7 +610,7 @@ export function SequencesSettingsPanel() {
                     type="button"
                     disabled={busyId === seq.id}
                     onClick={() => openEditForm(seq)}
-                    className="min-h-[38px] rounded-[10px] border border-[#D2D2DA] bg-white px-3 text-[12px] font-medium text-[#7720E9] hover:bg-[#F3ECFD] disabled:opacity-60 cursor-pointer"
+                    className="min-h-[38px] rounded-[10px] border border-[#D2D2DA] bg-white px-3 text-[12px] font-medium text-[#2457C5] hover:bg-[#EDF2FC] disabled:opacity-60 cursor-pointer"
                   >
                     Edit
                   </button>

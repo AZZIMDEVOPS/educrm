@@ -39,7 +39,7 @@ const VIEWS: Array<{ key: CalendarView; label: string }> = [
 ];
 
 const TYPE_ACCENT: Record<string, string> = {
-  tour: "border-l-[#7720E9]",
+  tour: "border-l-[#2457C5]",
   meeting: "border-l-[#2457C5]",
   assessment: "border-l-[#2457C5]",
 };
@@ -299,7 +299,7 @@ export function VisitCalendarClient({
                   setMsg(null);
                   setPanel({ kind: "book", slot });
                 }}
-                className="min-h-[36px] bg-transparent border-0 p-0 text-left text-[13px] font-medium text-[#7720E9] cursor-pointer hover:underline"
+                className="min-h-[36px] bg-transparent border-0 p-0 text-left text-[13px] font-medium text-[#2457C5] cursor-pointer hover:underline"
               >
                 {slot.taken < slot.capacity ? "Book a family" : "Add a brother or sister"}
               </button>
@@ -338,7 +338,7 @@ export function VisitCalendarClient({
               key={day.ymd}
               aria-label={formatYmd(day.ymd, { weekday: "long", day: "numeric", month: "long" })}
               className={`min-w-0 rounded-[12px] border p-3 xl:p-2 ${
-                day.ymd === today ? "border-[#7720E9]" : "border-[#E8E8ED]"
+                day.ymd === today ? "border-[#2457C5]" : "border-[#E8E8ED]"
               } ${day.isClosed ? "bg-[#EFEFF4]" : "bg-white"}`}
             >
               {view === "week" && (
@@ -346,7 +346,7 @@ export function VisitCalendarClient({
                   type="button"
                   onClick={() => openDay(day.ymd)}
                   className={`min-h-[32px] bg-transparent border-0 p-0 text-left text-[14px] font-semibold cursor-pointer hover:underline ${
-                    day.ymd === today ? "text-[#7720E9]" : "text-[#1D1D1F]"
+                    day.ymd === today ? "text-[#2457C5]" : "text-[#1D1D1F]"
                   }`}
                 >
                   {formatYmd(day.ymd, { weekday: "short", day: "numeric", month: "short" })}
@@ -389,14 +389,14 @@ export function VisitCalendarClient({
                 type="button"
                 onClick={() => openDay(day.ymd)}
                 aria-label={`${formatYmd(day.ymd, { weekday: "long", day: "numeric", month: "long" })}, ${entries.length} on the calendar${closed ? `, ${closed}` : ""}`}
-                className={`min-w-0 min-h-[64px] sm:min-h-[112px] p-1.5 sm:p-2 border-0 text-left align-top flex flex-col gap-1 cursor-pointer hover:bg-[#F3ECFD] ${
+                className={`min-w-0 min-h-[64px] sm:min-h-[112px] p-1.5 sm:p-2 border-0 text-left align-top flex flex-col gap-1 cursor-pointer hover:bg-[#EDF2FC] ${
                   day.isClosed ? "bg-[#EFEFF4]" : "bg-white"
                 } ${day.ymd.startsWith(month) ? "text-[#1D1D1F]" : "text-[#777777]"}`}
               >
                 <span
                   className={`text-[13px] font-semibold ${
                     day.ymd === today
-                      ? "inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#7720E9] text-white"
+                      ? "inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#2457C5] text-white"
                       : ""
                   }`}
                 >
@@ -408,7 +408,7 @@ export function VisitCalendarClient({
                   </span>
                 )}
                 {entries.length > 0 && (
-                  <span className="sm:hidden self-start rounded-[6px] bg-[#F3ECFD] px-1.5 text-[12px] font-medium text-[#7720E9]">
+                  <span className="sm:hidden self-start rounded-[6px] bg-[#EDF2FC] px-1.5 text-[12px] font-medium text-[#2457C5]">
                     {entries.length}
                   </span>
                 )}
@@ -550,7 +550,7 @@ export function VisitCalendarClient({
                   setView(v.key);
                 }}
                 className={`min-h-[44px] px-3.5 border-0 text-[14px] font-medium cursor-pointer ${
-                  view === v.key ? "bg-[#7720E9] text-white" : "bg-white text-[#1D1D1F]"
+                  view === v.key ? "bg-[#2457C5] text-white" : "bg-white text-[#1D1D1F]"
                 }`}
               >
                 {v.label}

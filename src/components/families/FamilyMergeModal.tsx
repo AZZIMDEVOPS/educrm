@@ -218,7 +218,7 @@ export function FamilyMergeModal({
   };
 
   return (
-    <Card className="!p-5 md:!p-6 border-[#7720E9]">
+    <Card className="!p-5 md:!p-6 border-[#2457C5]">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <h2 className="text-[17px] leading-[24px] font-semibold text-[#1D1D1F] m-0">
@@ -254,10 +254,10 @@ export function FamilyMergeModal({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
               { role: "Will be merged into the other", fam: preview.source, accent: "border-[#D2D2DA]" },
-              { role: "Surviving family (kept active)", fam: preview.target, accent: "border-[#7720E9] bg-[#F5F5F7]/50" },
+              { role: "Surviving family (kept active)", fam: preview.target, accent: "border-[#2457C5] bg-[#F5F5F7]/50" },
             ].map(({ role, fam, accent }) => (
               <div key={fam.id} className={`rounded-[10px] border p-4 ${accent}`}>
-                <div className="text-[12px] font-semibold uppercase tracking-wide text-[#7720E9]">
+                <div className="text-[12px] font-semibold uppercase tracking-wide text-[#2457C5]">
                   {role}
                 </div>
                 <div className="text-[16px] font-semibold text-[#1D1D1F] mt-1">
@@ -334,7 +334,7 @@ export function FamilyMergeModal({
                     >
                       <input
                         type="checkbox"
-                        className="mt-0.5 w-4 h-4 accent-[#7720E9]"
+                        className="mt-0.5 w-4 h-4 accent-[#2457C5]"
                         checked={Boolean(checkedGuardians[key])}
                         onChange={(e) =>
                           setCheckedGuardians((prev) => ({ ...prev, [key]: e.target.checked }))
@@ -373,7 +373,7 @@ export function FamilyMergeModal({
                       <label className="flex items-start gap-2.5 text-[13px] cursor-pointer">
                         <input
                           type="checkbox"
-                          className="mt-0.5 w-4 h-4 accent-[#7720E9]"
+                          className="mt-0.5 w-4 h-4 accent-[#2457C5]"
                           checked={isChecked}
                           onChange={(e) =>
                             setCheckedChildren((prev) => ({ ...prev, [key]: e.target.checked }))

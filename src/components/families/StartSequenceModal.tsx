@@ -320,7 +320,7 @@ export function StartSequenceModal({
                       className="rounded-[10px] border border-[#E8E8ED] bg-[#FAFAFC] p-3 flex flex-col gap-1.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
-                        <span className="font-semibold text-[#7720E9]">
+                        <span className="font-semibold text-[#2457C5]">
                           Step {step.stepOrder}
                         </span>
                         <span className="text-[#777777]">
@@ -362,7 +362,7 @@ export function StartSequenceModal({
                 type="button"
                 disabled={starting || loadingPreview || !preview?.eligible}
                 onClick={() => void handleStart()}
-                className="min-h-[44px] rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium text-white hover:bg-[#4A1296] disabled:opacity-50 cursor-pointer"
+                className="min-h-[44px] rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium text-white hover:bg-[#102D6B] disabled:opacity-50 cursor-pointer"
               >
                 {starting ? "Starting..." : "Start follow-up sequence"}
               </button>

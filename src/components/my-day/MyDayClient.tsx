@@ -311,7 +311,7 @@ export function MyDayClient({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#7720E9] backdrop-blur-sm">
+              <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#2457C5] backdrop-blur-sm">
                 Term {cbcCurrent.term}, {cbcCurrent.year}
               </span>
               <span className="inline-flex items-center rounded-full border border-[var(--mec-line)] bg-[var(--mec-surface)]/85 backdrop-blur-sm px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5]">
@@ -329,7 +329,7 @@ export function MyDayClient({
               {formatNairobiToday()}.{sectionsText ? ` ${sectionsText}` : ""}
             </p>
             {/* Compact mobile summary (matches my-day-phone.html) */}
-            <p className="m-0 mt-1 text-[13px] text-[#7720E9] font-medium sm:hidden">
+            <p className="m-0 mt-1 text-[13px] text-[#2457C5] font-medium sm:hidden">
               {data.counts.waitingFirstReply} waiting for a reply, {data.counts.overdueFollowUps}{" "}
               overdue
             </p>
@@ -367,7 +367,7 @@ export function MyDayClient({
 
             <Link
               href="/new-enquiry?mode=new"
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-[10px] bg-[#7720E9] px-4 text-[13.5px] font-medium !text-white no-underline hover:bg-[#6315CB] shadow-[0_1px_2px_rgba(119,32,233,0.22)] transition-colors"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-[10px] bg-[#2457C5] px-4 text-[13.5px] font-medium !text-white no-underline hover:bg-[#1B469F] shadow-[0_1px_2px_rgba(36,87,197,0.22)] transition-colors"
             >
               <Plus className="w-[17px] h-[17px]" aria-hidden="true" />
               New enquiry
@@ -424,7 +424,7 @@ export function MyDayClient({
           href="#messages-to-release"
           className="block rounded-[16px] border border-[#E8E8ED] bg-white shadow-[var(--mec-shadow-xs)] px-4 py-3.5 sm:px-5 sm:py-4 no-underline hover:border-[#D2D2DA]"
         >
-          <div className="text-[28px] leading-[36px] font-semibold text-[#7720E9]">
+          <div className="text-[28px] leading-[36px] font-semibold text-[#2457C5]">
             {data.counts.messagesToRelease ?? 0}
           </div>
           <div className="text-[13px] leading-[20px] text-[#777777]">messages to release</div>
@@ -433,7 +433,7 @@ export function MyDayClient({
 
       {/* Feedback banner */}
       {data.canFilterTeam && (data.counts.emailsToSort ?? 0) > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[#DEC8FA] bg-[#F3ECFD] px-4 py-3 text-[13px] text-[#4A1296]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[#C7D7F5] bg-[#EDF2FC] px-4 py-3 text-[13px] text-[#102D6B]">
           <div>
             <strong>Emails to sort ({data.counts.emailsToSort})</strong>:{" "}
             {data.counts.emailsNeedsMatching ?? 0} needing matching
@@ -444,7 +444,7 @@ export function MyDayClient({
           </div>
           <Link
             href="/emails-to-sort"
-            className="inline-flex min-h-[36px] items-center rounded-[8px] bg-[#7720E9] px-3.5 text-[13px] font-medium !text-white no-underline hover:bg-[#4A1296]"
+            className="inline-flex min-h-[36px] items-center rounded-[8px] bg-[#2457C5] px-3.5 text-[13px] font-medium !text-white no-underline hover:bg-[#102D6B]"
           >
             Open Emails to sort
           </Link>
@@ -501,7 +501,7 @@ export function MyDayClient({
                   <div className="min-w-0">
                     <Link
                       href={`/families/${hit.familyId}`}
-                      className="text-[14px] font-semibold text-[#7720E9] hover:underline"
+                      className="text-[14px] font-semibold text-[#2457C5] hover:underline"
                     >
                       {hit.guardianName}
                     </Link>
@@ -698,7 +698,7 @@ export function MyDayClient({
                                   ? `/families/${item.familyId}?replyTo=${item.inboundEmailId}`
                                   : `/families/${item.familyId}?compose=1`
                               }
-                              className="inline-flex items-center justify-center gap-1.5 shrink-0 min-h-[44px] rounded-[8px] bg-[#7720E9] px-3.5 text-[14px] font-medium !text-white no-underline hover:bg-[#4A1296]"
+                              className="inline-flex items-center justify-center gap-1.5 shrink-0 min-h-[44px] rounded-[8px] bg-[#2457C5] px-3.5 text-[14px] font-medium !text-white no-underline hover:bg-[#102D6B]"
                             >
                               Reply
                             </Link>
@@ -708,7 +708,7 @@ export function MyDayClient({
                           !item.guardianEmail && (
                             <Link
                               href={`/families/${item.familyId}`}
-                              className="inline-flex items-center justify-center gap-1.5 shrink-0 min-h-[44px] rounded-[8px] bg-[#7720E9] px-3.5 text-[14px] font-medium !text-white no-underline hover:bg-[#4A1296]"
+                              className="inline-flex items-center justify-center gap-1.5 shrink-0 min-h-[44px] rounded-[8px] bg-[#2457C5] px-3.5 text-[14px] font-medium !text-white no-underline hover:bg-[#102D6B]"
                             >
                               Open to reply
                             </Link>
@@ -726,7 +726,7 @@ export function MyDayClient({
                                 childName: item.childName,
                               })
                             }
-                            className="inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer w-12 h-12 rounded-full bg-[#F3ECFD] text-[#7720E9] border-0 sm:w-auto sm:min-h-[44px] sm:rounded-[8px] sm:border sm:border-[#D2D2DA] sm:bg-white sm:px-4 sm:text-[14px] sm:font-medium sm:text-[#1D1D1F] sm:hover:bg-[#F5F5F7]"
+                            className="inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer w-12 h-12 rounded-full bg-[#EDF2FC] text-[#2457C5] border-0 sm:w-auto sm:min-h-[44px] sm:rounded-[8px] sm:border sm:border-[#D2D2DA] sm:bg-white sm:px-4 sm:text-[14px] sm:font-medium sm:text-[#1D1D1F] sm:hover:bg-[#F5F5F7]"
                           >
                             <Phone className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
                             <span className="hidden sm:inline">Call</span>
@@ -835,14 +835,14 @@ export function MyDayClient({
                         {!item.emailStopped && !item.emailBlockedReason && item.inboundReply ? (
                           <Link
                             href={`/families/${item.familyId}?replyTo=${item.inboundReply.inboundEmailId}`}
-                            className="inline-flex items-center justify-center min-h-[40px] rounded-[8px] bg-[#7720E9] px-3.5 text-[13px] font-medium !text-white no-underline hover:bg-[#4A1296]"
+                            className="inline-flex items-center justify-center min-h-[40px] rounded-[8px] bg-[#2457C5] px-3.5 text-[13px] font-medium !text-white no-underline hover:bg-[#102D6B]"
                           >
                             Reply
                           </Link>
                         ) : !item.emailStopped && !item.emailBlockedReason && !item.guardianPhone ? (
                           <Link
                             href={`/families/${item.familyId}?compose=1`}
-                            className="inline-flex items-center justify-center min-h-[40px] rounded-[8px] bg-[#7720E9] px-3.5 text-[13px] font-medium !text-white no-underline hover:bg-[#4A1296]"
+                            className="inline-flex items-center justify-center min-h-[40px] rounded-[8px] bg-[#2457C5] px-3.5 text-[13px] font-medium !text-white no-underline hover:bg-[#102D6B]"
                           >
                             Reply
                           </Link>
@@ -860,7 +860,7 @@ export function MyDayClient({
                                 childName: item.childName,
                               })
                             }
-                            className="inline-flex items-center justify-center gap-1.5 cursor-pointer w-11 h-11 rounded-full bg-[#F3ECFD] text-[#7720E9] border-0 sm:w-auto sm:min-h-[40px] sm:rounded-[8px] sm:border sm:border-[#D2D2DA] sm:bg-white sm:px-3 sm:text-[13px] sm:font-medium sm:text-[#1D1D1F]"
+                            className="inline-flex items-center justify-center gap-1.5 cursor-pointer w-11 h-11 rounded-full bg-[#EDF2FC] text-[#2457C5] border-0 sm:w-auto sm:min-h-[40px] sm:rounded-[8px] sm:border sm:border-[#D2D2DA] sm:bg-white sm:px-3 sm:text-[13px] sm:font-medium sm:text-[#1D1D1F]"
                           >
                             <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                             <span className="hidden sm:inline">Call</span>
@@ -876,7 +876,7 @@ export function MyDayClient({
                             setNextType("call");
                             setNextDue(defaultTomorrowDatetimeLocal());
                           }}
-                          className="min-h-[40px] rounded-[8px] bg-[#7720E9] px-3.5 text-[13px] font-medium text-white hover:bg-[#6315CB] cursor-pointer"
+                          className="min-h-[40px] rounded-[8px] bg-[#2457C5] px-3.5 text-[13px] font-medium text-white hover:bg-[#1B469F] cursor-pointer"
                         >
                           {item.isStalled ? "Set next step" : "Done"}
                         </button>
@@ -1129,7 +1129,7 @@ export function MyDayClient({
                 <button
                   type="submit"
                   disabled={callSaving}
-                  className="min-h-[44px] rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium text-white disabled:opacity-60"
+                  className="min-h-[44px] rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium text-white disabled:opacity-60"
                 >
                   {callSaving ? "Saving..." : "Save call log"}
                 </button>
@@ -1251,7 +1251,7 @@ export function MyDayClient({
                 <button
                   type="submit"
                   disabled={finishSaving}
-                  className="min-h-[44px] rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium text-white disabled:opacity-60"
+                  className="min-h-[44px] rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium text-white disabled:opacity-60"
                 >
                   {finishSaving ? "Saving..." : "Save next step"}
                 </button>

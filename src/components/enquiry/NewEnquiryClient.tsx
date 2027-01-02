@@ -588,7 +588,7 @@ export function NewEnquiryClient({
                 href="/reception"
                 className="inline-flex items-center gap-2 min-h-[44px] px-3.5 rounded-[8px] border border-[#E8E8ED] bg-white text-[13px] font-medium text-[#1D1D1F] no-underline hover:bg-[#F5F5F7]"
               >
-                <Tablet className="w-4 h-4 text-[#7720E9]" aria-hidden="true" />
+                <Tablet className="w-4 h-4 text-[#2457C5]" aria-hidden="true" />
                 Reception tablet
               </Link>
             )}
@@ -694,8 +694,8 @@ export function NewEnquiryClient({
                         aria-pressed={active}
                         className={`min-h-[48px] px-4 rounded-[8px] text-[14px] font-medium border cursor-pointer transition-colors ${
                           active
-                            ? "bg-[#7720E9] text-white border-[#7720E9]"
-                            : "bg-white text-[#1D1D1F] border-[#D2D2DA] hover:bg-[#F3ECFD]"
+                            ? "bg-[#2457C5] text-white border-[#2457C5]"
+                            : "bg-white text-[#1D1D1F] border-[#D2D2DA] hover:bg-[#EDF2FC]"
                         }`}
                       >
                         {ch.label}
@@ -1055,7 +1055,7 @@ export function NewEnquiryClient({
                       type="checkbox"
                       checked={admissionsConsent}
                       onChange={(e) => setAdmissionsConsent(e.target.checked)}
-                      className="w-[22px] h-[22px] accent-[#7720E9] shrink-0"
+                      className="w-[22px] h-[22px] accent-[#2457C5] shrink-0"
                     />
                     <span>They agreed to be contacted about this enquiry</span>
                   </label>
@@ -1065,7 +1065,7 @@ export function NewEnquiryClient({
                       type="checkbox"
                       checked={marketingConsent}
                       onChange={(e) => setMarketingConsent(e.target.checked)}
-                      className="w-[22px] h-[22px] accent-[#7720E9] shrink-0"
+                      className="w-[22px] h-[22px] accent-[#2457C5] shrink-0"
                     />
                     <span>They also want school news and event invitations</span>
                   </label>

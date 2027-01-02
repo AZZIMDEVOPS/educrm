@@ -25,7 +25,7 @@ export default async function ReceptionTabletPage() {
         </div>
         <Link
           href={getDefaultLandingPath(user.role)}
-          className="inline-flex items-center min-h-[36px] px-3.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#7720E9] hover:text-[#7720E9] no-underline whitespace-nowrap shrink-0 transition-colors"
+          className="inline-flex items-center min-h-[36px] px-3.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#2457C5] hover:text-[#2457C5] no-underline whitespace-nowrap shrink-0 transition-colors"
         >
           Exit tablet mode
         </Link>

@@ -21,7 +21,7 @@ export function CopyLinkButton({ link, label }: { link: string; label: string })
       type="button"
       onClick={copy}
       aria-label={label}
-      className="inline-flex items-center gap-1.5 min-h-[32px] text-[13px] font-medium text-[#7720E9] hover:text-[#2457C5] bg-transparent border-0 p-0 cursor-pointer"
+      className="inline-flex items-center gap-1.5 min-h-[32px] text-[13px] font-medium text-[#2457C5] hover:text-[#2457C5] bg-transparent border-0 p-0 cursor-pointer"
     >
       <Copy className="w-3.5 h-3.5" aria-hidden="true" />
       <span role="status">

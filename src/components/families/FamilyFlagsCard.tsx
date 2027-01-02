@@ -25,7 +25,7 @@ const pillClass =
 
 export function FlagPills({ labels }: { labels: string[] }) {
   return labels.map((label) => (
-    <span key={label} className={`${pillClass} bg-[#F3ECFD] text-[#7720E9]`}>
+    <span key={label} className={`${pillClass} bg-[#EDF2FC] text-[#2457C5]`}>
       {label}
     </span>
   ));
@@ -110,7 +110,7 @@ export function FamilyFlagsCard({
             type="button"
             onClick={startEditing}
             aria-label="Edit flags and tags"
-            className="inline-flex items-center gap-1 min-h-[36px] bg-transparent border-0 p-0 text-[13px] font-medium text-[#7720E9] cursor-pointer"
+            className="inline-flex items-center gap-1 min-h-[36px] bg-transparent border-0 p-0 text-[13px] font-medium text-[#2457C5] cursor-pointer"
           >
             <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
             Edit
@@ -135,7 +135,7 @@ export function FamilyFlagsCard({
                     type="checkbox"
                     checked={Boolean(flags[f.key])}
                     onChange={(e) => setFlags({ ...flags, [f.key]: e.target.checked })}
-                    className="w-[18px] h-[18px] mt-0.5 shrink-0 accent-[#7720E9]"
+                    className="w-[18px] h-[18px] mt-0.5 shrink-0 accent-[#2457C5]"
                   />
                   <span>
                     <span className="block text-[14px] font-medium">{f.label}</span>

@@ -365,8 +365,8 @@ export function ChannelLeadsClient({
               href={`/leads/${slug}`}
               className={`inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-[10px] text-[12.5px] font-medium no-underline transition-all ${
                 active
-                  ? "bg-[#7720E9] text-white hover:text-white shadow-[0_2px_8px_rgba(119,32,233,0.25)]"
-                  : "text-[var(--mec-muted)] hover:bg-[var(--mec-purple-tint)] hover:text-[#7720E9]"
+                  ? "bg-[#2457C5] text-white hover:text-white shadow-[0_2px_8px_rgba(36,87,197,0.25)]"
+                  : "text-[var(--mec-muted)] hover:bg-[var(--mec-purple-tint)] hover:text-[#2457C5]"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -544,7 +544,7 @@ export function ChannelLeadsClient({
                 id="cl-datetime"
                 className="min-h-[42px] flex items-center gap-2 rounded-[10px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] px-3 text-[12.5px] text-[var(--mec-muted)]"
               >
-                <CalendarClock className="w-4 h-4 text-[#7720E9] shrink-0" aria-hidden="true" />
+                <CalendarClock className="w-4 h-4 text-[#2457C5] shrink-0" aria-hidden="true" />
                 <span>{formatAutoTimestampHint()}</span>
               </div>
             </div>
@@ -579,8 +579,8 @@ export function ChannelLeadsClient({
                       onClick={() => setSourceDetail(sug)}
                       className={`px-2.5 py-1 rounded-full text-[11.5px] font-medium border cursor-pointer transition-colors ${
                         sourceDetail === sug
-                          ? "bg-[#7720E9] text-white border-[#7720E9]"
-                          : "bg-[var(--mec-surface-subtle)] text-[var(--mec-muted)] border-[var(--mec-line)] hover:border-[#7720E9] hover:text-[#7720E9]"
+                          ? "bg-[#2457C5] text-white border-[#2457C5]"
+                          : "bg-[var(--mec-surface-subtle)] text-[var(--mec-muted)] border-[var(--mec-line)] hover:border-[#2457C5] hover:text-[#2457C5]"
                       }`}
                     >
                       {sug}
@@ -693,7 +693,7 @@ export function ChannelLeadsClient({
                     className="hover:bg-[var(--mec-surface-subtle)] transition-colors"
                   >
                     <td className="py-3 pr-3 whitespace-nowrap">
-                      <div className="font-semibold text-[#7720E9]">{lead.leadCode}</div>
+                      <div className="font-semibold text-[#2457C5]">{lead.leadCode}</div>
                       <div className="text-[11px] text-[var(--mec-muted)]">
                         {formatDateTimeNairobi(lead.capturedAt)}
                       </div>
@@ -805,7 +805,7 @@ export function ChannelLeadsClient({
           <div className="w-full max-w-[600px] rounded-[20px] border border-[var(--mec-line)] bg-[var(--mec-surface)] p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <div className="text-[12px] font-semibold text-[#7720E9]">
+                <div className="text-[12px] font-semibold text-[#2457C5]">
                   {editingLead.leadCode}
                 </div>
                 <h2 className="m-0 text-[18px] font-semibold text-[var(--mec-ink)]">
@@ -866,7 +866,7 @@ export function ChannelLeadsClient({
                   id="ed-dt"
                   className="min-h-[42px] flex items-center gap-2 rounded-[10px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] px-3 text-[12.5px] text-[var(--mec-muted)]"
                 >
-                  <CalendarClock className="w-4 h-4 text-[#7720E9] shrink-0" aria-hidden="true" />
+                  <CalendarClock className="w-4 h-4 text-[#2457C5] shrink-0" aria-hidden="true" />
                   <span>{formatDateTimeNairobi(editingLead.capturedAt)}</span>
                 </div>
               </div>

@@ -172,7 +172,7 @@ export function InquiriesWorkspaceClient({
       value: data.counts.daily,
       caption: `Today · ${data.contextLabels.todayLabel}`,
       icon: <Clock className="w-4 h-4" aria-hidden="true" />,
-      accentClass: "bg-[var(--mec-purple-tint)] text-[#7720E9]",
+      accentClass: "bg-[var(--mec-purple-tint)] text-[#2457C5]",
     },
     {
       key: "weekly",
@@ -230,9 +230,9 @@ export function InquiriesWorkspaceClient({
               <>
                 <Link
                   href="/reception"
-                  className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[13px] font-medium text-[var(--mec-ink)] no-underline hover:border-[#7720E9]/50 transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[13px] font-medium text-[var(--mec-ink)] no-underline hover:border-[#2457C5]/50 transition-colors"
                 >
-                  <Tablet className="w-3.5 h-3.5 text-[#7720E9]" aria-hidden="true" />
+                  <Tablet className="w-3.5 h-3.5 text-[#2457C5]" aria-hidden="true" />
                   Reception tablet
                 </Link>
                 <Button
@@ -270,8 +270,8 @@ export function InquiriesWorkspaceClient({
               onClick={() => selectPeriod(card.key, true)}
               className={`text-left rounded-[16px] border p-5 transition-all cursor-pointer shadow-[var(--mec-shadow-xs)] ${
                 isSelected
-                  ? "border-[#7720E9] bg-[var(--mec-surface)] ring-1 ring-[#7720E9]"
-                  : "border-[var(--mec-line)] bg-[var(--mec-surface)] hover:border-[#7720E9]/45"
+                  ? "border-[#2457C5] bg-[var(--mec-surface)] ring-1 ring-[#2457C5]"
+                  : "border-[var(--mec-line)] bg-[var(--mec-surface)] hover:border-[#2457C5]/45"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -288,7 +288,7 @@ export function InquiriesWorkspaceClient({
                 <span className="text-[30px] leading-[36px] font-semibold tracking-[-0.02em] text-[var(--mec-ink)]">
                   {card.value}
                 </span>
-                <span className="text-[11px] font-semibold text-[#7720E9]">
+                <span className="text-[11px] font-semibold text-[#2457C5]">
                   {isSelected ? "Viewing" : "View →"}
                 </span>
               </div>
@@ -314,7 +314,7 @@ export function InquiriesWorkspaceClient({
             onClick={() => setMode("data")}
             className={`inline-flex items-center gap-1.5 min-h-[36px] rounded-[10px] px-4 text-[13px] font-medium border-0 cursor-pointer transition-all ${
               mode === "data"
-                ? "bg-[#7720E9] text-white shadow-[0_2px_8px_rgba(119,32,233,0.24)]"
+                ? "bg-[#2457C5] text-white shadow-[0_2px_8px_rgba(36,87,197,0.24)]"
                 : "bg-transparent text-[var(--mec-muted)] hover:bg-[var(--mec-page)] hover:text-[var(--mec-ink)]"
             }`}
           >
@@ -328,7 +328,7 @@ export function InquiriesWorkspaceClient({
             onClick={() => setMode("new")}
             className={`inline-flex items-center gap-1.5 min-h-[36px] rounded-[10px] px-4 text-[13px] font-medium border-0 cursor-pointer transition-all ${
               mode === "new"
-                ? "bg-[#7720E9] text-white shadow-[0_2px_8px_rgba(119,32,233,0.24)]"
+                ? "bg-[#2457C5] text-white shadow-[0_2px_8px_rgba(36,87,197,0.24)]"
                 : "bg-transparent text-[var(--mec-muted)] hover:bg-[var(--mec-page)] hover:text-[var(--mec-ink)]"
             }`}
           >
@@ -372,7 +372,7 @@ export function InquiriesWorkspaceClient({
                       onClick={() => selectPeriod(opt.key)}
                       className={`inline-flex items-center gap-1.5 min-h-[36px] rounded-full px-3.5 text-[12.5px] font-medium border-0 cursor-pointer transition-colors ${
                         active
-                          ? "bg-[#7720E9] text-white"
+                          ? "bg-[#2457C5] text-white"
                           : "bg-[var(--mec-page)] text-[var(--mec-muted)] hover:text-[var(--mec-ink)]"
                       }`}
                     >
@@ -451,7 +451,7 @@ export function InquiriesWorkspaceClient({
                         <div
                           className={`text-[12.5px] truncate ${
                             bucket.isCurrent
-                              ? "font-semibold text-[#7720E9]"
+                              ? "font-semibold text-[#2457C5]"
                               : "font-medium text-[var(--mec-ink)]"
                           }`}
                         >
@@ -467,7 +467,7 @@ export function InquiriesWorkspaceClient({
                         <div className="h-2.5 w-full rounded-full bg-[var(--mec-page)] overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all duration-300 ${
-                              bucket.isCurrent ? "bg-[#7720E9]" : "bg-[#2457C5]"
+                              bucket.isCurrent ? "bg-[#2457C5]" : "bg-[#2457C5]"
                             }`}
                             style={{ width: `${bucket.count > 0 ? Math.max(6, pct) : 0}%` }}
                           />
@@ -500,17 +500,17 @@ export function InquiriesWorkspaceClient({
                         onClick={() => selectSection(isSelected ? "all" : sec.key)}
                         className={`w-full text-left rounded-[10px] border px-3 py-2 transition-colors cursor-pointer ${
                           isSelected
-                            ? "border-[#7720E9] bg-[var(--mec-purple-tint)]"
-                            : "border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] hover:border-[#7720E9]/45"
+                            ? "border-[#2457C5] bg-[var(--mec-purple-tint)]"
+                            : "border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] hover:border-[#2457C5]/45"
                         }`}
                       >
                         <div className="flex items-center justify-between text-[12.5px] mb-1">
                           <span className="font-medium text-[var(--mec-ink)]">{sec.label}</span>
-                          <span className="font-semibold text-[#7720E9]">{sec.count}</span>
+                          <span className="font-semibold text-[#2457C5]">{sec.count}</span>
                         </div>
                         <div className="h-1.5 w-full rounded-full bg-[var(--mec-page)] overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-[#7720E9]"
+                            className="h-full rounded-full bg-[#2457C5]"
                             style={{ width: `${sec.count > 0 ? Math.max(6, pct) : 0}%` }}
                           />
                         </div>
@@ -696,7 +696,7 @@ export function InquiriesWorkspaceClient({
                               {data.canOpenFamily && (
                                 <Link
                                   href={`/families/${row.familyId}`}
-                                  className="inline-flex items-center gap-1 rounded-[8px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--mec-ink)] no-underline hover:border-[#7720E9] hover:text-[#7720E9]"
+                                  className="inline-flex items-center gap-1 rounded-[8px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--mec-ink)] no-underline hover:border-[#2457C5] hover:text-[#2457C5]"
                                 >
                                   Open
                                   <ExternalLink className="w-3 h-3" aria-hidden="true" />

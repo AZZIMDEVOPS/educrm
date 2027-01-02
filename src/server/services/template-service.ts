@@ -289,7 +289,7 @@ export function buildSafeEmailHtml(params: {
   const textWithFooter = `${bodyText.trim()}\n\n${textFooterLines.join("\n")}`;
 
   const linkHtml = params.applicationUrl
-    ? `<a href="${escapeHtml(params.applicationUrl)}" style="color:#7720E9;font-weight:600;text-decoration:underline;">${isSw ? "Fungua fomu ya maombi" : "Open the application form"}</a>`
+    ? `<a href="${escapeHtml(params.applicationUrl)}" style="color:#2457C5;font-weight:600;text-decoration:underline;">${isSw ? "Fungua fomu ya maombi" : "Open the application form"}</a>`
     : null;
   const withLink = (html: string) =>
     linkHtml ? html.replaceAll(escapeHtml(APPLICATION_LINK_MARKER), linkHtml) : html;
@@ -307,7 +307,7 @@ export function buildSafeEmailHtml(params: {
 <html lang="${params.language}">
 <body style="margin:0;padding:24px;background:#F5F5F7;font-family:Poppins,Arial,sans-serif;">
   <div style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E8E8ED;border-radius:12px;overflow:hidden;">
-    <div style="background:#7720E9;padding:16px 24px;color:#FFFFFF;font-size:16px;font-weight:600;">
+    <div style="background:#2457C5;padding:16px 24px;color:#FFFFFF;font-size:16px;font-weight:600;">
       ${escapeHtml(headerLabel)}
     </div>
     <div style="padding:24px;">
@@ -316,8 +316,8 @@ export function buildSafeEmailHtml(params: {
     <div style="padding:16px 24px;background:#FAFAFC;border-top:1px solid #E8E8ED;font-size:12px;line-height:18px;color:#777777;">
       <div>${escapeHtml(officeLabel)}</div>
       <div style="margin-top:6px;">
-        ${params.privacyUrl ? `<a href="${escapeHtml(params.privacyUrl)}" style="color:#7720E9;text-decoration:underline;margin-right:16px;">${escapeHtml(privacyLabel)}</a>` : ""}
-        <a href="${escapeHtml(params.stopUrl)}" style="color:#7720E9;text-decoration:underline;">${escapeHtml(stopLabel)}</a>
+        ${params.privacyUrl ? `<a href="${escapeHtml(params.privacyUrl)}" style="color:#2457C5;text-decoration:underline;margin-right:16px;">${escapeHtml(privacyLabel)}</a>` : ""}
+        <a href="${escapeHtml(params.stopUrl)}" style="color:#2457C5;text-decoration:underline;">${escapeHtml(stopLabel)}</a>
       </div>
     </div>
   </div>

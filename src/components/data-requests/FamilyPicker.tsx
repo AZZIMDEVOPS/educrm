@@ -67,7 +67,7 @@ export function FamilyPicker({
               <button
                 type="button"
                 onClick={() => onPick(f)}
-                className="w-full min-h-[48px] px-3.5 py-2 text-left bg-white hover:bg-[#F3ECFD] border-0 cursor-pointer"
+                className="w-full min-h-[48px] px-3.5 py-2 text-left bg-white hover:bg-[#EDF2FC] border-0 cursor-pointer"
               >
                 <span className="block text-[14px] font-semibold text-[#1D1D1F]">
                   {f.displayName}

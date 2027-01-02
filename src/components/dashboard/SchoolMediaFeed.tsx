@@ -79,7 +79,7 @@ export function SchoolMediaFeed({
       <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[var(--mec-line)]">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#7720E9]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#2457C5]">
               <Globe className="w-3.5 h-3.5" aria-hidden="true" />
               Official Brand Channels
             </span>
@@ -130,7 +130,7 @@ export function SchoolMediaFeed({
             href={feed.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[10px] bg-[#7720E9] px-3.5 text-[13px] font-medium text-white no-underline hover:bg-[#6315CB] hover:text-white transition-colors"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[10px] bg-[#2457C5] px-3.5 text-[13px] font-medium text-white no-underline hover:bg-[#1B469F] hover:text-white transition-colors"
           >
             Visit website
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -146,7 +146,7 @@ export function SchoolMediaFeed({
             href={ch.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col justify-between rounded-[12px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] p-3.5 no-underline hover:border-[#7720E9]/45 hover:bg-[var(--mec-surface)] hover:shadow-[var(--mec-shadow-sm)] transition-all"
+            className="group flex flex-col justify-between rounded-[12px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] p-3.5 no-underline hover:border-[#2457C5]/45 hover:bg-[var(--mec-surface)] hover:shadow-[var(--mec-shadow-sm)] transition-all"
           >
             <div className="flex items-center justify-between gap-2">
               <span
@@ -155,13 +155,13 @@ export function SchoolMediaFeed({
                     ? "bg-[var(--mec-blue-tint)] text-[#2457C5]"
                     : ch.id === "tiktok"
                       ? "bg-[var(--mec-on-track-bg)] text-[var(--mec-ink)]"
-                      : "bg-[var(--mec-purple-tint)] text-[#7720E9]"
+                      : "bg-[var(--mec-purple-tint)] text-[#2457C5]"
                 }`}
               >
                 <ChannelIcon channel={ch.id} className="w-4 h-4" />
               </span>
               <ArrowUpRight
-                className="w-3.5 h-3.5 text-[var(--mec-muted)] group-hover:text-[#7720E9] transition-colors"
+                className="w-3.5 h-3.5 text-[var(--mec-muted)] group-hover:text-[#2457C5] transition-colors"
                 aria-hidden="true"
               />
             </div>
@@ -188,7 +188,7 @@ export function SchoolMediaFeed({
           onClick={() => setSelectedChannel("all")}
           className={`min-h-[34px] rounded-full px-3.5 text-[12px] font-medium border-0 cursor-pointer transition-colors ${
             selectedChannel === "all"
-              ? "bg-[#7720E9] text-white"
+              ? "bg-[#2457C5] text-white"
               : "bg-[var(--mec-page)] text-[var(--mec-muted)] hover:text-[var(--mec-ink)]"
           }`}
         >
@@ -206,7 +206,7 @@ export function SchoolMediaFeed({
               onClick={() => setSelectedChannel(ch.id)}
               className={`inline-flex items-center gap-1.5 min-h-[34px] rounded-full px-3.5 text-[12px] font-medium border-0 cursor-pointer transition-colors ${
                 active
-                  ? "bg-[#7720E9] text-white"
+                  ? "bg-[#2457C5] text-white"
                   : "bg-[var(--mec-page)] text-[var(--mec-muted)] hover:text-[var(--mec-ink)]"
               }`}
             >
@@ -227,7 +227,7 @@ export function SchoolMediaFeed({
           return (
             <article
               key={item.id}
-              className="flex flex-col justify-between rounded-[14px] border border-[var(--mec-line)] bg-[var(--mec-surface)] overflow-hidden hover:border-[#7720E9]/40 hover:shadow-[var(--mec-shadow-sm)] transition-all"
+              className="flex flex-col justify-between rounded-[14px] border border-[var(--mec-line)] bg-[var(--mec-surface)] overflow-hidden hover:border-[#2457C5]/40 hover:shadow-[var(--mec-shadow-sm)] transition-all"
             >
               <div className="p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-2">
@@ -237,7 +237,7 @@ export function SchoolMediaFeed({
                         ? "bg-[var(--mec-blue-tint)] text-[#2457C5]"
                         : item.channel === "tiktok"
                           ? "bg-[var(--mec-on-track-bg)] text-[var(--mec-ink)]"
-                          : "bg-[var(--mec-purple-tint)] text-[#7720E9]"
+                          : "bg-[var(--mec-purple-tint)] text-[#2457C5]"
                     }`}
                   >
                     <ChannelIcon channel={item.channel} className="w-3 h-3" />
@@ -264,7 +264,7 @@ export function SchoolMediaFeed({
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#7720E9] no-underline hover:text-[#2457C5] hover:underline shrink-0"
+                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#2457C5] no-underline hover:text-[#2457C5] hover:underline shrink-0"
                 >
                   Open
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

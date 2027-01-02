@@ -1,10 +1,10 @@
 /* Scoped styles for public /enquire page — faithful to enquire-page/index.html */
 .enq-page {
-  --purple: #7720e9;
-  --deep: #4a1296;
-  --blue: #2457c5;
-  --tint: #f3ecfd;
-  --sky: #edf2fc;
+  --purple: #2457c5;
+  --deep: #102d6b;
+  --blue: #1b469f;
+  --tint: #edf2fc;
+  --sky: #e4ecfb;
   --ink: #1d1d1f;
   --muted: #777777;
   --line: #e8e8ed;
@@ -131,7 +131,7 @@
 .enq-page a.btn.line {
   background: transparent;
   color: #fff;
-  border-color: #DEC8FA;
+  border-color: #C7D7F5;
 }
 
 .enq-page .btn.line:hover,
@@ -407,7 +407,7 @@
 .enq-page .f > select {
   appearance: none;
   padding-right: 40px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235422a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23163a85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
 }
@@ -620,7 +620,7 @@
 }
 
 .enq-page .contact dt {
-  color: #DEC8FA;
+  color: #C7D7F5;
   font-size: 15px;
 }
 

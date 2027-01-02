@@ -92,7 +92,7 @@ export function AccountClient({
 
       <Card>
         <div className="flex items-center gap-2 mb-1">
-          <KeyRound className="w-4 h-4 text-[#7720E9]" aria-hidden="true" />
+          <KeyRound className="w-4 h-4 text-[#2457C5]" aria-hidden="true" />
           <h2 className="text-[17px] leading-[24px] font-semibold m-0">
             Change password
           </h2>
@@ -180,7 +180,7 @@ export function AccountClient({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#7720E9]" aria-hidden="true" />
+              <ShieldCheck className="w-4 h-4 text-[#2457C5]" aria-hidden="true" />
               <h2 className="text-[17px] leading-[24px] font-semibold m-0">
                 Two-factor sign-in
               </h2>

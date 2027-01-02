@@ -378,7 +378,7 @@ export function FamiliesListClient({
           {canCreateEnquiry && (
             <Link
               href="/new-enquiry"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-[8px] bg-[#7720E9] text-white hover:text-white hover:bg-[#6315CB] text-[14px] font-medium no-underline whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-[8px] bg-[#2457C5] text-white hover:text-white hover:bg-[#1B469F] text-[14px] font-medium no-underline whitespace-nowrap"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
               New enquiry
@@ -397,9 +397,9 @@ export function FamiliesListClient({
             <button
               type="button"
               onClick={() => applySavedView(v)}
-              className="min-h-[40px] px-3 text-[13px] font-medium text-[#1D1D1F] hover:bg-[#F3ECFD] cursor-pointer flex items-center gap-1.5"
+              className="min-h-[40px] px-3 text-[13px] font-medium text-[#1D1D1F] hover:bg-[#EDF2FC] cursor-pointer flex items-center gap-1.5"
             >
-              <Bookmark className="w-3.5 h-3.5 text-[#7720E9]" aria-hidden="true" />
+              <Bookmark className="w-3.5 h-3.5 text-[#2457C5]" aria-hidden="true" />
               {v.name}
             </button>
             <button
@@ -482,7 +482,7 @@ export function FamiliesListClient({
         stage === "taken" ||
         intakeId === "not_chosen" ||
         channel === "walk_in_or_open_day") && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[#DEC8FA] bg-[#F3ECFD] px-4 py-2.5 text-[13px] text-[#4A1296]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[#C7D7F5] bg-[#EDF2FC] px-4 py-2.5 text-[13px] text-[#102D6B]">
           <span>
             Showing report drill-down:{" "}
             <strong>
@@ -549,7 +549,7 @@ export function FamiliesListClient({
                   type="checkbox"
                   checked={columns.includes(col.key)}
                   onChange={() => toggleColumn(col.key)}
-                  className="w-[18px] h-[18px] accent-[#7720E9]"
+                  className="w-[18px] h-[18px] accent-[#2457C5]"
                 />
                 <span>{col.label}</span>
               </label>
@@ -831,7 +831,7 @@ export function FamiliesListClient({
                   <div className="min-w-0">
                     <Link
                       href={`/families/${t.familyId}`}
-                      className="font-semibold text-[#7720E9] hover:underline"
+                      className="font-semibold text-[#2457C5] hover:underline"
                     >
                       {t.guardianName}
                     </Link>{" "}
@@ -885,7 +885,7 @@ export function FamiliesListClient({
                 <Link
                   key={fam.id}
                   href={`/families/${fam.id}`}
-                  className="block p-4 rounded-[10px] border border-[#E8E8ED] bg-white no-underline hover:border-[#7720E9]"
+                  className="block p-4 rounded-[10px] border border-[#E8E8ED] bg-white no-underline hover:border-[#2457C5]"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="text-[15px] font-semibold text-[#1D1D1F]">
@@ -959,7 +959,7 @@ export function FamiliesListClient({
                                 <div className="flex flex-wrap items-center gap-1.5">
                                   <Link
                                     href={`/families/${fam.id}`}
-                                    className="text-[14px] font-semibold text-[#7720E9] hover:text-[#2457C5] no-underline"
+                                    className="text-[14px] font-semibold text-[#2457C5] hover:text-[#2457C5] no-underline"
                                   >
                                     {fam.displayName}
                                   </Link>

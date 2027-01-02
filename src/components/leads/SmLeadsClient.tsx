@@ -794,7 +794,7 @@ export function SmLeadsClient({
                 href={acc.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-[12px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] p-3.5 no-underline hover:border-[#7720E9]/40 transition-colors"
+                className="rounded-[12px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] p-3.5 no-underline hover:border-[#2457C5]/40 transition-colors"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[13px] font-semibold text-[var(--mec-ink)]">
@@ -802,7 +802,7 @@ export function SmLeadsClient({
                   </span>
                   <ExternalLink className="w-3.5 h-3.5 text-[var(--mec-muted)]" aria-hidden="true" />
                 </div>
-                <div className="text-[12px] text-[#7720E9] font-medium truncate mt-0.5">
+                <div className="text-[12px] text-[#2457C5] font-medium truncate mt-0.5">
                   {acc.handle}
                 </div>
                 <div className="mt-2">
@@ -828,7 +828,7 @@ export function SmLeadsClient({
                   Add this link to <strong>instagram.com/moieducentre</strong> Bio or Story Link Stickers. Every submission lands directly in SM Leads below.
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
-                  <code className="flex-1 min-w-[200px] rounded-[8px] bg-[var(--mec-surface)] border border-[var(--mec-line)] px-3 py-2 text-[12px] text-[#7720E9] break-all">
+                  <code className="flex-1 min-w-[200px] rounded-[8px] bg-[var(--mec-surface)] border border-[var(--mec-line)] px-3 py-2 text-[12px] text-[#2457C5] break-all">
                     {igConfig?.bioCaptureUrl ?? "https://educrm-snowy.vercel.app/ig"}
                   </code>
                   <Button
@@ -931,7 +931,7 @@ export function SmLeadsClient({
                             setIgAccountId(a.instagramAccountId);
                             setIgFbPageId(a.facebookPageId);
                           }}
-                          className="rounded-full border border-[#7720E9] bg-[var(--mec-purple-tint)] px-2.5 py-1 text-[11.5px] font-medium text-[#7720E9] cursor-pointer"
+                          className="rounded-full border border-[#2457C5] bg-[var(--mec-purple-tint)] px-2.5 py-1 text-[11.5px] font-medium text-[#2457C5] cursor-pointer"
                         >
                           @{a.instagramUsername} ({a.instagramAccountId})
                         </button>
@@ -990,7 +990,7 @@ export function SmLeadsClient({
                   Set this URL as your LinkedIn Page <strong>Custom Button (Learn more / Register)</strong> or attach it to LinkedIn posts. Every enquiry lands directly in SM Leads below.
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
-                  <code className="flex-1 min-w-[200px] rounded-[8px] bg-[var(--mec-surface)] border border-[var(--mec-line)] px-3 py-2 text-[12px] text-[#7720E9] break-all">
+                  <code className="flex-1 min-w-[200px] rounded-[8px] bg-[var(--mec-surface)] border border-[var(--mec-line)] px-3 py-2 text-[12px] text-[#2457C5] break-all">
                     {liConfig?.ctaCaptureUrl ?? "https://educrm-snowy.vercel.app/linkedin"}
                   </code>
                   <Button
@@ -1024,7 +1024,7 @@ export function SmLeadsClient({
                     }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[12.5px] font-medium text-[#7720E9] no-underline hover:border-[#7720E9]"
+                    className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[12.5px] font-medium text-[#2457C5] no-underline hover:border-[#2457C5]"
                   >
                     LinkedIn Admin
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1128,7 +1128,7 @@ export function SmLeadsClient({
                           key={org.organizationId}
                           type="button"
                           onClick={() => setLiOrgId(org.organizationId)}
-                          className="rounded-full border border-[#7720E9] bg-[var(--mec-purple-tint)] px-2.5 py-1 text-[11.5px] font-medium text-[#7720E9] cursor-pointer"
+                          className="rounded-full border border-[#2457C5] bg-[var(--mec-purple-tint)] px-2.5 py-1 text-[11.5px] font-medium text-[#2457C5] cursor-pointer"
                         >
                           {org.name} ({org.organizationId})
                         </button>
@@ -1198,7 +1198,7 @@ export function SmLeadsClient({
                   Add this link to your <strong>TikTok Business Account Bio (Website)</strong>, pinned comments, or TikTok ads. Every submission lands straight in SM Leads under TikTok.
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
-                  <code className="flex-1 min-w-[200px] rounded-[8px] bg-[var(--mec-surface)] border border-[var(--mec-line)] px-3 py-2 text-[12px] text-[#7720E9] break-all">
+                  <code className="flex-1 min-w-[200px] rounded-[8px] bg-[var(--mec-surface)] border border-[var(--mec-line)] px-3 py-2 text-[12px] text-[#2457C5] break-all">
                     {ttConfig?.bioCaptureUrl ?? "https://educrm-snowy.vercel.app/tiktok"}
                   </code>
                   <Button
@@ -1229,7 +1229,7 @@ export function SmLeadsClient({
                     href={ttConfig?.tiktokUrl ?? "https://www.tiktok.com/@moieducentre"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[12.5px] font-medium text-[#7720E9] no-underline hover:border-[#7720E9]"
+                    className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[12.5px] font-medium text-[#2457C5] no-underline hover:border-[#2457C5]"
                   >
                     TikTok Profile
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1333,7 +1333,7 @@ export function SmLeadsClient({
                           key={adv.advertiserId}
                           type="button"
                           onClick={() => setTtAdvertiserId(adv.advertiserId)}
-                          className="rounded-full border border-[#7720E9] bg-[var(--mec-purple-tint)] px-2.5 py-1 text-[11.5px] font-medium text-[#7720E9] cursor-pointer"
+                          className="rounded-full border border-[#2457C5] bg-[var(--mec-purple-tint)] px-2.5 py-1 text-[11.5px] font-medium text-[#2457C5] cursor-pointer"
                         >
                           {adv.advertiserName} ({adv.advertiserId})
                         </button>
@@ -1503,7 +1503,7 @@ export function SmLeadsClient({
                     className="hover:bg-[var(--mec-surface-subtle)] transition-colors"
                   >
                     <td className="py-3 pr-3 whitespace-nowrap">
-                      <div className="font-semibold text-[#7720E9]">{lead.leadCode}</div>
+                      <div className="font-semibold text-[#2457C5]">{lead.leadCode}</div>
                       <div className="text-[11px] text-[var(--mec-muted)]">
                         {formatDateTimeNairobi(lead.receivedAt)}
                       </div>
@@ -1705,7 +1705,7 @@ export function SmLeadsClient({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <span className="text-[12px] font-semibold text-[#7720E9]">
+                  <span className="text-[12px] font-semibold text-[#2457C5]">
                     {activeLead.leadCode}
                   </span>
                   <span className="inline-flex items-center rounded-full bg-[var(--mec-blue-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[#2457C5]">
@@ -1887,7 +1887,7 @@ export function SmLeadsClient({
                       </>
                     ) : (
                       <>
-                        <AlertCircle className="w-4 h-4 text-[#7720E9]" />
+                        <AlertCircle className="w-4 h-4 text-[#2457C5]" />
                         <span className="font-medium text-[var(--mec-ink)]">
                           Review required before transfer — verify details and click Mark as Reviewed.
                         </span>
@@ -1927,9 +1927,9 @@ export function SmLeadsClient({
                       type="button"
                       disabled={busy}
                       onClick={() => void handleTransfer("inquiries")}
-                      className="text-left rounded-[12px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] p-3.5 hover:border-[#7720E9] transition-colors cursor-pointer"
+                      className="text-left rounded-[12px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] p-3.5 hover:border-[#2457C5] transition-colors cursor-pointer"
                     >
-                      <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[#7720E9]">
+                      <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[#2457C5]">
                         <Users className="w-4 h-4" />
                         A. Transfer to Inquiries
                       </div>
@@ -1973,7 +1973,7 @@ export function SmLeadsClient({
                         ? `/families/${activeLead.transferredFamilyId}/application-form/${activeLead.transferredApplicationId}`
                         : `/families/${activeLead.transferredFamilyId}`
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#7720E9] text-white text-[12px] font-medium no-underline"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#2457C5] text-white text-[12px] font-medium no-underline"
                   >
                     Open Destination Record
                     <ExternalLink className="w-3.5 h-3.5" />

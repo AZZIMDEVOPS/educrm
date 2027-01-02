@@ -220,7 +220,7 @@ export function DashboardClient({
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#7720E9] backdrop-blur-sm">
+              <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#2457C5] backdrop-blur-sm">
                 {data.selectedIntakeName}
               </span>
               <span className="inline-flex items-center rounded-full border border-[var(--mec-line)] bg-[var(--mec-surface)]/85 backdrop-blur-sm px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5]">
@@ -262,7 +262,7 @@ export function DashboardClient({
               aria-label="Intake"
               value={intakeId}
               onChange={(e) => handleIntakeChange(e.target.value)}
-              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#7720E9]/50 transition-colors"
+              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#2457C5]/50 transition-colors"
             >
               {data.intakes.map((i) => (
                 <option key={i.id} value={i.id}>
@@ -277,7 +277,7 @@ export function DashboardClient({
               aria-label="Section"
               value={sectionId}
               onChange={(e) => handleSectionChange(e.target.value)}
-              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#7720E9]/50 transition-colors"
+              className="min-h-[40px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/92 backdrop-blur-sm px-3.5 text-[13px] font-medium text-[var(--mec-ink)] hover:border-[#2457C5]/50 transition-colors"
             >
               <option value="all">All sections</option>
               {data.sections.map((s) => (
@@ -312,7 +312,7 @@ export function DashboardClient({
                       onClick={() => void handleExport("pdf")}
                       className="flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-left text-[13px] font-medium text-[var(--mec-ink)] bg-transparent border-0 hover:bg-[var(--mec-page)] cursor-pointer"
                     >
-                      <FileText className="w-4 h-4 text-[#7720E9]" aria-hidden="true" />
+                      <FileText className="w-4 h-4 text-[#2457C5]" aria-hidden="true" />
                       PDF for management
                     </button>
                     <button
@@ -341,10 +341,10 @@ export function DashboardClient({
                   href={ql.href}
                   className={`inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-[10px] text-[13px] font-medium no-underline transition-colors ${
                     ql.tone === "primary"
-                      ? "bg-[#7720E9] text-white hover:bg-[#6315CB] hover:text-white"
+                      ? "bg-[#2457C5] text-white hover:bg-[#1B469F] hover:text-white"
                       : ql.tone === "secondary"
                         ? "bg-[var(--mec-blue-tint)] text-[#2457C5] hover:bg-[#2457C5] hover:text-white"
-                        : "bg-[var(--mec-page)] text-[var(--mec-ink)] border border-[var(--mec-line)] hover:border-[#7720E9]/40 hover:text-[#7720E9]"
+                        : "bg-[var(--mec-page)] text-[var(--mec-ink)] border border-[var(--mec-line)] hover:border-[#2457C5]/40 hover:text-[#2457C5]"
                   }`}
                 >
                   <span>{ql.label}</span>
@@ -452,7 +452,7 @@ export function DashboardClient({
               <button
                 type="button"
                 onClick={() => handleIntakeChange("not_chosen")}
-                className="text-[13px] font-semibold text-[#7720E9] underline bg-transparent border-0 cursor-pointer p-0"
+                className="text-[13px] font-semibold text-[#2457C5] underline bg-transparent border-0 cursor-pointer p-0"
               >
                 View no-intake enquiries
               </button>
@@ -488,7 +488,7 @@ export function DashboardClient({
                     <div className="text-[14px] text-[var(--mec-ink)]">
                       <Link
                         href={`/families/${item.familyId}`}
-                        className="font-semibold text-[#7720E9] hover:underline no-underline"
+                        className="font-semibold text-[#2457C5] hover:underline no-underline"
                       >
                         {item.guardianName ?? "Family"}
                       </Link>
@@ -603,7 +603,7 @@ export function DashboardClient({
                 title="Enquiries each week"
                 subtitle={`Weeks starting Monday. The current week shows ${daysSoFarWord} so far.`}
                 action={
-                  <span className="inline-flex w-8 h-8 items-center justify-center rounded-[10px] bg-[var(--mec-purple-tint)] text-[#7720E9]">
+                  <span className="inline-flex w-8 h-8 items-center justify-center rounded-[10px] bg-[var(--mec-purple-tint)] text-[#2457C5]">
                     <BarChart3 className="w-4 h-4" aria-hidden="true" />
                   </span>
                 }
@@ -630,7 +630,7 @@ export function DashboardClient({
                           height: `${barHeight}px`,
                           background: w.isCurrentWeek
                             ? "repeating-linear-gradient(45deg, #2457C5, #2457C5 4px, #5E89E3 4px, #5E89E3 8px)"
-                            : "#7720E9",
+                            : "#2457C5",
                         }}
                       />
                     </div>
@@ -708,7 +708,7 @@ export function DashboardClient({
                         <span className="flex-1 flex items-center gap-2.5 min-w-0">
                           {widthPct > 0 && (
                             <span
-                              className="h-3.5 rounded-full bg-[#7720E9]"
+                              className="h-3.5 rounded-full bg-[#2457C5]"
                               style={{ width: `${widthPct}%` }}
                               aria-hidden="true"
                             />
@@ -770,7 +770,7 @@ export function DashboardClient({
                           {s.href ? (
                             <Link
                               href={s.href}
-                              className="!text-[var(--mec-ink)] no-underline hover:text-[#7720E9] hover:underline"
+                              className="!text-[var(--mec-ink)] no-underline hover:text-[#2457C5] hover:underline"
                             >
                               {s.label}
                             </Link>
@@ -782,7 +782,7 @@ export function DashboardClient({
                           {s.href ? (
                             <Link
                               href={s.href}
-                              className="font-semibold text-[#7720E9] no-underline hover:underline"
+                              className="font-semibold text-[#2457C5] no-underline hover:underline"
                             >
                               {s.displayEnquiries}
                             </Link>
@@ -862,7 +862,7 @@ export function DashboardClient({
                       <button
                         type="button"
                         onClick={() => handleSectionChange("all")}
-                        className="text-[12.5px] font-medium text-[#7720E9] hover:underline bg-transparent border-0 cursor-pointer p-0"
+                        className="text-[12.5px] font-medium text-[#2457C5] hover:underline bg-transparent border-0 cursor-pointer p-0"
                       >
                         All sections
                       </button>
@@ -914,7 +914,7 @@ export function DashboardClient({
                                     <button
                                       type="button"
                                       onClick={() => handleSectionChange(p.id)}
-                                      className="font-medium text-[#7720E9] hover:underline bg-transparent border-0 p-0 cursor-pointer text-left"
+                                      className="font-medium text-[#2457C5] hover:underline bg-transparent border-0 p-0 cursor-pointer text-left"
                                     >
                                       {p.name}
                                     </button>
@@ -934,7 +934,7 @@ export function DashboardClient({
                                     {p.untrackedHref ? (
                                       <Link
                                         href={p.untrackedHref}
-                                        className="text-[#7720E9] underline hover:text-[#2457C5]"
+                                        className="text-[#2457C5] underline hover:text-[#2457C5]"
                                       >
                                         {p.untrackedNote}
                                       </Link>
@@ -957,13 +957,13 @@ export function DashboardClient({
                                   {takenPct > 0 && (
                                     <span
                                       style={{ width: `${takenPct}%` }}
-                                      className="bg-[#7720E9]"
+                                      className="bg-[#2457C5]"
                                     />
                                   )}
                                   {heldPct > 0 && (
                                     <span
                                       style={{ width: `${heldPct}%` }}
-                                      className="bg-[#2457C5]"
+                                      className="bg-[#5E89E3]"
                                     />
                                   )}
                                 </span>
@@ -972,7 +972,7 @@ export function DashboardClient({
                                 {p.href ? (
                                   <Link
                                     href={p.href}
-                                    className="font-semibold text-[#7720E9] no-underline hover:underline"
+                                    className="font-semibold text-[#2457C5] no-underline hover:underline"
                                   >
                                     {p.displayTaken}
                                   </Link>
@@ -1116,7 +1116,7 @@ export function DashboardClient({
                               {o.openHref ? (
                                 <Link
                                   href={o.openHref}
-                                  className="font-semibold text-[#7720E9] no-underline hover:underline"
+                                  className="font-semibold text-[#2457C5] no-underline hover:underline"
                                 >
                                   {o.openCount}
                                 </Link>

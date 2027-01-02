@@ -237,7 +237,7 @@ export function WriteMessagePanel({
   if (!selectedGuardian) return null;
 
   return (
-    <section className="rounded-[12px] border border-[#DEC8FA] bg-white p-5 flex flex-col gap-4">
+    <section className="rounded-[12px] border border-[#C7D7F5] bg-white p-5 flex flex-col gap-4">
       <div className="flex items-center justify-between gap-2">
         <div>
           <h3 className="m-0 text-[16px] font-semibold text-[#1D1D1F]">
@@ -292,7 +292,7 @@ export function WriteMessagePanel({
               type="button"
               disabled={busy || !applicationId}
               onClick={() => void handleCreateCallTask()}
-              className="min-h-[44px] rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium text-white cursor-pointer"
+              className="min-h-[44px] rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium text-white cursor-pointer"
             >
               Create call task instead
             </button>
@@ -412,7 +412,7 @@ export function WriteMessagePanel({
             <button
               type="submit"
               disabled={busy}
-              className="min-h-[44px] rounded-[8px] bg-[#7720E9] px-4 text-[14px] font-medium text-white hover:bg-[#4A1296] disabled:opacity-60 cursor-pointer"
+              className="min-h-[44px] rounded-[8px] bg-[#2457C5] px-4 text-[14px] font-medium text-white hover:bg-[#102D6B] disabled:opacity-60 cursor-pointer"
             >
               {busy ? "Saving..." : "Save to release queue"}
             </button>

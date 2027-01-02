@@ -186,11 +186,11 @@ export function InterviewTrackerPanel({
           );
         })}
         <div className="rounded-[12px] border border-[var(--mec-purple-border)] bg-[var(--mec-purple-tint)] px-3.5 py-2.5">
-          <div className="flex items-center gap-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] text-[#7720E9]">
+          <div className="flex items-center gap-1 text-[10.5px] font-semibold uppercase tracking-[0.04em] text-[#2457C5]">
             <Users className="w-3.5 h-3.5" aria-hidden="true" />
             Grand Total
           </div>
-          <div className="mt-0.5 text-[20px] font-bold tabular-nums text-[#7720E9]">
+          <div className="mt-0.5 text-[20px] font-bold tabular-nums text-[#2457C5]">
             {grandTotal}
           </div>
         </div>
@@ -309,7 +309,7 @@ export function InterviewTrackerPanel({
       <div className="w-full overflow-x-auto rounded-[12px] border border-[var(--mec-line)]">
         <table className="w-full border-collapse text-[12.5px] leading-[18px]">
           <thead>
-            <tr className="bg-[#7720E9] text-white">
+            <tr className="bg-[#2457C5] text-white">
               <th
                 scope="col"
                 className="text-left font-semibold px-3.5 py-3 border-r border-white/15 whitespace-nowrap"
@@ -408,7 +408,7 @@ export function InterviewTrackerPanel({
                                   (e.currentTarget as HTMLInputElement).blur();
                                 }
                               }}
-                              className="w-[62px] h-[30px] text-center rounded-[7px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[12.5px] font-medium tabular-nums text-[var(--mec-ink)] focus:border-[#7720E9]"
+                              className="w-[62px] h-[30px] text-center rounded-[7px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[12.5px] font-medium tabular-nums text-[var(--mec-ink)] focus:border-[#2457C5]"
                             />
                           ) : val > 0 ? (
                             <span className="font-medium">{val}</span>
@@ -426,7 +426,7 @@ export function InterviewTrackerPanel({
                     {rowIdx === 0 && (
                       <td
                         rowSpan={sec.rows.length}
-                        className="text-center px-3.5 py-2.5 font-bold text-[14px] tabular-nums bg-[var(--mec-purple-tint)] text-[#7720E9] align-middle"
+                        className="text-center px-3.5 py-2.5 font-bold text-[14px] tabular-nums bg-[var(--mec-purple-tint)] text-[#2457C5] align-middle"
                       >
                         {secTotal}
                       </td>
@@ -438,7 +438,7 @@ export function InterviewTrackerPanel({
           </tbody>
 
           <tfoot>
-            <tr className="bg-[#7720E9] text-white font-bold">
+            <tr className="bg-[#2457C5] text-white font-bold">
               <td colSpan={2} className="px-3.5 py-3 border-r border-white/15">
                 GRAND TOTAL
               </td>

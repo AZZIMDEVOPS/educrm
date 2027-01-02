@@ -607,7 +607,7 @@ export async function renderFamilyPdf(data: FamilyExportData): Promise<Buffer> {
 
   const crest = path.join(process.cwd(), "public", "brand", "mec-logo-256.png");
   if (fs.existsSync(crest)) doc.image(crest, 44, 44, { width: 42 });
-  doc.fillColor("#7720E9").font("Helvetica-Bold").fontSize(17);
+  doc.fillColor("#2457C5").font("Helvetica-Bold").fontSize(17);
   doc.text(printable(data.family.name), 98, 46);
   doc.fillColor("#777777").font("Helvetica").fontSize(9.5);
   doc.text(
@@ -620,7 +620,7 @@ export async function renderFamilyPdf(data: FamilyExportData): Promise<Buffer> {
   const heading = (text: string) => {
     keepTogether(60);
     doc.moveDown(0.8);
-    doc.fillColor("#4A1296").font("Helvetica-Bold").fontSize(13).text(text, 44);
+    doc.fillColor("#102D6B").font("Helvetica-Bold").fontSize(13).text(text, 44);
     doc.moveDown(0.3);
   };
   const line = (label: string, value: string, x: number) => {
@@ -635,7 +635,7 @@ export async function renderFamilyPdf(data: FamilyExportData): Promise<Buffer> {
       if (isRecordList(value)) {
         doc.moveDown(0.3);
         keepTogether(34);
-        doc.fillColor("#7720E9").font("Helvetica-Bold").fontSize(9.5).text(fieldLabel(key), x);
+        doc.fillColor("#2457C5").font("Helvetica-Bold").fontSize(9.5).text(fieldLabel(key), x);
         for (const item of value) record(item, x + 14);
       } else {
         const text = fieldValue(value);

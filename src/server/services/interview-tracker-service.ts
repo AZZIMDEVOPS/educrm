@@ -178,7 +178,7 @@ export async function buildInterviewTrackerWorkbook(
   const titleCell = ws.getCell(1, 1);
   titleCell.value = data.title;
   titleCell.font = { name: "Poppins", size: 13, bold: true, color: { argb: "FFFFFFFF" } };
-  titleCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+  titleCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
   titleCell.alignment = { vertical: "middle", horizontal: "center" };
   ws.getRow(1).height = 28;
 
@@ -199,7 +199,7 @@ export async function buildInterviewTrackerWorkbook(
     const c = headerRow.getCell(idx + 1);
     c.value = h;
     c.font = { name: "Poppins", size: 10, bold: true, color: { argb: "FFFFFFFF" } };
-    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
     c.alignment = { vertical: "middle", horizontal: idx < 2 ? "left" : "center" };
   });
 
@@ -268,8 +268,8 @@ export async function buildInterviewTrackerWorkbook(
       formula: `SUM(${gtLetter}${secStartRow}:${gtLetter}${secEndRow})`,
       result: secSum,
     };
-    stCell.font = { name: "Poppins", size: 11, bold: true, color: { argb: "FF7720E9" } };
-    stCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF3ECFD" } };
+    stCell.font = { name: "Poppins", size: 11, bold: true, color: { argb: "FF2457C5" } };
+    stCell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFEDF2FC" } };
     stCell.alignment = { vertical: "middle", horizontal: "center" };
   }
 
@@ -300,7 +300,7 @@ export async function buildInterviewTrackerWorkbook(
   for (let col = 1; col <= totalCols; col++) {
     const c = grandRow.getCell(col);
     c.font = { name: "Poppins", size: 10, bold: true, color: { argb: "FFFFFFFF" } };
-    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF7720E9" } };
+    c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2457C5" } };
     c.alignment = { vertical: "middle", horizontal: col <= 2 ? "left" : "center" };
   }
 

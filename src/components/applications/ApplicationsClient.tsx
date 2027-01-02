@@ -236,7 +236,7 @@ export function ApplicationsClient({
             onClick={() => setActiveTab("forms")}
             className={`min-h-[36px] rounded-[10px] px-4 text-[13px] font-medium border-0 cursor-pointer transition-all ${
               activeTab === "forms"
-                ? "bg-[#7720E9] text-white shadow-[0_2px_8px_rgba(119,32,233,0.24)]"
+                ? "bg-[#2457C5] text-white shadow-[0_2px_8px_rgba(36,87,197,0.24)]"
                 : "bg-transparent text-[var(--mec-muted)] hover:bg-[var(--mec-page)] hover:text-[var(--mec-ink)]"
             }`}
           >
@@ -249,7 +249,7 @@ export function ApplicationsClient({
             onClick={() => setActiveTab("interviews")}
             className={`min-h-[36px] rounded-[10px] px-4 text-[13px] font-medium border-0 cursor-pointer transition-all ${
               activeTab === "interviews"
-                ? "bg-[#7720E9] text-white shadow-[0_2px_8px_rgba(119,32,233,0.24)]"
+                ? "bg-[#2457C5] text-white shadow-[0_2px_8px_rgba(36,87,197,0.24)]"
                 : "bg-transparent text-[var(--mec-muted)] hover:bg-[var(--mec-page)] hover:text-[var(--mec-ink)]"
             }`}
           >
@@ -280,13 +280,13 @@ export function ApplicationsClient({
             onClick={() => handleSelectPdfType("general")}
             className={`text-left rounded-[14px] border p-4 transition-all cursor-pointer ${
               pdfType === "general"
-                ? "border-[#7720E9] bg-[var(--mec-purple-tint)] shadow-[0_0_0_1px_#7720E9]"
-                : "border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] hover:border-[#7720E9]/45"
+                ? "border-[#2457C5] bg-[var(--mec-purple-tint)] shadow-[0_0_0_1px_#2457C5]"
+                : "border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] hover:border-[#2457C5]/45"
             }`}
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="inline-flex w-9 h-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--mec-surface)] text-[#7720E9] border border-[var(--mec-line)]">
+                <span className="inline-flex w-9 h-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--mec-surface)] text-[#2457C5] border border-[var(--mec-line)]">
                   <BookOpen className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
@@ -301,7 +301,7 @@ export function ApplicationsClient({
               <span
                 className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold shrink-0 ${
                   pdfType === "general"
-                    ? "bg-[#7720E9] text-white"
+                    ? "bg-[#2457C5] text-white"
                     : "bg-[var(--mec-on-track-bg)] text-[var(--mec-muted)]"
                 }`}
               >
@@ -319,8 +319,8 @@ export function ApplicationsClient({
             onClick={() => handleSelectPdfType("cambridge")}
             className={`text-left rounded-[14px] border p-4 transition-all cursor-pointer ${
               pdfType === "cambridge"
-                ? "border-[#7720E9] bg-[var(--mec-purple-tint)] shadow-[0_0_0_1px_#7720E9]"
-                : "border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] hover:border-[#7720E9]/45"
+                ? "border-[#2457C5] bg-[var(--mec-purple-tint)] shadow-[0_0_0_1px_#2457C5]"
+                : "border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] hover:border-[#2457C5]/45"
             }`}
           >
             <div className="flex items-start justify-between gap-2">
@@ -340,7 +340,7 @@ export function ApplicationsClient({
               <span
                 className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold shrink-0 ${
                   pdfType === "cambridge"
-                    ? "bg-[#7720E9] text-white"
+                    ? "bg-[#2457C5] text-white"
                     : "bg-[var(--mec-on-track-bg)] text-[var(--mec-muted)]"
                 }`}
               >
@@ -359,13 +359,13 @@ export function ApplicationsClient({
             onClick={() => handleSelectPdfType("senior")}
             className={`text-left rounded-[14px] border p-4 transition-all cursor-pointer ${
               pdfType === "senior"
-                ? "border-[#7720E9] bg-[var(--mec-purple-tint)] shadow-[0_0_0_1px_#7720E9]"
-                : "border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] hover:border-[#7720E9]/45"
+                ? "border-[#2457C5] bg-[var(--mec-purple-tint)] shadow-[0_0_0_1px_#2457C5]"
+                : "border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] hover:border-[#2457C5]/45"
             }`}
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="inline-flex w-9 h-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--mec-surface)] text-[#7720E9] border border-[var(--mec-line)]">
+                <span className="inline-flex w-9 h-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--mec-surface)] text-[#2457C5] border border-[var(--mec-line)]">
                   <GraduationCap className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
@@ -380,7 +380,7 @@ export function ApplicationsClient({
               <span
                 className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold shrink-0 ${
                   pdfType === "senior"
-                    ? "bg-[#7720E9] text-white"
+                    ? "bg-[#2457C5] text-white"
                     : "bg-[var(--mec-on-track-bg)] text-[var(--mec-muted)]"
                 }`}
               >
@@ -536,7 +536,7 @@ export function ApplicationsClient({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by parent name, child name, phone, or reference..."
                 aria-label="Search applications"
-                className="w-full min-h-[42px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] pl-10 pr-3.5 text-[14px] text-[var(--mec-ink)] placeholder:text-[var(--mec-muted)] focus:border-[#7720E9]"
+                className="w-full min-h-[42px] rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] pl-10 pr-3.5 text-[14px] text-[var(--mec-ink)] placeholder:text-[var(--mec-muted)] focus:border-[#2457C5]"
               />
             </div>
 
@@ -569,7 +569,7 @@ export function ApplicationsClient({
                   onClick={() => setSectionFilter(tab.id)}
                   className={`min-h-[34px] rounded-full px-3.5 text-[12px] font-medium border-0 cursor-pointer transition-colors ${
                     active
-                      ? "bg-[#7720E9] text-white"
+                      ? "bg-[#2457C5] text-white"
                       : "bg-[var(--mec-page)] text-[var(--mec-muted)] hover:text-[var(--mec-ink)]"
                   }`}
                 >
@@ -603,7 +603,7 @@ export function ApplicationsClient({
               return (
                 <div
                   key={item.applicationId}
-                  className="rounded-[16px] border border-[var(--mec-line)] bg-[var(--mec-surface)] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-[var(--mec-shadow-xs)] hover:border-[#7720E9]/40 transition-all"
+                  className="rounded-[16px] border border-[var(--mec-line)] bg-[var(--mec-surface)] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-[var(--mec-shadow-xs)] hover:border-[#2457C5]/40 transition-all"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -623,7 +623,7 @@ export function ApplicationsClient({
                       ({item.guardianPhone})
                     </div>
                     <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[12px] text-[var(--mec-muted)]">
-                      <span className="rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 font-medium text-[#7720E9]">
+                      <span className="rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 font-medium text-[#2457C5]">
                         {item.sectionName}
                       </span>
                       <span>{item.gradeName}</span>
@@ -655,7 +655,7 @@ export function ApplicationsClient({
                     ) : (
                       <Link
                         href={`/families/${item.familyId}/application-form/${item.applicationId}`}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[10px] bg-[#7720E9] px-4 text-[13px] font-medium text-white no-underline hover:bg-[#6315CB] hover:text-white transition-colors"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[10px] bg-[#2457C5] px-4 text-[13px] font-medium text-white no-underline hover:bg-[#1B469F] hover:text-white transition-colors"
                       >
                         {actionLabel}
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />

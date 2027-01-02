@@ -369,7 +369,7 @@ export function WebsiteLeadsClient({
               </div>
               <ul className="m-0 pl-4 flex flex-col gap-1.5 text-[var(--mec-muted)]">
                 <li>
-                  <code className="text-[#7720E9] break-all">
+                  <code className="text-[#2457C5] break-all">
                     POST {connInfo?.crmWebhookUrl ?? "https://educrm-snowy.vercel.app/api/webhooks/website"}
                   </code>{" "}
                   — Central capture for <strong>www.moieducentre.ac.ke</strong> Contact, Primary/Cambridge/Senior Applications, School Visits, AI Assistant Callbacks, Careers &amp; Talent Pool (JSON &amp; <code>multipart/form-data</code> CVs)
@@ -492,7 +492,7 @@ Body:   { recipient, formType, subject, replyTo, senderName, data }`}</pre>
                       className="hover:bg-[var(--mec-surface-subtle)] transition-colors"
                     >
                       <td className="py-3 pr-3 whitespace-nowrap">
-                        <div className="font-semibold text-[#7720E9]">{sub.submissionCode}</div>
+                        <div className="font-semibold text-[#2457C5]">{sub.submissionCode}</div>
                         <div className="text-[11px] text-[var(--mec-muted)]">
                           {formatDateTimeNairobi(sub.receivedAt)}
                         </div>
@@ -518,7 +518,7 @@ Body:   { recipient, formType, subject, replyTo, senderName, data }`}</pre>
                           {sub.interestedClassOrPosition || "—"}
                         </div>
                         {sub.preferredVisitDate && (
-                          <div className="text-[11px] text-[#7720E9] font-medium">
+                          <div className="text-[11px] text-[#2457C5] font-medium">
                             Preferred visit: {sub.preferredVisitDate}
                           </div>
                         )}
@@ -592,7 +592,7 @@ Body:   { recipient, formType, subject, replyTo, senderName, data }`}</pre>
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <span className="text-[12px] font-semibold text-[#7720E9]">
+                  <span className="text-[12px] font-semibold text-[#2457C5]">
                     {active.submissionCode}
                   </span>
                   <span className="inline-flex items-center rounded-full bg-[var(--mec-blue-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[#2457C5]">
@@ -658,7 +658,7 @@ Body:   { recipient, formType, subject, replyTo, senderName, data }`}</pre>
                   <div className="text-[11px] uppercase text-[var(--mec-muted)]">
                     Preferred School Visit Date
                   </div>
-                  <div className="font-semibold text-[#7720E9]">{active.preferredVisitDate}</div>
+                  <div className="font-semibold text-[#2457C5]">{active.preferredVisitDate}</div>
                 </div>
               )}
             </div>

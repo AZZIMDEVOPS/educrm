@@ -126,7 +126,7 @@ export function HrDashboardClient({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#7720E9] backdrop-blur-sm">
+              <span className="inline-flex items-center rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#2457C5] backdrop-blur-sm">
                 Human Resources
               </span>
               <span className="inline-flex items-center rounded-full bg-[var(--mec-blue-tint)] px-2.5 py-0.5 text-[11px] font-medium text-[#2457C5] backdrop-blur-sm">
@@ -149,7 +149,7 @@ export function HrDashboardClient({
           </span>
           <Link
             href="/hr/recruitment"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#7720E9] px-3.5 py-1.5 text-[12px] font-semibold !text-white no-underline hover:bg-[#6315CB] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#2457C5] px-3.5 py-1.5 text-[12px] font-semibold !text-white no-underline hover:bg-[#1B469F] transition-colors"
           >
             <BarChart3 className="w-3.5 h-3.5" />
             Recruitment Overview
@@ -163,7 +163,7 @@ export function HrDashboardClient({
           </Link>
           <Link
             href="/hr/talent-pool"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/85 backdrop-blur-sm px-3.5 py-1.5 text-[12px] font-semibold text-[var(--mec-ink)] no-underline hover:border-[#7720E9] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--mec-line-strong)] bg-[var(--mec-surface)]/85 backdrop-blur-sm px-3.5 py-1.5 text-[12px] font-semibold text-[var(--mec-ink)] no-underline hover:border-[#2457C5] transition-colors"
           >
             <UserSearch className="w-3.5 h-3.5" />
             Talent Pool
@@ -228,7 +228,7 @@ export function HrDashboardClient({
             onClick={() => setTab(t.id)}
             className={`min-h-[36px] rounded-[10px] px-3.5 text-[13px] font-medium border-0 cursor-pointer transition-all ${
               tab === t.id
-                ? "bg-[#7720E9] text-white shadow-[0_2px_8px_rgba(119,32,233,0.24)]"
+                ? "bg-[#2457C5] text-white shadow-[0_2px_8px_rgba(36,87,197,0.24)]"
                 : "bg-transparent text-[var(--mec-muted)] hover:bg-[var(--mec-page)] hover:text-[var(--mec-ink)]"
             }`}
           >
@@ -294,7 +294,7 @@ export function HrDashboardClient({
                     <span className="text-[15px] font-semibold text-[var(--mec-ink)]">
                       {c.name}
                     </span>
-                    <span className="rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[#7720E9]">
+                    <span className="rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[#2457C5]">
                       {c.requisitionCode}
                     </span>
                   </div>
@@ -353,7 +353,7 @@ export function HrDashboardClient({
                     onChange={() =>
                       void postAction({ action: "toggle_onboarding", id: item.id })
                     }
-                    className="w-4 h-4 accent-[#7720E9]"
+                    className="w-4 h-4 accent-[#2457C5]"
                   />
                   <div>
                     <div
@@ -399,7 +399,7 @@ export function HrDashboardClient({
                   </span>
                   <StatusPill tone="done" label={emp.status} showIcon={false} />
                 </div>
-                <div className="text-[13px] font-medium text-[#7720E9] mt-1">{emp.title}</div>
+                <div className="text-[13px] font-medium text-[#2457C5] mt-1">{emp.title}</div>
                 <div className="text-[12.5px] text-[var(--mec-muted)] mt-1.5">
                   Dept: {emp.department} · Reports to:{" "}
                   <strong className="text-[var(--mec-ink)]">{emp.reportsTo}</strong>
@@ -569,7 +569,7 @@ export function HrDashboardClient({
                 className="py-3.5 flex flex-wrap items-baseline justify-between gap-2"
               >
                 <div>
-                  <span className="rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[#7720E9] mr-2">
+                  <span className="rounded-full bg-[var(--mec-purple-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[#2457C5] mr-2">
                     {p.kind}
                   </span>
                   <strong className="text-[14px] text-[var(--mec-ink)]">{p.employeeName}</strong>
@@ -589,7 +589,7 @@ export function HrDashboardClient({
             title="Compliance & Document Vault"
             subtitle="Contracts, TSC/DCI certifications, expiration alerts, and audit readiness."
             action={
-              <span className="inline-flex w-8 h-8 items-center justify-center rounded-[10px] bg-[var(--mec-purple-tint)] text-[#7720E9]">
+              <span className="inline-flex w-8 h-8 items-center justify-center rounded-[10px] bg-[var(--mec-purple-tint)] text-[#2457C5]">
                 <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
               </span>
             }
@@ -642,7 +642,7 @@ export function HrDashboardClient({
               title="Workforce Analytics"
               subtitle="Headcount by status, retention stability, and onboarding completion."
               action={
-                <span className="inline-flex w-8 h-8 items-center justify-center rounded-[10px] bg-[var(--mec-purple-tint)] text-[#7720E9]">
+                <span className="inline-flex w-8 h-8 items-center justify-center rounded-[10px] bg-[var(--mec-purple-tint)] text-[#2457C5]">
                   <UserCheck className="w-4 h-4" aria-hidden="true" />
                 </span>
               }
@@ -694,7 +694,7 @@ export function HrDashboardClient({
             {policyA && (
               <div className="mt-3.5 rounded-[12px] bg-[var(--mec-purple-tint)] border border-[var(--mec-purple-border)] p-3.5 text-[13px] text-[var(--mec-ink)] flex items-start gap-2.5">
                 <CheckCircle2
-                  className="w-4 h-4 text-[#7720E9] shrink-0 mt-0.5"
+                  className="w-4 h-4 text-[#2457C5] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <span>{policyA}</span>
