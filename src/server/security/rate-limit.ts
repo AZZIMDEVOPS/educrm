@@ -20,6 +20,7 @@ const DEFAULT_BUCKETS = {
   social_webhook: { maxRequests: 120, windowMs: 15 * 60 * 1000 },
   website_webhook: { maxRequests: 120, windowMs: 15 * 60 * 1000 },
   instagram_bio: { maxRequests: 40, windowMs: 15 * 60 * 1000 },
+  linkedin_cta: { maxRequests: 40, windowMs: 15 * 60 * 1000 },
 } satisfies Record<string, BucketConfig>;
 
 export type PublicRateLimitBucket = keyof typeof DEFAULT_BUCKETS;

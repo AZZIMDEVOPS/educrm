@@ -116,6 +116,38 @@ export function SmLeadsClient({
   >([]);
   const [igBusy, setIgBusy] = useState(false);
   const [copiedBio, setCopiedBio] = useState(false);
+  const [liConfig, setLiConfig] = useState<{
+    linkedinUrl: string;
+    adminDashboardUrl: string;
+    defaultOrganizationId: string;
+    ctaCaptureUrl: string;
+    webhookCallbackUrl: string;
+    signingSecretConfigured: boolean;
+    canConfigure: boolean;
+    linkedin: {
+      enabled: boolean;
+      pageName: string | null;
+      organizationId: string | null;
+      hasToken: boolean;
+      hasClientSecret: boolean;
+      lastSuccessAt: string | null;
+      lastError: string | null;
+    } | null;
+  } | null>(null);
+  const [liToken, setLiToken] = useState("");
+  const [liOrgId, setLiOrgId] = useState("34716974");
+  const [liClientSecret, setLiClientSecret] = useState("");
+  const [liDiscovered, setLiDiscovered] = useState<
+    Array<{
+      organizationId: string;
+      organizationUrn: string;
+      name: string;
+      vanityName: string | null;
+    }>
+  >([]);
+  const [liBusy, setLiBusy] = useState(false);
+  const [copiedLiCta, setCopiedLiCta] = useState(false);
+  const [copiedLiWebhook, setCopiedLiWebhook] = useState(false);
   const [capPlatform, setCapPlatform] = useState<SmPlatform>("instagram");
   const [capCampaign, setCapCampaign] = useState("@moieducentre");
   const [capName, setCapName] = useState("");
@@ -248,6 +280,96 @@ export function SmLeadsClient({
       setNotice("Instagram (@moieducentre) connected and synced cleanly.");
     } finally {
       setIgBusy(false);
+    }
+  }
+
+  async function loadLiConfig() {
+    const res = await fetch("/api/sm-leads/linkedin-connect", { cache: "no-store" });
+    if (res.ok) {
+      const cfg = await res.json();
+      setLiConfig(cfg);
+      if (cfg.linkedin?.organizationId) {
+        setLiOrgId(cfg.linkedin.organizationId);
+      } else if (cfg.defaultOrganizationId && !liOrgId) {
+        setLiOrgId(cfg.defaultOrganizationId);
+      }
+    }
+  }
+
+  async function handleDiscoverLinkedIn() {
+    if (!liToken.trim()) {
+      setError("Paste your LinkedIn OAuth Access Token first.");
+      return;
+    }
+    setLiBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/sm-leads/linkedin-connect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "discover", accessToken: liToken.trim() }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setError(json.error ?? "Could not auto-detect LinkedIn Organization.");
+        return;
+      }
+      const list = json.organizations ?? [];
+      setLiDiscovered(list);
+      if (list.length === 0) {
+        setError(
+          "No administered LinkedIn Organizations were returned for this token. You can keep Organization ID 34716974 and click Connect & Sync LinkedIn."
+        );
+      } else {
+        const preferred =
+          list.find(
+            (o: { organizationId: string; name: string }) =>
+              o.organizationId === "34716974" || o.name.toLowerCase().includes("moi")
+          ) ?? list[0];
+        setLiOrgId(preferred.organizationId);
+        setNotice(
+          `Detected ${preferred.name} (Org ID: ${preferred.organizationId}). Click Connect & Sync LinkedIn to finish.`
+        );
+      }
+    } finally {
+      setLiBusy(false);
+    }
+  }
+
+  async function handleConnectLinkedIn(e: React.FormEvent) {
+    e.preventDefault();
+    setLiBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/sm-leads/linkedin-connect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "connect",
+          organizationId: liOrgId.trim() || "34716974",
+          accessToken: liToken.trim() || undefined,
+          clientSecret: liClientSecret.trim() || undefined,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setError(json.error ?? "Could not connect LinkedIn.");
+        return;
+      }
+      if (json.data) setData(json.data);
+      setLiToken("");
+      setLiClientSecret("");
+      await loadLiConfig();
+      const synced = json.syncResult?.synced ?? 0;
+      setNotice(
+        synced > 0
+          ? `LinkedIn (Org ${liOrgId.trim() || "34716974"}) connected and synced ${synced} lead(s).`
+          : `LinkedIn (Org ${liOrgId.trim() || "34716974"}) connected and verified cleanly.`
+      );
+    } finally {
+      setLiBusy(false);
     }
   }
 
@@ -454,10 +576,11 @@ export function SmLeadsClient({
                 const next = !webhookOpen;
                 setWebhookOpen(next);
                 if (next && !igConfig) void loadIgConfig();
+                if (next && !liConfig) void loadLiConfig();
               }}
             >
               <Share2 className="w-4 h-4" aria-hidden="true" />
-              Instagram (@moieducentre) &amp; Accounts
+              Instagram, LinkedIn &amp; Accounts
             </Button>
             {data.canManage && (
               <>
@@ -733,6 +856,208 @@ export function SmLeadsClient({
               ) : (
                 <p className="m-0 text-[12px] text-[var(--mec-muted)]">
                   Communications/ICT Officer, Admin, or Super Admin can paste the Meta Page Access Token here to connect @moieducentre.
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* LinkedIn (Moi Educational Centre · Org ID 34716974) Live Capture & Lead Sync */}
+          <div className="mt-4 pt-4 border-t border-[var(--mec-line)] grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* LinkedIn Path 1 & 2: Live Page CTA Link + Official Lead Sync Webhook */}
+            <div className="rounded-[14px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] p-4 flex flex-col gap-3.5 text-[12.5px]">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="font-semibold text-[var(--mec-ink)]">
+                    1. Live LinkedIn Page CTA &amp; Post Link (Org 34716974)
+                  </span>
+                  <StatusPill tone="done" label="Live Now" />
+                </div>
+                <p className="m-0 text-[12px] text-[var(--mec-muted)] mb-2">
+                  Set this URL as your LinkedIn Page <strong>Custom Button (Learn more / Register)</strong> or attach it to LinkedIn posts. Every enquiry lands directly in SM Leads below.
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <code className="flex-1 min-w-[200px] rounded-[8px] bg-[var(--mec-surface)] border border-[var(--mec-line)] px-3 py-2 text-[12px] text-[#7720E9] break-all">
+                    {liConfig?.ctaCaptureUrl ?? "https://educrm-snowy.vercel.app/linkedin"}
+                  </code>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      const url =
+                        liConfig?.ctaCaptureUrl ?? "https://educrm-snowy.vercel.app/linkedin";
+                      void navigator.clipboard?.writeText(url);
+                      setCopiedLiCta(true);
+                      setTimeout(() => setCopiedLiCta(false), 2000);
+                    }}
+                  >
+                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    {copiedLiCta ? "Copied" : "Copy"}
+                  </Button>
+                  <a
+                    href="/linkedin"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[12.5px] font-medium text-[#2457C5] no-underline hover:border-[#2457C5]"
+                  >
+                    Open
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={
+                      liConfig?.adminDashboardUrl ??
+                      "https://www.linkedin.com/company/34716974/admin/dashboard/"
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[12.5px] font-medium text-[#7720E9] no-underline hover:border-[#7720E9]"
+                  >
+                    LinkedIn Admin
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-[var(--mec-line)]">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="font-semibold text-[var(--mec-ink)]">
+                    2. Official LinkedIn Lead Sync Webhook
+                  </span>
+                  <StatusPill
+                    tone={liConfig?.signingSecretConfigured ? "done" : "due_soon"}
+                    label={liConfig?.signingSecretConfigured ? "HMAC Active" : "Ready"}
+                  />
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <code className="flex-1 min-w-[200px] rounded-[8px] bg-[var(--mec-surface)] border border-[var(--mec-line)] px-3 py-2 text-[12px] text-[#2457C5] break-all">
+                    {liConfig?.webhookCallbackUrl ??
+                      "https://educrm-snowy.vercel.app/api/webhooks/linkedin"}
+                  </code>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      const url =
+                        liConfig?.webhookCallbackUrl ??
+                        "https://educrm-snowy.vercel.app/api/webhooks/linkedin";
+                      void navigator.clipboard?.writeText(url);
+                      setCopiedLiWebhook(true);
+                      setTimeout(() => setCopiedLiWebhook(false), 2000);
+                    }}
+                  >
+                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    {copiedLiWebhook ? "Copied" : "Copy"}
+                  </Button>
+                </div>
+                <p className="m-0 mt-1.5 text-[11.5px] text-[var(--mec-muted)]">
+                  Handles LinkedIn <code>GET ?challengeCode=...</code> HMAC-SHA256 validation, <code>X-LI-Signature</code> <code>LEAD_ACTION</code> webhooks, and Zapier/Make LinkedIn Lead Gen Form relays.
+                </p>
+              </div>
+            </div>
+
+            {/* LinkedIn Path 3: Direct Marketing API Connect */}
+            <div className="rounded-[14px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] p-4 flex flex-col gap-3 text-[12.5px]">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <div className="font-semibold text-[var(--mec-ink)]">
+                    3. Connect Moi Educational Centre via LinkedIn Lead Sync API
+                  </div>
+                  <div className="text-[11.5px] text-[var(--mec-muted)]">
+                    Pull LinkedIn Lead Gen Form submissions automatically for <code>urn:li:organization:{liOrgId || "34716974"}</code> (encrypted with AES-256-GCM).
+                  </div>
+                </div>
+                <StatusPill
+                  tone={liConfig?.linkedin?.enabled ? "done" : "due_soon"}
+                  label={liConfig?.linkedin?.enabled ? "API Connected" : "Not Connected"}
+                />
+              </div>
+
+              {liConfig?.canConfigure ? (
+                <form onSubmit={handleConnectLinkedIn} className="flex flex-col gap-2.5">
+                  <div>
+                    <FieldLabel>LinkedIn OAuth Access Token</FieldLabel>
+                    <div className="flex gap-2">
+                      <Input
+                        type="password"
+                        value={liToken}
+                        onChange={(e) => setLiToken(e.target.value)}
+                        placeholder={
+                          liConfig?.linkedin?.hasToken
+                            ? "Saved (paste new token to replace)"
+                            : "Paste LinkedIn OAuth Access Token..."
+                        }
+                        className="!min-h-[38px] text-[12.5px]"
+                      />
+                      <Button
+                        type="button"
+                        variant="blue"
+                        size="sm"
+                        loading={liBusy}
+                        onClick={() => void handleDiscoverLinkedIn()}
+                      >
+                        Auto-Detect
+                      </Button>
+                    </div>
+                  </div>
+
+                  {liDiscovered.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {liDiscovered.map((org) => (
+                        <button
+                          key={org.organizationId}
+                          type="button"
+                          onClick={() => setLiOrgId(org.organizationId)}
+                          className="rounded-full border border-[#7720E9] bg-[var(--mec-purple-tint)] px-2.5 py-1 text-[11.5px] font-medium text-[#7720E9] cursor-pointer"
+                        >
+                          {org.name} ({org.organizationId})
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                      <FieldLabel>LinkedIn Organization ID</FieldLabel>
+                      <Input
+                        value={liOrgId}
+                        onChange={(e) => setLiOrgId(e.target.value)}
+                        placeholder="34716974"
+                        required
+                        className="!min-h-[38px] text-[12.5px]"
+                      />
+                    </div>
+                    <div>
+                      <FieldLabel>LinkedIn App Client Secret (for Webhook HMAC)</FieldLabel>
+                      <Input
+                        type="password"
+                        value={liClientSecret}
+                        onChange={(e) => setLiClientSecret(e.target.value)}
+                        placeholder={
+                          liConfig?.linkedin?.hasClientSecret
+                            ? "Saved (optional update)"
+                            : "Optional Developer App Secret"
+                        }
+                        className="!min-h-[38px] text-[12.5px]"
+                      />
+                    </div>
+                  </div>
+
+                  {liConfig?.linkedin?.lastError && (
+                    <div className="text-[11.5px] text-[#C62828]">
+                      Last sync note: {liConfig.linkedin.lastError}
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-end gap-2 pt-1">
+                    <Button type="submit" variant="primary" size="sm" loading={liBusy}>
+                      Connect &amp; Sync LinkedIn
+                    </Button>
+                  </div>
+                </form>
+              ) : (
+                <p className="m-0 text-[12px] text-[var(--mec-muted)]">
+                  Communications/ICT Officer, Admin, or Super Admin can connect the LinkedIn Lead Sync API here.
                 </p>
               )}
             </div>
