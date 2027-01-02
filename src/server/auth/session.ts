@@ -129,7 +129,10 @@ export async function getSessionUser(options?: {
   };
 
   if (!options?.allowPendingTwoFactor) {
-    if (mustSetUpTwoFactor(sessionUser)) {
+    if (
+      (sessionUser.totpEnabled && !sessionUser.twoFactorVerified) ||
+      mustSetUpTwoFactor(sessionUser)
+    ) {
       return null;
     }
   }
@@ -144,6 +147,9 @@ export async function requirePageAuth(): Promise<SessionUser> {
   const pending = await getSessionUser({ allowPendingTwoFactor: true });
   if (!pending) {
     redirect("/login");
+  }
+  if (pending.totpEnabled && !pending.twoFactorVerified) {
+    redirect("/2fa-verify");
   }
   if (mustSetUpTwoFactor(pending)) {
     redirect("/2fa-setup");

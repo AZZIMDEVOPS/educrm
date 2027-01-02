@@ -10,6 +10,7 @@ import {
   Input,
   NotificationBanner,
 } from "@/components/ui/primitives";
+import { validateEmailField } from "@/lib/validation";
 
 interface DemoAccount {
   email: string;
@@ -21,8 +22,10 @@ export function LoginForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [emailTouched, setEmailTouched] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const emailError = emailTouched ? validateEmailField(email, true) : null;
 
   async function signIn(url: string, body: Record<string, string>) {
     setError(null);
@@ -120,9 +123,20 @@ export function LoginForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
           </p>
 
           <form
+            noValidate
             onSubmit={(e) => {
               e.preventDefault();
-              signIn("/api/auth/login", { email, password });
+              setEmailTouched(true);
+              const err = validateEmailField(email, true);
+              if (err) {
+                setError(err);
+                return;
+              }
+              if (!password) {
+                setError("Enter your password.");
+                return;
+              }
+              signIn("/api/auth/login", { email: email.trim(), password });
             }}
             className="flex flex-col gap-4"
           >
@@ -134,11 +148,17 @@ export function LoginForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
                 id="email"
                 type="email"
                 autoComplete="email"
+                maxLength={180}
                 required
+                aria-invalid={Boolean(emailError)}
                 value={email}
+                onBlur={() => setEmailTouched(true)}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@moieducentre.ac.ke"
               />
+              {emailError && (
+                <p className="mt-1 mb-0 text-[12px] text-[#C4251D]">{emailError}</p>
+              )}
             </div>
 
             <div>
@@ -149,6 +169,7 @@ export function LoginForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
                 id="password"
                 type="password"
                 autoComplete="current-password"
+                maxLength={128}
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}

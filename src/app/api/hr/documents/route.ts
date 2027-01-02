@@ -7,6 +7,7 @@ import {
   HrRecruitmentError,
   storeHrCandidateDocument,
 } from "@/server/services/hr-recruitment-service";
+import { checkPublicRateLimit, getRealClientIp } from "@/server/security/rate-limit";
 
 export async function POST(req: NextRequest) {
   const user = await getSessionUser();
@@ -15,6 +16,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       { error: "Only authorised HR staff can upload candidate documents." },
       { status: 403 }
+    );
+  }
+
+  const rl = checkPublicRateLimit("api_upload", getRealClientIp(req));
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Upload rate limit reached. Please wait a few minutes and try again." },
+      { status: 429 }
     );
   }
 

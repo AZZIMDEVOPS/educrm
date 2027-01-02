@@ -2,15 +2,30 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { authenticateCredentials } from "@/server/auth/authenticate";
 import { createSession } from "@/server/auth/session";
+import { checkPublicRateLimit, getRealClientIp } from "@/server/security/rate-limit";
 
 const loginSchema = z.object({
-  email: z.string().trim().email("Enter a valid email address."),
-  password: z.string().min(1, "Enter your password."),
+  email: z.string().trim().max(180, "Email address is too long.").email("Enter a valid email address."),
+  password: z.string().min(1, "Enter your password.").max(128, "Password is too long."),
 });
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const ip = getRealClientIp(request);
+    const rl = checkPublicRateLimit("auth_login", ip);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error: `Too many sign-in attempts from this network. Try again in ${Math.ceil(rl.retryAfterSeconds / 60)} minute(s).`,
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rl.retryAfterSeconds) },
+        }
+      );
+    }
+
+    const body = await request.json().catch(() => null);
     const parsed = loginSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(

@@ -14,15 +14,25 @@ import {
   verifyPassword,
 } from "@/server/auth/password";
 import { logAudit } from "@/server/services/audit-service";
+import { checkPublicRateLimit, getRealClientIp } from "@/server/security/rate-limit";
 
 const schema = z.object({
-  currentPassword: z.string().min(1, "Enter your current password."),
-  newPassword: z.string().min(10, "New password must be at least 10 characters."),
-  confirmPassword: z.string().min(1, "Confirm your new password."),
+  currentPassword: z.string().min(1, "Enter your current password.").max(128),
+  newPassword: z.string().min(10, "New password must be at least 10 characters.").max(128),
+  confirmPassword: z.string().min(1, "Confirm your new password.").max(128),
 });
 
 export async function POST(request: Request) {
   try {
+    const ip = getRealClientIp(request);
+    const rl = checkPublicRateLimit("auth_password_change", ip);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: "Too many password change attempts. Please wait a few minutes and try again." },
+        { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+      );
+    }
+
     const actor = await requireApiPermission();
     if (isDemoAccount(actor)) {
       return NextResponse.json(

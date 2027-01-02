@@ -32,9 +32,34 @@ export async function getRequestMeta(): Promise<{
   }
 }
 
+const SENSITIVE_KEY_PATTERN =
+  /password|passwd|secret|token|cookie|authorization|apikey|api_key|privatekey|private_key|totp|credential|sessionid/i;
+
+function redactSensitiveData(value: unknown, depth = 0): unknown {
+  if (depth > 6 || value === null || value === undefined) return value;
+  if (typeof value === "string") {
+    return value.length > 1000 ? `${value.slice(0, 1000)}…` : value;
+  }
+  if (Array.isArray(value)) {
+    return value.slice(0, 50).map((item) => redactSensitiveData(item, depth + 1));
+  }
+  if (typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (SENSITIVE_KEY_PATTERN.test(k)) {
+        out[k] = "[REDACTED]";
+      } else {
+        out[k] = redactSensitiveData(v, depth + 1);
+      }
+    }
+    return out;
+  }
+  return value;
+}
+
 /**
  * Append-only audit log writer (AUD-01, AUD-02, DPA-09).
- * Must be called for every login, family record read, document view, mutation, export, and settings change.
+ * Automatically redacts sensitive credential/token keys before persistence.
  */
 export async function logAudit(entry: AuditEntryInput): Promise<void> {
   const meta =
@@ -49,9 +74,9 @@ export async function logAudit(entry: AuditEntryInput): Promise<void> {
     action: entry.action,
     entityType: entry.entityType,
     entityId: entry.entityId ?? null,
-    beforeJson: entry.beforeJson ?? null,
-    afterJson: entry.afterJson ?? null,
+    beforeJson: redactSensitiveData(entry.beforeJson ?? null),
+    afterJson: redactSensitiveData(entry.afterJson ?? null),
     ipAddress: meta.ipAddress,
-    userAgent: meta.userAgent,
+    userAgent: meta.userAgent ? meta.userAgent.slice(0, 400) : null,
   });
 }

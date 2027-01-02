@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import { getSessionUser } from "@/server/auth/session";
 import { ForbiddenError } from "@/server/services/family-service";
 import {
@@ -6,6 +7,30 @@ import {
   getWebsiteLeadsDashboard,
   ingestWebsiteSubmission,
 } from "@/server/services/website-leads-service";
+import {
+  optionalEmailSchema,
+  optionalPhoneSchema,
+  optionalSafeTextSchema,
+  safeTextSchema,
+} from "@/lib/validation";
+
+const manualWebsiteLeadSchema = z
+  .object({
+    applicantName: safeTextSchema("Applicant name", 2, 160).optional(),
+    fullName: safeTextSchema("Full name", 2, 160).optional(),
+    candidateName: safeTextSchema("Candidate name", 2, 160).optional(),
+    parentName: safeTextSchema("Parent name", 2, 160).optional(),
+    email: optionalEmailSchema,
+    phone: optionalPhoneSchema,
+    message: optionalSafeTextSchema("Message", 2500),
+    originForm: optionalSafeTextSchema("Originating form", 160),
+    interestedClassOrPosition: optionalSafeTextSchema("Interested class or position", 160),
+  })
+  .passthrough()
+  .refine(
+    (v) => Boolean(v.applicantName || v.fullName || v.candidateName || v.parentName || v.email || v.phone),
+    { message: "Provide at least an applicant name, email, or phone number." }
+  );
 
 export async function GET(req: NextRequest) {
   const user = await getSessionUser();
@@ -41,10 +66,14 @@ export async function POST(req: NextRequest) {
 
   try {
     const raw = (await req.json().catch(() => null)) as Record<string, unknown> | null;
-    if (!raw || typeof raw !== "object") {
-      return NextResponse.json({ error: "Invalid submission payload." }, { status: 400 });
+    const parsed = manualWebsiteLeadSchema.safeParse(raw);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message ?? "Invalid submission payload." },
+        { status: 400 }
+      );
     }
-    const created = await ingestWebsiteSubmission(raw, { actor: user });
+    const created = await ingestWebsiteSubmission(raw!, { actor: user });
     const data = await getWebsiteLeadsDashboard(user);
     return NextResponse.json({ ok: true, created, data }, { status: 201 });
   } catch (err) {

@@ -939,10 +939,6 @@ export async function getMyDayData(
 }
 
 export async function acknowledgeInAppAlert(alertId: string, actor: SessionUser) {
-  if (!hasCapability(actor.role, "my_day.view")) {
-    throw new ForbiddenError("You do not have permission to acknowledge alerts.");
-  }
-
   const [existing] = await db
     .select()
     .from(inAppAlerts)
@@ -953,7 +949,9 @@ export async function acknowledgeInAppAlert(alertId: string, actor: SessionUser)
 
   const isTeamLead =
     actor.role === "super_admin" || actor.role === "head_of_admissions";
-  if (!isTeamLead && existing.recipientUserId !== actor.id) {
+  const isRecipient =
+    existing.recipientUserId === actor.id || existing.recipientRole === actor.role;
+  if (!isTeamLead && !isRecipient) {
     throw new ForbiddenError("You can only acknowledge your own alerts.");
   }
 

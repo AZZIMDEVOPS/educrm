@@ -22,6 +22,11 @@ const DEFAULT_BUCKETS = {
   instagram_bio: { maxRequests: 40, windowMs: 15 * 60 * 1000 },
   linkedin_cta: { maxRequests: 40, windowMs: 15 * 60 * 1000 },
   tiktok_bio: { maxRequests: 40, windowMs: 15 * 60 * 1000 },
+  auth_login: { maxRequests: 20, windowMs: 15 * 60 * 1000 },
+  auth_password_change: { maxRequests: 10, windowMs: 15 * 60 * 1000 },
+  auth_2fa: { maxRequests: 15, windowMs: 15 * 60 * 1000 },
+  api_upload: { maxRequests: 45, windowMs: 15 * 60 * 1000 },
+  api_export: { maxRequests: 30, windowMs: 15 * 60 * 1000 },
 } satisfies Record<string, BucketConfig>;
 
 export type PublicRateLimitBucket = keyof typeof DEFAULT_BUCKETS;

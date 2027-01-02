@@ -153,7 +153,7 @@ export function Input({
   return (
     <input
       {...props}
-      className={`w-full min-h-[44px] px-3.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[14px] text-[var(--mec-ink)] placeholder:text-[var(--mec-muted)]/75 transition-colors hover:border-[#2457C5]/45 focus:border-[#2457C5] ${className}`}
+      className={`w-full min-h-[44px] px-3.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[14px] text-[var(--mec-ink)] placeholder:text-[var(--mec-muted)]/75 transition-colors hover:border-[#2457C5]/45 focus:border-[#2457C5] aria-[invalid=true]:border-[#C4251D] ${className}`}
     />
   );
 }
@@ -165,7 +165,7 @@ export function Textarea({
   return (
     <textarea
       {...props}
-      className={`w-full min-h-[96px] px-3.5 py-2.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[14px] text-[var(--mec-ink)] placeholder:text-[var(--mec-muted)]/75 transition-colors hover:border-[#2457C5]/45 focus:border-[#2457C5] ${className}`}
+      className={`w-full min-h-[96px] px-3.5 py-2.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[14px] text-[var(--mec-ink)] placeholder:text-[var(--mec-muted)]/75 transition-colors hover:border-[#2457C5]/45 focus:border-[#2457C5] aria-[invalid=true]:border-[#C4251D] ${className}`}
     />
   );
 }
@@ -178,7 +178,7 @@ export function Select({
   return (
     <select
       {...props}
-      className={`w-full min-h-[44px] px-3.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[14px] text-[var(--mec-ink)] transition-colors hover:border-[#2457C5]/45 focus:border-[#2457C5] ${className}`}
+      className={`w-full min-h-[44px] px-3.5 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[14px] text-[var(--mec-ink)] transition-colors hover:border-[#2457C5]/45 focus:border-[#2457C5] aria-[invalid=true]:border-[#C4251D] ${className}`}
     >
       {children}
     </select>

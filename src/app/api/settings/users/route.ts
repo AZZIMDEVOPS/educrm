@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
-import { users } from "@/db/schema";
+import { sessions, users } from "@/db/schema";
 import { requireApiPermission } from "@/server/auth/session";
 import { isDemoAccount } from "@/server/auth/demo-access";
 import { hashPassword, validatePasswordPolicy } from "@/server/auth/password";
@@ -13,8 +13,8 @@ import {
 } from "@/server/services/user-service";
 
 const createUserSchema = z.object({
-  name: z.string().trim().min(2, "Enter the staff member's full name."),
-  email: z.string().trim().email("Enter a valid email address."),
+  name: z.string().trim().min(2, "Enter the staff member's full name.").max(160),
+  email: z.string().trim().max(180).email("Enter a valid email address."),
   role: z.enum([
     "super_admin",
     "head_of_admissions",
@@ -24,8 +24,8 @@ const createUserSchema = z.object({
     "front_office",
     "hr_officer",
   ]),
-  password: z.string().min(10, "Temporary password must be at least 10 characters."),
-  sectionSlugs: z.array(z.string()).optional().default([]),
+  password: z.string().min(10, "Temporary password must be at least 10 characters.").max(128),
+  sectionSlugs: z.array(z.string().max(40)).max(10).optional().default([]),
 });
 
 const patchUserSchema = z.object({
@@ -177,6 +177,24 @@ export async function PATCH(request: Request) {
       );
     }
 
+    // Prevent locking out the institution by demoting/deactivating the last active Super Admin
+    if (
+      before.role === "super_admin" &&
+      ((parsed.data.role && parsed.data.role !== "super_admin") ||
+        parsed.data.status === "deactivated")
+    ) {
+      const otherAdmins = await db
+        .select({ id: users.id })
+        .from(users)
+        .where(and(eq(users.role, "super_admin"), eq(users.status, "active")));
+      if (otherAdmins.length <= 1) {
+        return NextResponse.json(
+          { error: "Cannot demote or deactivate the only active Super Admin account." },
+          { status: 400 }
+        );
+      }
+    }
+
     if (parsed.data.status === "deactivated" || parsed.data.reassignToUserId) {
       try {
         const res = await reassignAndOptionallyDeactivateUser({
@@ -185,6 +203,9 @@ export async function PATCH(request: Request) {
           reassignToUserId: parsed.data.reassignToUserId,
           actor,
         });
+        if (parsed.data.status === "deactivated") {
+          await db.delete(sessions).where(eq(sessions.userId, parsed.data.id));
+        }
         const [updated] = await db
           .select({
             id: users.id,
@@ -227,6 +248,19 @@ export async function PATCH(request: Request) {
         totpEnabled: users.totpEnabled,
       });
 
+    // Revoke all active sessions whenever a user's role or active status changes (prevents privilege carryover)
+    let sessionsRevoked = 0;
+    if (
+      (parsed.data.role && parsed.data.role !== before.role) ||
+      (parsed.data.status && parsed.data.status !== before.status)
+    ) {
+      const removed = await db
+        .delete(sessions)
+        .where(eq(sessions.userId, updated.id))
+        .returning({ id: sessions.id });
+      sessionsRevoked = removed.length;
+    }
+
     await logAudit({
       userId: actor.id,
       userEmail: actor.email,
@@ -243,6 +277,7 @@ export async function PATCH(request: Request) {
         role: updated.role,
         status: updated.status,
         sectionSlugs: updated.sectionSlugs,
+        sessionsRevoked,
       },
     });
 

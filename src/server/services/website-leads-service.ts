@@ -9,6 +9,7 @@ import {
   families,
   grades,
   guardians,
+  inAppAlerts,
   intakes,
   leadTransferHistory,
   sections,
@@ -690,6 +691,25 @@ export async function routeWebsiteLeadToDestination(
         notes: `Synced to HR Staff Applications (${res.applicationCode})`,
       });
 
+      await db
+        .insert(inAppAlerts)
+        .values([
+          {
+            recipientRole: "hr_officer",
+            recipientUserId: hrUser?.id ?? null,
+            kind: "hr_staff_application",
+            message: `New Staff Application: ${lead.applicantName} (${lead.interestedClassOrPosition || "Vacancy"}) — ${res.applicationCode}`,
+            dedupeKey: `web_hr_app_${lead.id}_hr`,
+          },
+          {
+            recipientRole: "head_of_admissions",
+            kind: "hr_staff_application",
+            message: `New Staff Application: ${lead.applicantName} (${lead.interestedClassOrPosition || "Vacancy"}) — ${res.applicationCode}`,
+            dedupeKey: `web_hr_app_${lead.id}_admin`,
+          },
+        ])
+        .onConflictDoNothing();
+
       return {
         status: "Synced",
         processingStatus: "synced",
@@ -759,6 +779,25 @@ export async function routeWebsiteLeadToDestination(
         notes: `Synced to HR Talent Pool (${cand.candidateCode})`,
       });
 
+      await db
+        .insert(inAppAlerts)
+        .values([
+          {
+            recipientRole: "hr_officer",
+            recipientUserId: hrUser?.id ?? null,
+            kind: "hr_talent_pool",
+            message: `New Talent Pool profile: ${lead.applicantName} (${lead.interestedClassOrPosition || classified.specialisation || "General"}) — ${cand.candidateCode}`,
+            dedupeKey: `web_hr_tp_${lead.id}_hr`,
+          },
+          {
+            recipientRole: "head_of_admissions",
+            kind: "hr_talent_pool",
+            message: `New Talent Pool profile: ${lead.applicantName} (${lead.interestedClassOrPosition || classified.specialisation || "General"}) — ${cand.candidateCode}`,
+            dedupeKey: `web_hr_tp_${lead.id}_admin`,
+          },
+        ])
+        .onConflictDoNothing();
+
       return {
         status: "Synced",
         processingStatus: "synced",
@@ -813,6 +852,19 @@ export async function routeWebsiteLeadToDestination(
       performedByName: performerName,
       notes: `Synced to ${destinationModule} (${created.reference})`,
     });
+
+    await db
+      .insert(inAppAlerts)
+      .values({
+        recipientRole: "admissions_officer",
+        recipientUserId: created.ownerId ?? null,
+        familyId: created.familyId,
+        applicationId: created.applicationId,
+        kind: "website_lead",
+        message: `New website ${destinationModule.replace(/_/g, " ")}: ${lead.applicantName} (${created.reference})`,
+        dedupeKey: `web_adm_${lead.id}`,
+      })
+      .onConflictDoNothing();
 
     return {
       status: "Synced",

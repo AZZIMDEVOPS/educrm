@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import { getSessionUser } from "@/server/auth/session";
 import { ForbiddenError } from "@/server/services/family-service";
 import {
@@ -6,6 +7,30 @@ import {
   getInterviewTracker,
   saveInterviewTracker,
 } from "@/server/services/interview-tracker-service";
+import { safeTextSchema } from "@/lib/validation";
+
+const trackerActionSchema = z.discriminatedUnion("action", [
+  z.object({
+    action: z.literal("set_cell"),
+    rowId: safeTextSchema("Row ID", 1, 60),
+    periodId: safeTextSchema("Period ID", 1, 60),
+    value: z.coerce.number().int().min(0, "Count cannot be negative.").max(9999),
+  }),
+  z.object({
+    action: z.literal("increment"),
+    rowId: safeTextSchema("Row ID", 1, 60),
+    periodId: safeTextSchema("Period ID", 1, 60),
+    delta: z.coerce.number().int().min(1).max(500).default(1),
+  }),
+  z.object({
+    action: z.literal("add_period"),
+    label: safeTextSchema("Date period label", 2, 60),
+  }),
+  z.object({
+    action: z.literal("update_title"),
+    title: safeTextSchema("Report title", 3, 140),
+  }),
+]);
 
 export async function GET() {
   const user = await getSessionUser();
@@ -30,32 +55,34 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
 
   try {
-    const current = await getInterviewTracker(user);
-    const body = (await req.json()) as Record<string, unknown>;
-    const action = String(body.action ?? "");
+    const raw = await req.json().catch(() => null);
+    const parsed = trackerActionSchema.safeParse(raw);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message ?? "Invalid interview tracker request." },
+        { status: 400 }
+      );
+    }
 
-    if (action === "set_cell") {
-      const rowId = String(body.rowId ?? "");
-      const periodId = String(body.periodId ?? "");
-      const value = Math.max(0, Math.min(9999, Math.floor(Number(body.value ?? 0) || 0)));
+    const current = await getInterviewTracker(user);
+    const body = parsed.data;
+
+    if (body.action === "set_cell") {
       const nextRows = current.rows.map((r) =>
-        r.id === rowId ? { ...r, counts: { ...r.counts, [periodId]: value } } : r
+        r.id === body.rowId ? { ...r, counts: { ...r.counts, [body.periodId]: body.value } } : r
       );
       const saved = await saveInterviewTracker({ ...current, rows: nextRows }, user);
       return NextResponse.json({ data: saved, canEdit: true });
     }
 
-    if (action === "increment") {
-      const rowId = String(body.rowId ?? "");
-      const periodId = String(body.periodId ?? "");
-      const delta = Math.max(1, Math.min(500, Math.floor(Number(body.delta ?? 1) || 1)));
+    if (body.action === "increment") {
       const nextRows = current.rows.map((r) =>
-        r.id === rowId
+        r.id === body.rowId
           ? {
               ...r,
               counts: {
                 ...r.counts,
-                [periodId]: Math.min(9999, (r.counts[periodId] ?? 0) + delta),
+                [body.periodId]: Math.min(9999, (r.counts[body.periodId] ?? 0) + body.delta),
               },
             }
           : r
@@ -64,11 +91,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ data: saved, canEdit: true });
     }
 
-    if (action === "add_period") {
-      const label = String(body.label ?? "").trim().toUpperCase();
-      if (label.length < 2) {
-        return NextResponse.json({ error: "Enter a date period label (e.g. 1ST - 15TH JAN)." }, { status: 400 });
-      }
+    if (body.action === "add_period") {
+      const label = body.label.toUpperCase();
       const id = `p${Date.now()}`;
       const nextPeriods = [...current.periods, { id, label }];
       const nextRows = current.rows.map((r) => ({
@@ -82,16 +106,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ data: saved, canEdit: true });
     }
 
-    if (action === "update_title") {
-      const title = String(body.title ?? "").trim();
-      if (!title) {
-        return NextResponse.json({ error: "Enter a report title." }, { status: 400 });
-      }
-      const saved = await saveInterviewTracker({ ...current, title }, user);
-      return NextResponse.json({ data: saved, canEdit: true });
-    }
-
-    return NextResponse.json({ error: "Unknown interview tracker action." }, { status: 400 });
+    const saved = await saveInterviewTracker({ ...current, title: body.title }, user);
+    return NextResponse.json({ data: saved, canEdit: true });
   } catch (err) {
     if (err instanceof ForbiddenError) {
       return NextResponse.json({ error: err.message }, { status: 403 });

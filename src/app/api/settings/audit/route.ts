@@ -5,6 +5,8 @@ import { auditLogs } from "@/db/schema";
 import { requireApiPermission } from "@/server/auth/session";
 import { hasCapability } from "@/server/auth/rbac";
 import { logAudit } from "@/server/services/audit-service";
+import { safeCsvCell } from "@/lib/validation";
+import { checkPublicRateLimit, getRealClientIp } from "@/server/security/rate-limit";
 
 export async function GET(request: Request) {
   try {
@@ -19,6 +21,15 @@ export async function GET(request: Request) {
         { error: "Only Super Admin can export the audit log." },
         { status: 403 }
       );
+    }
+    if (isExport) {
+      const rl = checkPublicRateLimit("api_export", getRealClientIp(request));
+      if (!rl.allowed) {
+        return NextResponse.json(
+          { error: "Export rate limit reached. Please try again in a few minutes." },
+          { status: 429 }
+        );
+      }
     }
 
     const conditions = [];
@@ -66,7 +77,7 @@ export async function GET(request: Request) {
             r.entityId ?? "",
             r.ipAddress ?? "",
           ]
-            .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+            .map((v) => safeCsvCell(v))
             .join(",")
         )
         .join("\n");

@@ -707,45 +707,60 @@ export function AppShell({
                       </div>
                     ) : (
                       <ul className="m-0 p-0 list-none max-h-[320px] overflow-y-auto divide-y divide-[var(--mec-line)]">
-                        {alerts.map((a) => (
-                          <li key={a.id} className="px-4 py-3 flex items-start justify-between gap-2.5">
-                            <div className="min-w-0 flex-1">
-                              <p className="m-0 text-[12.5px] leading-[18px] text-[var(--mec-ink)]">
-                                {a.familyId ? (
-                                  <Link
-                                    href={`/families/${a.familyId}`}
-                                    className="text-[var(--mec-ink)] hover:text-[#2457C5] no-underline"
-                                  >
-                                    {a.message}
-                                  </Link>
-                                ) : (
-                                  a.message
-                                )}
-                              </p>
-                              <div className="mt-1 text-[11px] text-[var(--mec-muted)]">
-                                {formatDateTimeNairobi(a.createdAt)}
+                        {alerts.map((a) => {
+                          const targetHref = a.familyId
+                            ? `/families/${a.familyId}`
+                            : a.kind === "hr_talent_pool"
+                              ? "/hr/talent-pool"
+                              : a.kind === "hr_staff_application"
+                                ? "/hr/staff-applications"
+                                : a.kind === "website_lead"
+                                  ? "/website-leads"
+                                  : a.kind === "security_alert"
+                                    ? "/account"
+                                    : null;
+                          return (
+                            <li key={a.id} className="px-4 py-3 flex items-start justify-between gap-2.5">
+                              <div className="min-w-0 flex-1">
+                                <p className="m-0 text-[12.5px] leading-[18px] text-[var(--mec-ink)]">
+                                  {targetHref ? (
+                                    <Link
+                                      href={targetHref}
+                                      onClick={() => setAlertsOpen(false)}
+                                      className="text-[var(--mec-ink)] hover:text-[#2457C5] no-underline"
+                                    >
+                                      {a.message}
+                                    </Link>
+                                  ) : (
+                                    a.message
+                                  )}
+                                </p>
+                                <div className="mt-1 text-[11px] text-[var(--mec-muted)]">
+                                  {formatDateTimeNairobi(a.createdAt)}
+                                </div>
                               </div>
-                            </div>
-                            <button
-                              type="button"
-                              disabled={ackingId === a.id}
-                              onClick={() => void handleAckAlert(a.id)}
-                              title="Mark as read"
-                              aria-label="Mark notification as read"
-                              className="inline-flex items-center justify-center w-7 h-7 rounded-[8px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] text-[var(--mec-muted)] hover:text-[#2457C5] hover:border-[#2457C5]/40 cursor-pointer shrink-0 disabled:opacity-50"
-                            >
-                              <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                            </button>
-                          </li>
-                        ))}
+                              <button
+                                type="button"
+                                disabled={ackingId === a.id}
+                                onClick={() => void handleAckAlert(a.id)}
+                                title="Mark as read"
+                                aria-label="Mark notification as read"
+                                className="inline-flex items-center justify-center w-7 h-7 rounded-[8px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] text-[var(--mec-muted)] hover:text-[#2457C5] hover:border-[#2457C5]/40 cursor-pointer shrink-0 disabled:opacity-50"
+                              >
+                                <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                              </button>
+                            </li>
+                          );
+                        })}
                       </ul>
                     )}
                     <div className="px-4 py-2.5 border-t border-[var(--mec-line)] bg-[var(--mec-surface-subtle)]">
                       <Link
-                        href="/my-day"
+                        href={homeHref}
+                        onClick={() => setAlertsOpen(false)}
                         className="text-[12px] font-medium text-[#2457C5] hover:underline no-underline"
                       >
-                        View all in My day
+                        Open dashboard
                       </Link>
                     </div>
                   </div>

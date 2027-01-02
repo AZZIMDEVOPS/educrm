@@ -26,8 +26,7 @@ export default async function AuthenticatedLayout({
     hasCapability(user.role, "family.view_own_entries");
   const canCreateEnquiry =
     isDataInputRole(user.role) && hasCapability(user.role, "enquiry.create");
-  const canSeeAlerts =
-    isDataInputRole(user.role) && hasCapability(user.role, "my_day.view");
+  const canSeeAlerts = true;
 
   let alerts: ShellAlertItem[] = [];
   let totalAlertsCount = 0;
@@ -40,9 +39,13 @@ export default async function AuthenticatedLayout({
       canFilterTeam
         ? or(
             eq(inAppAlerts.recipientRole, "head_of_admissions"),
+            eq(inAppAlerts.recipientRole, user.role),
             eq(inAppAlerts.recipientUserId, user.id)
           )!
-        : eq(inAppAlerts.recipientUserId, user.id)
+        : or(
+            eq(inAppAlerts.recipientRole, user.role),
+            eq(inAppAlerts.recipientUserId, user.id)
+          )!
     );
 
     const [countRows, alertRows] = await Promise.all([

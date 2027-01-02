@@ -1,10 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import { db } from "@/db";
 import { systemSettings } from "@/db/schema";
 import { getSessionUser } from "@/server/auth/session";
 import { logAudit } from "@/server/services/audit-service";
 import { getCurrentEmailDeliveryStatus } from "@/server/services/mailbox-connection-service";
 import { getQuietHoursConfig } from "@/server/services/quiet-hours";
+
+const hhmmSchema = z
+  .string()
+  .trim()
+  .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use 24-hour HH:MM format (00:00 to 23:59).");
+
+const quietHoursSchema = z.object({
+  start: hhmmSchema.optional(),
+  end: hhmmSchema.optional(),
+  pauseOnHolidays: z.boolean().optional(),
+  pauseOnSundays: z.boolean().optional(),
+});
 
 export async function GET() {
   const user = await getSessionUser();
@@ -27,15 +40,21 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  const body = await req.json();
+  const raw = await req.json().catch(() => null);
+  const parsed = quietHoursSchema.safeParse(raw);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message ?? "Invalid quiet hours configuration." },
+      { status: 400 }
+    );
+  }
+
   const prev = await getQuietHoursConfig();
   const next = {
-    start: typeof body.start === "string" && /^\d{2}:\d{2}$/.test(body.start) ? body.start : prev.start,
-    end: typeof body.end === "string" && /^\d{2}:\d{2}$/.test(body.end) ? body.end : prev.end,
-    pauseOnHolidays:
-      typeof body.pauseOnHolidays === "boolean" ? body.pauseOnHolidays : prev.pauseOnHolidays,
-    pauseOnSundays:
-      typeof body.pauseOnSundays === "boolean" ? body.pauseOnSundays : prev.pauseOnSundays,
+    start: parsed.data.start ?? prev.start,
+    end: parsed.data.end ?? prev.end,
+    pauseOnHolidays: parsed.data.pauseOnHolidays ?? prev.pauseOnHolidays,
+    pauseOnSundays: parsed.data.pauseOnSundays ?? prev.pauseOnSundays,
   };
 
   await db

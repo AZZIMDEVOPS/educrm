@@ -17,6 +17,7 @@ import { DocumentRulesCard } from "./DocumentRulesCard";
 import { ClocksAndTemplatesCards } from "./ClocksAndTemplatesCards";
 import { MailboxSettingsPanel } from "./MailboxSettingsPanel";
 import { SocialSettingsPanel } from "./SocialSettingsPanel";
+import { ActiveSessionsPanel } from "./ActiveSessionsPanel";
 import { MessagingSettingsPanel } from "@/components/messaging/MessagingSettingsPanel";
 import { formatWorkingHoursSummary } from "@/lib/format";
 
@@ -729,6 +730,8 @@ export function SettingsClient({
         </Card>
       )}
 
+      {tab === "users" && canManageUsers && <ActiveSessionsPanel />}
+
       {/* TAB 2: CAPACITY */}
       {tab === "capacity" && canManagePipeline && (
         <Card>
@@ -1060,6 +1063,28 @@ export function SettingsClient({
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1 mr-1">
+                {[
+                  { label: "All", value: "" },
+                  { label: "Auth & Logins", value: "auth." },
+                  { label: "Users & Roles", value: "user." },
+                  { label: "Exports", value: "export" },
+                  { label: "HR", value: "hr." },
+                ].map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => setAuditQuery(preset.value)}
+                    className={`min-h-[34px] px-2.5 rounded-[8px] text-[12px] font-medium border cursor-pointer transition-colors ${
+                      auditQuery === preset.value
+                        ? "bg-[#2457C5] text-white border-[#2457C5]"
+                        : "bg-white text-[#777777] border-[#E8E8ED] hover:border-[#2457C5]/40 hover:text-[#1D1D1F]"
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
               <div className="relative">
                 <Search className="w-4 h-4 text-[#777777] absolute left-3 top-1/2 -translate-y-1/2" />
                 <Input

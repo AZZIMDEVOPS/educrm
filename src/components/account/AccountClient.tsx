@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { KeyRound, ShieldCheck } from "lucide-react";
+import { Check, KeyRound, ShieldCheck } from "lucide-react";
 import { Button, Card, Input, StatusPill } from "@/components/ui/primitives";
+import { evaluatePasswordStrength } from "@/lib/validation";
 
 interface AccountClientProps {
   userName: string;
@@ -28,10 +29,23 @@ export function AccountClient({
     type: "ok" | "err";
     text: string;
   } | null>(null);
+  const strength = evaluatePasswordStrength(newPassword);
+  const confirmMismatch = confirmPassword.length > 0 && confirmPassword !== newPassword;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setFeedback(null);
+    if (!strength.valid) {
+      setFeedback({
+        type: "err",
+        text: strength.message ?? "Choose a stronger password meeting all requirements below.",
+      });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setFeedback({ type: "err", text: "New password and confirmation do not match." });
+      return;
+    }
     setSaving(true);
     try {
       const res = await fetch("/api/auth/change-password", {
@@ -98,7 +112,8 @@ export function AccountClient({
           </h2>
         </div>
         <p className="text-[13px] text-[#777777] mt-0.5 mb-5">
-          Minimum 10 characters. Changing your password signs out all other devices immediately.
+          Minimum 10 characters with uppercase, lowercase, number, and symbol. Changing your
+          password signs out all other devices immediately.
         </p>
 
         {feedback && (
@@ -144,10 +159,33 @@ export function AccountClient({
               type="password"
               autoComplete="new-password"
               minLength={10}
+              maxLength={128}
               required
+              aria-invalid={newPassword.length > 0 && !strength.valid}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
             />
+            {newPassword.length > 0 && (
+              <ul className="mt-2 mb-0 p-0 list-none grid grid-cols-1 sm:grid-cols-2 gap-1 text-[12px]">
+                {[
+                  { ok: strength.minLength, label: "10–128 characters" },
+                  { ok: strength.hasUpper, label: "Uppercase letter (A–Z)" },
+                  { ok: strength.hasLower, label: "Lowercase letter (a–z)" },
+                  { ok: strength.hasNumber, label: "Number (0–9)" },
+                  { ok: strength.hasSymbol, label: "Special character (!@#$%)" },
+                ].map((r) => (
+                  <li
+                    key={r.label}
+                    className={`flex items-center gap-1.5 ${
+                      r.ok ? "text-[#17613F]" : "text-[#777777]"
+                    }`}
+                  >
+                    <Check className={`w-3.5 h-3.5 ${r.ok ? "opacity-100" : "opacity-30"}`} aria-hidden="true" />
+                    <span>{r.label}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <div>
@@ -162,10 +200,17 @@ export function AccountClient({
               type="password"
               autoComplete="new-password"
               minLength={10}
+              maxLength={128}
               required
+              aria-invalid={confirmMismatch}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
             />
+            {confirmMismatch && (
+              <p className="mt-1 mb-0 text-[12px] text-[#C4251D]">
+                Passwords do not match.
+              </p>
+            )}
           </div>
 
           <div>

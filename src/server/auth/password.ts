@@ -8,21 +8,46 @@ const SCRYPT_P = 1;
 const COMMON_WEAK_PASSWORDS = new Set([
   "password123",
   "password1234",
+  "password123!",
   "1234567890",
+  "123456789012",
   "qwertyuiop",
+  "qwerty1234!",
   "admin12345",
+  "admin@12345",
   "mecone1234",
   "moi1234567",
+  "moieducentre",
+  "moieducentre1",
+  "moieducentre2027",
   "welcome123",
+  "welcome@123",
   "letmein123",
+  "changeme123!",
 ]);
 
 export function validatePasswordPolicy(password: string): string | null {
   if (password.length < 10) {
     return "Password must be at least 10 characters long.";
   }
-  if (COMMON_WEAK_PASSWORDS.has(password.toLowerCase())) {
-    return "This password is too common. Choose a stronger password.";
+  if (password.length > 128) {
+    return "Password must be 128 characters or fewer.";
+  }
+  if (!/[a-z]/.test(password)) {
+    return "Password must include at least one lowercase letter.";
+  }
+  if (!/[A-Z]/.test(password)) {
+    return "Password must include at least one uppercase letter.";
+  }
+  if (!/[0-9]/.test(password)) {
+    return "Password must include at least one number.";
+  }
+  if (!/[^A-Za-z0-9]/.test(password)) {
+    return "Password must include at least one special character (for example ! @ # $ % & *).";
+  }
+  const low = password.toLowerCase();
+  if (COMMON_WEAK_PASSWORDS.has(low) || low.includes("password")) {
+    return "This password is too common. Choose a stronger, unique password.";
   }
   return null;
 }

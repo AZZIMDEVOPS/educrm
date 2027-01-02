@@ -25,6 +25,7 @@ import { normalisePhone } from "@/lib/format";
 import type { UserRole } from "@/server/auth/rbac";
 import type { SessionUser } from "@/server/auth/session";
 import { decryptBuffer, encryptBuffer } from "@/server/crypto/file-crypto";
+import { assertSafeUploadedFile } from "@/server/security/file-guard";
 import { logAudit } from "./audit-service";
 import { getUploadsDir, resolveSafeUploadPath } from "./document-service";
 import { ForbiddenError, NotFoundError } from "./family-service";
@@ -156,6 +157,14 @@ export async function storeHrCandidateDocument(params: {
   if (!mimeType) {
     throw new HrRecruitmentError(
       "Unsupported file format. Upload a PDF, DOCX, DOC, JPG, or PNG file.",
+      400
+    );
+  }
+  try {
+    assertSafeUploadedFile(params.originalFilename, params.buffer, mimeType);
+  } catch (err) {
+    throw new HrRecruitmentError(
+      err instanceof Error ? err.message : "File rejected by security scanner.",
       400
     );
   }

@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { users } from "@/db/schema";
+import { auditLogs, inAppAlerts, users } from "@/db/schema";
 import { verifyPassword } from "./password";
 import {
   UserRole,
@@ -8,7 +8,7 @@ import {
   requiresMandatoryTwoFactor,
 } from "./rbac";
 import { isDemoAccount } from "./demo-access";
-import { logAudit } from "@/server/services/audit-service";
+import { getRequestMeta, logAudit } from "@/server/services/audit-service";
 
 export const MAX_FAILED_LOGIN_ATTEMPTS = 5;
 export const LOCKOUT_DURATION_MINUTES = 15;
@@ -117,6 +117,15 @@ export async function authenticateCredentials(
     };
   }
 
+  const priorFailedCount = user.failedLoginCount;
+  const reqMeta = await getRequestMeta();
+  const [prevLogin] = await db
+    .select({ ipAddress: auditLogs.ipAddress })
+    .from(auditLogs)
+    .where(and(eq(auditLogs.userId, user.id), eq(auditLogs.action, "auth.login")))
+    .orderBy(desc(auditLogs.createdAt))
+    .limit(1);
+
   await db
     .update(users)
     .set({
@@ -128,7 +137,7 @@ export async function authenticateCredentials(
     .where(eq(users.id, user.id));
 
   const role = user.role as UserRole;
-  const needs2faVerify = false;
+  const needs2faVerify = Boolean(user.totpEnabled);
   const needs2faSetup = requiresMandatoryTwoFactor(role) && !user.totpEnabled;
 
   await logAudit({
@@ -140,6 +149,28 @@ export async function authenticateCredentials(
     entityId: user.id,
     afterJson: { needs2faVerify, needs2faSetup },
   });
+
+  // Notify user on suspicious sign-in (new IP address or sign-in after prior failed attempts)
+  const isNewIp =
+    Boolean(prevLogin?.ipAddress && reqMeta.ipAddress) &&
+    prevLogin!.ipAddress !== reqMeta.ipAddress &&
+    reqMeta.ipAddress !== "127.0.0.1" &&
+    reqMeta.ipAddress !== "::1";
+  if (isNewIp || priorFailedCount >= 2) {
+    const alertMsg = isNewIp
+      ? `New sign-in detected from IP ${reqMeta.ipAddress}. If this wasn't you, change your password immediately.`
+      : `Successful sign-in after ${priorFailedCount} failed password attempt${priorFailedCount === 1 ? "" : "s"}. Review your account security if unexpected.`;
+    await db
+      .insert(inAppAlerts)
+      .values({
+        recipientRole: role,
+        recipientUserId: user.id,
+        kind: "security_alert",
+        message: alertMsg,
+        dedupeKey: `sec_login_${user.id}_${now.getTime()}`,
+      })
+      .onConflictDoNothing();
+  }
 
   const nextUrl = needs2faVerify
     ? "/2fa-verify"

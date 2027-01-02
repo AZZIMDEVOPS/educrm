@@ -5,6 +5,8 @@ import {
   uploadApplicationDocument,
 } from "@/server/services/document-service";
 import { ForbiddenError, NotFoundError } from "@/server/services/family-service";
+import { checkPublicRateLimit, getRealClientIp } from "@/server/security/rate-limit";
+import { z } from "zod";
 
 export async function POST(
   req: NextRequest,
@@ -13,7 +15,18 @@ export async function POST(
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
 
+  const rl = checkPublicRateLimit("api_upload", getRealClientIp(req));
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Upload rate limit reached. Please wait a few minutes and try again." },
+      { status: 429 }
+    );
+  }
+
   const { id: familyId } = await context.params;
+  if (!z.string().uuid().safeParse(familyId).success) {
+    return NextResponse.json({ error: "Invalid family identifier." }, { status: 400 });
+  }
 
   let formData: FormData;
   try {
@@ -26,9 +39,12 @@ export async function POST(
   const documentTypeId = String(formData.get("documentTypeId") ?? "").trim();
   const file = formData.get("file");
 
-  if (!applicationId || !documentTypeId) {
+  if (
+    !z.string().uuid().safeParse(applicationId).success ||
+    !z.string().uuid().safeParse(documentTypeId).success
+  ) {
     return NextResponse.json(
-      { error: "applicationId and documentTypeId are required." },
+      { error: "Valid applicationId and documentTypeId are required." },
       { status: 400 }
     );
   }

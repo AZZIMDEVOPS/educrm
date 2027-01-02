@@ -12,6 +12,7 @@ import {
   users,
 } from "@/db/schema";
 import { encryptBuffer, decryptBuffer } from "@/server/crypto/file-crypto";
+import { assertSafeUploadedFile } from "@/server/security/file-guard";
 import type { SessionUser } from "@/server/auth/session";
 import { logAudit } from "./audit-service";
 import { evaluateFamilyAccess, ForbiddenError, NotFoundError } from "./family-service";
@@ -287,6 +288,13 @@ export async function storeApplicationDocument(params: {
   const realMime = detectRealMimeType(params.buffer);
   if (!realMime) {
     throw new DocumentFileError("Only PDF, JPG, and PNG files are accepted.");
+  }
+  try {
+    assertSafeUploadedFile(params.originalFilename, params.buffer, realMime);
+  } catch (err) {
+    throw new DocumentFileError(
+      err instanceof Error ? err.message : "File rejected by security check."
+    );
   }
 
   const [app] = await db
