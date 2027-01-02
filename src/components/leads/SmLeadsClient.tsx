@@ -148,6 +148,36 @@ export function SmLeadsClient({
   const [liBusy, setLiBusy] = useState(false);
   const [copiedLiCta, setCopiedLiCta] = useState(false);
   const [copiedLiWebhook, setCopiedLiWebhook] = useState(false);
+  const [ttConfig, setTtConfig] = useState<{
+    tiktokHandle: string;
+    tiktokUrl: string;
+    adsManagerUrl: string;
+    businessCenterUrl: string;
+    bioCaptureUrl: string;
+    webhookCallbackUrl: string;
+    signingSecretConfigured: boolean;
+    canConfigure: boolean;
+    tiktok: {
+      enabled: boolean;
+      pageName: string | null;
+      advertiserId: string | null;
+      appId: string | null;
+      hasToken: boolean;
+      hasAppSecret: boolean;
+      lastSuccessAt: string | null;
+      lastError: string | null;
+    } | null;
+  } | null>(null);
+  const [ttToken, setTtToken] = useState("");
+  const [ttAdvertiserId, setTtAdvertiserId] = useState("");
+  const [ttAppId, setTtAppId] = useState("");
+  const [ttAppSecret, setTtAppSecret] = useState("");
+  const [ttDiscovered, setTtDiscovered] = useState<
+    Array<{ advertiserId: string; advertiserName: string }>
+  >([]);
+  const [ttBusy, setTtBusy] = useState(false);
+  const [copiedTtBio, setCopiedTtBio] = useState(false);
+  const [copiedTtWebhook, setCopiedTtWebhook] = useState(false);
   const [capPlatform, setCapPlatform] = useState<SmPlatform>("instagram");
   const [capCampaign, setCapCampaign] = useState("@moieducentre");
   const [capName, setCapName] = useState("");
@@ -373,6 +403,89 @@ export function SmLeadsClient({
     }
   }
 
+  async function loadTtConfig() {
+    const res = await fetch("/api/sm-leads/tiktok-connect", { cache: "no-store" });
+    if (res.ok) {
+      const cfg = await res.json();
+      setTtConfig(cfg);
+      if (cfg.tiktok?.advertiserId && !ttAdvertiserId) setTtAdvertiserId(cfg.tiktok.advertiserId);
+      if (cfg.tiktok?.appId && !ttAppId) setTtAppId(cfg.tiktok.appId);
+    }
+  }
+
+  async function handleDiscoverTikTok() {
+    if (!ttToken.trim()) {
+      setError("Paste your TikTok Marketing API Access Token first.");
+      return;
+    }
+    setTtBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/sm-leads/tiktok-connect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "discover",
+          accessToken: ttToken.trim(),
+          appId: ttAppId.trim() || undefined,
+          appSecret: ttAppSecret.trim() || undefined,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setError(json.error ?? "Could not auto-detect TikTok Advertiser IDs.");
+        return;
+      }
+      const list = json.advertisers ?? [];
+      setTtDiscovered(list);
+      if (list.length === 0) {
+        setError(
+          "No TikTok Advertiser accounts were returned for this token. Enter your numeric Advertiser ID from TikTok Ads Manager directly."
+        );
+      } else {
+        setTtAdvertiserId(list[0].advertiserId);
+        setNotice(
+          `Detected ${list[0].advertiserName} (Advertiser ID: ${list[0].advertiserId}). Click Connect & Save TikTok to finish.`
+        );
+      }
+    } finally {
+      setTtBusy(false);
+    }
+  }
+
+  async function handleConnectTikTok(e: React.FormEvent) {
+    e.preventDefault();
+    setTtBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/sm-leads/tiktok-connect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "connect",
+          advertiserId: ttAdvertiserId.trim() || undefined,
+          accessToken: ttToken.trim() || undefined,
+          appId: ttAppId.trim() || undefined,
+          appSecret: ttAppSecret.trim() || undefined,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setError(json.error ?? "Could not connect TikTok.");
+        return;
+      }
+      if (json.data) setData(json.data);
+      setTtToken("");
+      setTtAppSecret("");
+      await loadTtConfig();
+      setNotice("TikTok (@moieducentre) saved and verified cleanly.");
+    } finally {
+      setTtBusy(false);
+    }
+  }
+
   async function handleSyncConnected() {
     setBusy(true);
     setError(null);
@@ -577,10 +690,11 @@ export function SmLeadsClient({
                 setWebhookOpen(next);
                 if (next && !igConfig) void loadIgConfig();
                 if (next && !liConfig) void loadLiConfig();
+                if (next && !ttConfig) void loadTtConfig();
               }}
             >
               <Share2 className="w-4 h-4" aria-hidden="true" />
-              Instagram, LinkedIn &amp; Accounts
+              IG, LinkedIn, TikTok &amp; Accounts
             </Button>
             {data.canManage && (
               <>
@@ -968,8 +1082,14 @@ export function SmLeadsClient({
                   </div>
                 </div>
                 <StatusPill
-                  tone={liConfig?.linkedin?.enabled ? "done" : "due_soon"}
-                  label={liConfig?.linkedin?.enabled ? "API Connected" : "Not Connected"}
+                  tone={liConfig?.linkedin?.enabled || liConfig?.linkedin?.hasClientSecret ? "done" : "due_soon"}
+                  label={
+                    liConfig?.linkedin?.enabled
+                      ? "API Connected"
+                      : liConfig?.linkedin?.hasClientSecret
+                        ? "Webhook Secret Saved"
+                        : "Not Connected"
+                  }
                 />
               </div>
 
@@ -1058,6 +1178,228 @@ export function SmLeadsClient({
               ) : (
                 <p className="m-0 text-[12px] text-[var(--mec-muted)]">
                   Communications/ICT Officer, Admin, or Super Admin can connect the LinkedIn Lead Sync API here.
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* TikTok (@moieducentre) Live Bio Link, Lead Gen Webhook & Marketing API */}
+          <div className="mt-4 pt-4 border-t border-[var(--mec-line)] grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* TikTok Path 1 & 2: Live Bio/Video Link + Official Lead Gen Webhook */}
+            <div className="rounded-[14px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] p-4 flex flex-col gap-3.5 text-[12.5px]">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="font-semibold text-[var(--mec-ink)]">
+                    1. Live TikTok Bio &amp; Video Link (@moieducentre)
+                  </span>
+                  <StatusPill tone="done" label="Live Now" />
+                </div>
+                <p className="m-0 text-[12px] text-[var(--mec-muted)] mb-2">
+                  Add this link to your <strong>TikTok Business Account Bio (Website)</strong>, pinned comments, or TikTok ads. Every submission lands straight in SM Leads under TikTok.
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <code className="flex-1 min-w-[200px] rounded-[8px] bg-[var(--mec-surface)] border border-[var(--mec-line)] px-3 py-2 text-[12px] text-[#7720E9] break-all">
+                    {ttConfig?.bioCaptureUrl ?? "https://educrm-snowy.vercel.app/tiktok"}
+                  </code>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      const url =
+                        ttConfig?.bioCaptureUrl ?? "https://educrm-snowy.vercel.app/tiktok";
+                      void navigator.clipboard?.writeText(url);
+                      setCopiedTtBio(true);
+                      setTimeout(() => setCopiedTtBio(false), 2000);
+                    }}
+                  >
+                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    {copiedTtBio ? "Copied" : "Copy"}
+                  </Button>
+                  <a
+                    href="/tiktok"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[12.5px] font-medium text-[#2457C5] no-underline hover:border-[#2457C5]"
+                  >
+                    Open
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={ttConfig?.tiktokUrl ?? "https://www.tiktok.com/@moieducentre"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-[10px] border border-[var(--mec-line-strong)] bg-[var(--mec-surface)] text-[12.5px] font-medium text-[#7720E9] no-underline hover:border-[#7720E9]"
+                  >
+                    TikTok Profile
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-[var(--mec-line)]">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="font-semibold text-[var(--mec-ink)]">
+                    2. Official TikTok Lead Generation Webhook
+                  </span>
+                  <StatusPill
+                    tone={ttConfig?.signingSecretConfigured ? "done" : "due_soon"}
+                    label={ttConfig?.signingSecretConfigured ? "HMAC Active" : "Ready"}
+                  />
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <code className="flex-1 min-w-[200px] rounded-[8px] bg-[var(--mec-surface)] border border-[var(--mec-line)] px-3 py-2 text-[12px] text-[#2457C5] break-all">
+                    {ttConfig?.webhookCallbackUrl ??
+                      "https://educrm-snowy.vercel.app/api/webhooks/tiktok"}
+                  </code>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      const url =
+                        ttConfig?.webhookCallbackUrl ??
+                        "https://educrm-snowy.vercel.app/api/webhooks/tiktok";
+                      void navigator.clipboard?.writeText(url);
+                      setCopiedTtWebhook(true);
+                      setTimeout(() => setCopiedTtWebhook(false), 2000);
+                    }}
+                  >
+                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    {copiedTtWebhook ? "Copied" : "Copy"}
+                  </Button>
+                </div>
+                <p className="m-0 mt-1.5 text-[11.5px] text-[var(--mec-muted)]">
+                  Handles official TikTok Instant Form <code>TikTok-Signature</code> HMAC webhooks, TikTok Business Center CRM webhooks, and Zapier/Make TikTok Lead Gen relays.
+                </p>
+              </div>
+            </div>
+
+            {/* TikTok Path 3: Direct TikTok Marketing API / Business Center Connect */}
+            <div className="rounded-[14px] border border-[var(--mec-line)] bg-[var(--mec-surface-subtle)] p-4 flex flex-col gap-3 text-[12.5px]">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <div className="font-semibold text-[var(--mec-ink)]">
+                    3. Connect @moieducentre via TikTok Business / Lead Gen API
+                  </div>
+                  <div className="text-[11.5px] text-[var(--mec-muted)]">
+                    Save your TikTok App Secret (for Webhook HMAC) or connect your TikTok Ads Manager Advertiser ID (encrypted with AES-256-GCM).
+                  </div>
+                </div>
+                <StatusPill
+                  tone={ttConfig?.tiktok?.enabled ? "done" : ttConfig?.tiktok?.hasAppSecret ? "done" : "due_soon"}
+                  label={
+                    ttConfig?.tiktok?.enabled
+                      ? "API Connected"
+                      : ttConfig?.tiktok?.hasAppSecret
+                        ? "Webhook Secret Saved"
+                        : "Not Connected"
+                  }
+                />
+              </div>
+
+              {ttConfig?.canConfigure ? (
+                <form onSubmit={handleConnectTikTok} className="flex flex-col gap-2.5">
+                  <div>
+                    <FieldLabel>TikTok Marketing API Access Token (optional for webhook-only)</FieldLabel>
+                    <div className="flex gap-2">
+                      <Input
+                        type="password"
+                        value={ttToken}
+                        onChange={(e) => setTtToken(e.target.value)}
+                        placeholder={
+                          ttConfig?.tiktok?.hasToken
+                            ? "Saved (paste new token to replace)"
+                            : "Paste TikTok Marketing API Access Token..."
+                        }
+                        className="!min-h-[38px] text-[12.5px]"
+                      />
+                      <Button
+                        type="button"
+                        variant="blue"
+                        size="sm"
+                        loading={ttBusy}
+                        onClick={() => void handleDiscoverTikTok()}
+                      >
+                        Auto-Detect
+                      </Button>
+                    </div>
+                  </div>
+
+                  {ttDiscovered.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {ttDiscovered.map((adv) => (
+                        <button
+                          key={adv.advertiserId}
+                          type="button"
+                          onClick={() => setTtAdvertiserId(adv.advertiserId)}
+                          className="rounded-full border border-[#7720E9] bg-[var(--mec-purple-tint)] px-2.5 py-1 text-[11.5px] font-medium text-[#7720E9] cursor-pointer"
+                        >
+                          {adv.advertiserName} ({adv.advertiserId})
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div>
+                      <FieldLabel>Advertiser ID</FieldLabel>
+                      <Input
+                        value={ttAdvertiserId}
+                        onChange={(e) => setTtAdvertiserId(e.target.value)}
+                        placeholder="Numeric Ads ID"
+                        className="!min-h-[38px] text-[12.5px]"
+                      />
+                    </div>
+                    <div>
+                      <FieldLabel>TikTok App ID</FieldLabel>
+                      <Input
+                        value={ttAppId}
+                        onChange={(e) => setTtAppId(e.target.value)}
+                        placeholder="Optional App ID"
+                        className="!min-h-[38px] text-[12.5px]"
+                      />
+                    </div>
+                    <div>
+                      <FieldLabel>App Secret (Webhook HMAC)</FieldLabel>
+                      <Input
+                        type="password"
+                        value={ttAppSecret}
+                        onChange={(e) => setTtAppSecret(e.target.value)}
+                        placeholder={
+                          ttConfig?.tiktok?.hasAppSecret
+                            ? "Saved (optional update)"
+                            : "TikTok App Secret"
+                        }
+                        className="!min-h-[38px] text-[12.5px]"
+                      />
+                    </div>
+                  </div>
+
+                  {ttConfig?.tiktok?.lastError && (
+                    <div className="text-[11.5px] text-[#C62828]">
+                      Last sync note: {ttConfig.tiktok.lastError}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <a
+                      href={ttConfig?.adsManagerUrl ?? "https://ads.tiktok.com/i18n/tools/leads"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[12px] font-medium text-[#2457C5] no-underline hover:underline"
+                    >
+                      Open TikTok Leads Center
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                    <Button type="submit" variant="primary" size="sm" loading={ttBusy}>
+                      Connect &amp; Save TikTok
+                    </Button>
+                  </div>
+                </form>
+              ) : (
+                <p className="m-0 text-[12px] text-[var(--mec-muted)]">
+                  Communications/ICT Officer, Admin, or Super Admin can connect TikTok Lead Generation here.
                 </p>
               )}
             </div>

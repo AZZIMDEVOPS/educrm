@@ -10,6 +10,7 @@ import {
 } from "@/server/services/sm-leads-service";
 import { syncSocialFeeds } from "@/server/services/social-feed-service";
 import { syncLinkedInLeadFormResponses } from "@/server/services/linkedin-leads-service";
+import { syncTikTokLeadGeneration } from "@/server/services/tiktok-leads-service";
 
 export async function GET(req: NextRequest) {
   const user = await getSessionUser();
@@ -74,8 +75,9 @@ export async function POST(req: NextRequest) {
     if (parsed.data.action === "sync_connected") {
       const syncResult = await syncSocialFeeds().catch(() => null);
       const linkedInSync = await syncLinkedInLeadFormResponses().catch(() => null);
+      const tiktokSync = await syncTikTokLeadGeneration().catch(() => null);
       const data = await getSmLeadsDashboard(user);
-      return NextResponse.json({ ok: true, syncResult, linkedInSync, data });
+      return NextResponse.json({ ok: true, syncResult, linkedInSync, tiktokSync, data });
     }
 
     const created = await captureSmLead(parsed.data, user);
